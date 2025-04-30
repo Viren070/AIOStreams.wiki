@@ -1,86 +1,6 @@
-### Cloudflare Workers
+## Deployment 
 
-This addon can be deployed as a [Cloudflare Worker](https://workers.cloudflare.com/).
-
-> [!NOTE]
-> Cloudflare Workers cannot make requests to other Cloudflare Workers from the same account. If you have deployed the Stremio GDrive addon already on a Cloudflare account, the AIOStreams worker on the same account will not be able to fetch streams from your Stremio GDrive worker.
-
-> [!WARNING]
-> A Cloudflare Worker may get blocked by Torrentio. You may also encounter a build error, in which case you will have to edit the code slightly and lose the functionality of the `ADDON_PROXY` environment variable
-
-There are 2 methods to do this. Method 2 requires you to have Git and Node.js installed, method 1 does not, and only requires a web browser and a Cloudflare account.
-
-**Method 1**
-
-1. Fork my GitHub repository.
-2. Head to the [Cloudflare Dashboard](https://dash.cloudflare.com/sign-up/workers-and-pages), signing up for an account if needed.
-3. Click the `Create` button and call your worker `aiostreams`
-4. Click `Continue to project` after it's done creating
-5. Go to the `Settings` tab.
-6. Scroll down to the `Build` section, and click `Connect` on the Git repository option.
-   - Choose your GitHub account, and the repository you created earlier when forking my repository
-   - Leave the branch as main
-   - Build command:
-     ```bash
-     npm install | npm run build
-     ```
-   - Deploy command:
-     ```bash
-     npm run deploy:cloudflare-worker
-     ```
-7. Click `Connect`
-8. Trigger a redeployment by editing the README file at your fork (you can just add a letter and click commit changes)
-9. You can find the URL for your cloudflare worker by clicking `View version` at the `Deployments` tab under the `Active deployments` section
-
-If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959), editing the code at your forked GitHub repository.
-
-**Method 2**
-
-1. Sign up for a [Cloudflare Account](https://dash.cloudflare.com/sign-up/workers-and-pages)
-2. Install Node.js (I would recommend using package managers e.g. fnm on Windows)
-3. Install Git
-4. Run the following commands:
-
-```bash
-git clone https://github.com/Viren070/AIOStreams.git
-cd AIOStreams
-npm i
-npm run build
-npm run deploy:cloudflare-worker
-```
-
-If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959)
-
-#### Updating
-
-**Method 1**
-
-Go to your forked GitHub repository and click sync fork. This should trigger a deployment, if not follow the same steps above to redeploy.
-
-**Method 2**
-
-To update the addon, you can simply run the following commands to pull the latest changes, build the project, and deploy the worker.
-This will update the worker with the latest changes, which may not be stable. In case, you get the build error about `node:sqlite` again, follow the instructions linked above again.
-
-```
-git pull --rebase
-npm run build
-npm run deploy:cloudflare-worker
-```
-
-### ElfHosted (paid)
-
-> [!NOTE]
-> Use the link below to support me, 33% of your AIOStreams subscription will go to me ❤️
-
-AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted.com/product/aiostreams/elf/viren070/). This offers you a no-hassle experience where you can expect things to "just work".
-
-### Heroku (paid)
-
-> [!TIP]
-> Heroku have a [student offer](https://www.heroku.com/github-students/) which gives you $13 worth of credit each month to spend for 24 months.
-
-To deploy AIOStreams on [Heroku](https://heroku.com/), you can fork this repository, and create a new app on the [Heroku Dashboard](https://dashboard.heroku.com/), using `GitHub` as the deployment method in the `Deploy` tab, and choosing the `Node.js` buildpack in the `Settings` tab.
+This page covers the ways that this addon can be deployed. 
 
 ### Docker
 
@@ -175,11 +95,105 @@ docker build -t aiostreams .
 docker run -p 8080:3000 aiostreams
 ```
 
+
+### Cloudflare Workers
+
+> [!IMPORTANT]
+> Cloudflare Workers can be considered deprecated, and it is not certain that I will maintain it. I do not recommend using this option. 
+> I recommend trying Koyeb or using a private ElfHosted instance 
+
+This addon can be deployed as a [Cloudflare Worker](https://workers.cloudflare.com/).
+
+> [!NOTE]
+> Cloudflare Workers cannot make requests to other Cloudflare Workers from the same account. If you have deployed the Stremio GDrive addon already on a Cloudflare account, the AIOStreams worker on the same account will not be able to fetch streams from your Stremio GDrive worker.
+
+> [!WARNING]
+> A Cloudflare Worker may get blocked by Torrentio. You may also encounter a build error, in which case you will have to edit the code slightly and lose the functionality of the `ADDON_PROXY` environment variable
+
+There are 2 methods to do this. Method 2 requires you to have Git and Node.js installed, method 1 does not, and only requires a web browser and a Cloudflare account.
+
+**Method 1**
+
+1. Fork my GitHub repository.
+2. Head to the [Cloudflare Dashboard](https://dash.cloudflare.com/sign-up/workers-and-pages), signing up for an account if needed.
+3. Click the `Create` button and call your worker `aiostreams`
+4. Click `Continue to project` after it's done creating
+5. Go to the `Settings` tab.
+6. Scroll down to the `Build` section, and click `Connect` on the Git repository option.
+   - Choose your GitHub account, and the repository you created earlier when forking my repository
+   - Leave the branch as main
+   - Build command:
+     ```bash
+     npm install | npm run build
+     ```
+   - Deploy command:
+     ```bash
+     npm run deploy:cloudflare-worker
+     ```
+7. Click `Connect`
+8. Trigger a redeployment by editing the README file at your fork (you can just add a letter and click commit changes)
+9. You can find the URL for your cloudflare worker by clicking `View version` at the `Deployments` tab under the `Active deployments` section
+
+If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959), editing the code at your forked GitHub repository.
+
+**Method 2**
+
+1. Sign up for a [Cloudflare Account](https://dash.cloudflare.com/sign-up/workers-and-pages)
+2. Install Node.js (I would recommend using package managers e.g. fnm on Windows)
+3. Install Git
+4. Run the following commands:
+
+```bash
+git clone https://github.com/Viren070/AIOStreams.git
+cd AIOStreams
+npm i
+npm run build
+npm run deploy:cloudflare-worker
+```
+
+If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959)
+
+#### Updating
+
+**Method 1**
+
+Go to your forked GitHub repository and click sync fork. This should trigger a deployment, if not follow the same steps above to redeploy.
+
+**Method 2**
+
+To update the addon, you can simply run the following commands to pull the latest changes, build the project, and deploy the worker.
+This will update the worker with the latest changes, which may not be stable. In case, you get the build error about `node:sqlite` again, follow the instructions linked above again.
+
+```
+git pull --rebase
+npm run build
+npm run deploy:cloudflare-worker
+```
+
+### ElfHosted (paid)
+
+> [!NOTE]
+> Use the link below to support me, 33% of your AIOStreams subscription will go to me ❤️
+
+AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted.com/product/aiostreams/elf/viren070/). This offers you a no-hassle experience where you can expect things to "just work".
+
+### Heroku (paid)
+
+> [!TIP]
+> Heroku have a [student offer](https://www.heroku.com/github-students/) which gives you $13 worth of credit each month to spend for 24 months.
+
+To deploy AIOStreams on [Heroku](https://heroku.com/), you can fork this repository, and create a new app on the [Heroku Dashboard](https://dashboard.heroku.com/), using `GitHub` as the deployment method in the `Deploy` tab, and choosing the `Node.js` buildpack in the `Settings` tab.
+
+
 ### Other
 
 This addon can be deployed using some free solutions, but these should not be considered permanent solutions and can stop working at any point.
 
 - [Hugging Face](https://huggingface.co)
+    ```Dockerfile
+    FROM ghcr.io/viren070/aiostreams:latest 
+    ENV PORT=7860
+    ```
 - [Koyeb](https://koyeb.com/)
 - [Render](https://render.com)
 
