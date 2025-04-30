@@ -9,7 +9,7 @@ With encryption, someone who has your manifest URL can't directly see your API k
 
 ### Environment Variables
 
-Please see the [sample .env file](.env.sample) (or the outdated [CONFIGURING](CONFIGURING.md)) for a list of environment variables that can be set.
+Please see the [sample .env file](.env.sample) (or the outdated [CONFIGURING](https://github.com/Viren070/AIOStreams/blob/main/CONFIGURING.md)) for a list of environment variables that can be set.
 
 Below, you can find how to set environment variables for the different methods of deployment.
 
