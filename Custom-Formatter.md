@@ -70,7 +70,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 - `::binary` - Encode the number to binary
 
 ### Array Modifiers
-- `::join(separator)` - Join array elements with specified separator
+- `::join('separator')` - Join array elements with specified separator
 - `::length` - Return the number of elements in the array
 - `::first` - Return the first element of the array
 - `::last` - Return the last element of the array
