@@ -1,5 +1,3 @@
-# Deployment 
-
 This page covers the ways that this addon can be deployed. 
 
 ## Docker
