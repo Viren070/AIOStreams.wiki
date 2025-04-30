@@ -1,5 +1,18 @@
 Here is a complete reference to the custom formatter system
 
+A custom format allows you to fully control the output of the streams. You can test your formats live at the configuration page using the `Preview`. 
+
+When writing your format, you have access to specific objects, known as variables, each with their own properties. The format to access a variable is as follows:
+
+`{variableName.propertyName}`.
+
+You may also apply specific "modifiers". The available modifiers depend on the type of properties. i.e. strings, numbers, lists, each have their own modifiers. 
+
+## Variables
+
+### Stream
+
+
 
 ## Examples
 
