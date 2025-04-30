@@ -96,6 +96,10 @@ For example, to show the seeders if greater than 1, you would do the following:
 | <=X | If the number is lesser or equal to X | number | X = number |
 | <X | If the number is lesser than X | number | X = number |
 
+>[!NOTE]
+> The istrue and isfalse modifiers returns false when the property is null. 
+> Therefore, you must use two conditional modifiers when wanting to show an output depending on whether a value is true or false but not null.
+
 ## Examples
 
 If you would like a format featured here, please DM me on Discord/Reddit at Viren_7.
@@ -115,7 +119,7 @@ Name:
 Description:
 
 ```
-{stream.quality::exists["🎥 {stream.quality} "||""]}{stream.quality::exists["🎞️ {stream.encode} "||""]}{stream.quality::exists["🏷️ {stream.releaseGroup}"||""]}
+{stream.quality::exists["🎥 {stream.quality} "||""]}{stream.encode::exists["🎞️ {stream.encode} "||""]}{stream.releaseGroup::exists["🏷️ {stream.releaseGroup}"||""]}
 {stream.visualTags::exists["📺 {stream.visualTags::join(' | ')} "||""]}{stream.audioTags::exists["🎧 {stream.audioTags::join(' | ')}"||""]}
 {stream.size::>0["📦 {stream.size::bytes} "||""]}{stream.duration::>0["⏱️ {stream.duration::time} "||""]}{stream.seeders::>0["👥 {stream.seeders} "||""]}{stream.age::exists["📅 {stream.age} "||""]}{stream.indexer::exists["🔍 {stream.indexer}"||""]}
 {stream.languages::exists["🌎 {stream.languages::join(' | ')}"||""]}
