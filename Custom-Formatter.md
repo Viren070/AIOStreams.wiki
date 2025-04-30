@@ -15,12 +15,12 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
 |   `{stream.name}`       | [`string`](#string-modifiers)     | Name of the stream or media file            |
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
-| `{stream.personal}`     | [`boolean`](#boolean-modifiers)   | Whether the stream is from personal library |
+| `{stream.personal}`     | [`boolean`](#conditional-modifiers)   | Whether the stream is from personal library |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
 | `{stream.resolution}`   | [`string`](#string-modifiers)     | Video resolution (e.g., "1080p", "4K")      |
-| `{stream.languages}`    | [`string[]`](#array-modifiers)    | Available audio/subtitle languages          |
-| `{stream.visualTags}`   | [`string[]`](#array-modifiers)    | Tags related to video characteristics       |
-| `{stream.audioTags}`    | [`string[]`](#array-modifiers)    | Tags related to audio characteristics       |
+| `{stream.languages}`    | [`string[]`](#conditional-modifiers)    | Available audio/subtitle languages          |
+| `{stream.visualTags}`   | [`string[]`](#conditional-modifiers)    | Tags related to video characteristics       |
+| `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
 | `{stream.indexer}`      | [`string`](#string-modifiers)     | Source indexer that provided the stream     |
@@ -37,7 +37,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |   `{provider.id}`      | [`string`](#string-modifiers)   | Unique identifier of the provider        |
 | `{provider.shortName}` | [`string`](#string-modifiers)   | Abbreviated name of the provider         |
 |   `{provider.name}`    | [`string`](#string-modifiers)   | Full name of the provider               |
-|  `{provider.cached}`   | [`boolean`](#boolean-modifiers) | Whether the stream is cached            |
+|  `{provider.cached}`   | [`boolean`](#conditional-modifiers) | Whether the stream is cached            |
 
 ### Addon
 
@@ -56,31 +56,43 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 ## Modifiers
 
 ### String Modifiers
-- `::uppercase` - Convert string to uppercase
-- `::lowercase` - Convert string to lowercase
-- `::exists[trueValue||falseValue]` - Return trueValue if string exists, otherwise falseValue
+- `::upper` - Convert string to uppercase
+- `::lower` - Convert string to lowercase
+- `::title` - Title case the string (capitalise the first letters)
 - `::length` - Return the length of the string
-- `::contains(substring)[trueValue||falseValue]` - Check if string contains substring
-- `::trim` - Remove whitespace from both ends of the string
+- `::reverse` - Reverses the string
 
 ### Number Modifiers
-- `::>value[trueValue||falseValue]` - Greater than comparison
-- `::<value[trueValue||falseValue]` - Less than comparison
 - `::bytes` - Format number as bytes with appropriate unit (KB, MB, GB)
 - `::time` - Format number of seconds as human-readable time
-- `::format(decimals)` - Format number with specified decimal places
-
-### Boolean Modifiers
-- `::istrue[trueValue||falseValue]` - Return trueValue if true, falseValue if false
-- `::isfalse[trueValue||falseValue]` - Return trueValue if false, falseValue if true
+- `::hex` - Encode the number to hex
+- `::octal` - Encode the number to octal
+- `::binary` - Encode the number to binary
 
 ### Array Modifiers
 - `::join(separator)` - Join array elements with specified separator
 - `::length` - Return the number of elements in the array
-- `::exists[trueValue||falseValue]` - Return trueValue if array exists and has elements, otherwise falseValue
 - `::first` - Return the first element of the array
 - `::last` - Return the last element of the array
 
+### Conditional Modifiers
+
+To use conditional modifiers, you need to add them after the variable with a double colon ::, like normal modifiers but with a different format: {variableName.property::conditionalModifier["trueString"||"falseString"]}.
+
+For example, to show the 
+
+| Modifier | Description | Types | Variables |
+|---------|-------------|-------|-----------|
+| istrue | If the boolean is true | boolean | None |
+| exists | Whether the element exists | string, array | None |
+| $X | If the string starts with X | string | X = string |
+| ^X | If the string ends with X | string | X = string |
+| ~X | If the string includes X | string | X = string |
+| =X | If the value equals to X | string, number | X = string or number |
+| >=X | If the number is greater or equal to X | number | X = number |
+| >X | If the number is greater than X | number | X = number |
+| <=X | If the number is lesser or equal to X | number | X = number |
+| <X | If the number is lesser than X | number | X = number |
 
 ## Examples
 
