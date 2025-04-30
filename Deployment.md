@@ -145,6 +145,16 @@ docker run -p 8080:3000 aiostreams
 ```
 
 
+
+## ElfHosted (paid)
+
+> [!NOTE]
+> Use the link below to support me, 33% of your AIOStreams subscription will go to me ❤️
+
+AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted.com/product/aiostreams/elf/viren070/). This offers you a no-hassle experience where you can expect things to "just work".
+
+Private ElfHosted instances have Torrentio enabled, avoid ratelimits of other ElfHosted instances, and your instance itself will also have no rate limit. 
+
 ## Cloudflare Workers
 
 > [!IMPORTANT]
@@ -218,13 +228,6 @@ git pull --rebase
 npm run build
 npm run deploy:cloudflare-worker
 ```
-
-## ElfHosted (paid)
-
-> [!NOTE]
-> Use the link below to support me, 33% of your AIOStreams subscription will go to me ❤️
-
-AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted.com/product/aiostreams/elf/viren070/). This offers you a no-hassle experience where you can expect things to "just work".
 
 ## Heroku (paid)
 
