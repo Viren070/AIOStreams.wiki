@@ -77,9 +77,10 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 ### Conditional Modifiers
 
-To use conditional modifiers, you need to add them after the variable with a double colon ::, like normal modifiers but with a different format: {variableName.property::conditionalModifier["trueString"||"falseString"]}.
+To use conditional modifiers, you need to add them after the variable with a double colon ::, like normal modifiers but with a different format: `{variableName.property::conditionalModifier["trueString"||"falseString"]}`.
 
-For example, to show the 
+For example, to show the seeders if greater than 1, you would do the following:
+- `{stream.seeders::>1["{stream.seeders}"||""]}`
 
 | Modifier | Description | Types | Variables |
 |---------|-------------|-------|-----------|
