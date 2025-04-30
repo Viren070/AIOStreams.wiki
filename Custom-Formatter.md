@@ -85,6 +85,7 @@ For example, to show the seeders if greater than 1, you would do the following:
 | Modifier | Description | Types | Variables |
 |---------|-------------|-------|-----------|
 | istrue | If the boolean is true | boolean | None |
+| isfalse | If the boolean is true | boolean | None |
 | exists | Whether the element exists | string, array | None |
 | $X | If the string starts with X | string | X = string |
 | ^X | If the string ends with X | string | X = string |
