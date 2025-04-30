@@ -27,7 +27,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
-| `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent identification        |
+| `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
 | `{stream.message}`      | [`string`](#string-modifiers)     | Additional information or status message    |
 
 ### Provider
