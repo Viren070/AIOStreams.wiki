@@ -26,6 +26,8 @@ You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/orac
    docker compose up -d
    ```
 
+4. Access the addon at `http://localhost:3000` 
+
 #### Traefik
 
 For an easy way to get HTTPS (which is required to install Stremio addons outside of localhost), you can use Traefik as a reverse proxy.
