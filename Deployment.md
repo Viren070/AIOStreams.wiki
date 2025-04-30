@@ -1,15 +1,15 @@
-## Deployment 
+# Deployment 
 
 This page covers the ways that this addon can be deployed. 
 
-### Docker
+## Docker
 
 [Docker](https://docs.docker.com/get-docker/) is a quick and convenient way to run this. Official images are available at the [ghcr.io](https://github.com/Viren070/AIOStreams/pkgs/container/aiostreams) and [docker.io](https://hub.docker.com/r/viren070/aiostreams) registries
 
 Rather than running this on a personal device, you can follow these instructions to run it on a server or VPS.
-You can use a free VPS from Oracle for this, or some cheap ones found on [LowEndBox](https://lowendbox.com/).
+You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/oracle) for this, or some cheap ones found on [LowEndBox](https://lowendbox.com/).
 
-#### Docker Compose
+### Docker Compose
 
 1. Download the `compose.yaml` and `.env.sample` files:
 
@@ -38,19 +38,71 @@ For an easy way to get HTTPS (which is required to install Stremio addons outsid
 > [!TIP]
 > You can use free domains from DuckDNS and Afraid
 
-1. Use the `compose.traefik.yaml` file instead of the `compose.yaml` file.
+1. Modify your `compose.yaml` to include Traefik like so: 
 
-   ```bash
-   curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/compose.traefik.yaml -o compose.yaml
-   ```
+```yaml
+services:
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    container_name: aiostreams
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    healthcheck:
+      test: wget -qO- http://localhost:3000/health
+      interval: 1m
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.aiostreams.rule=Host(`aiostreams.example.com`)"
+      - "traefik.http.routers.aiostreams.entrypoints=websecure"
+      - "traefik.http.routers.aiostreams.tls.certresolver=letsencrypt"
 
-   If you haven't already downloaded the `.env` file, do so now:
+  traefik:
+    image: traefik:v3
+    container_name: traefik
+    restart: unless-stopped
+    environment:
+      - TZ=Etc/UTC # change this if needed
+    ports:
+      - 443:443
+    command:
+      - '--api=true'
+      - '--api.dashboard=false'
+      - '--api.insecure=false'
+      - '--global.sendAnonymousUsage=false'
+      - '--global.checkNewVersion=false'
+      - '--log=true'
+      - '--log.level=DEBUG'
 
-   ```bash
-    curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/.env.sample -o .env
-   ```
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
 
-2. Ensure that the 'TRAEFIK CONFIGURATION' section in the `.env` file is filled in.
+      - "--entryPoints.websecure.address=:443"
+      
+      
+
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=youremail@example.com"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/config/acme.json"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./traefik:/config"
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+```
+
+
+2. Make sure you replaced the following with their actual values:
+- `aiostreams.example.com`: Replace with your hostname you are using for AIOStreams
+- `youremail@example.com`: Replace with your email, used for Let's Encrypt notifications
 
 3. Then run the following command:
 
@@ -58,13 +110,13 @@ For an easy way to get HTTPS (which is required to install Stremio addons outsid
    docker compose up -d
    ```
 
-#### Compose with other addons
+### Compose with other addons
 
 If you have other self-hosted addons, you'd like AIOStreams to use, fill them in in the `.env` file.
 
 If you are looking for a more complete `compose.yaml` with more addons, you can use my template [here](https://github.com/Viren070/stremio-addons-docker-compose-template).
 
-#### Docker CLI
+### Docker CLI
 
 You can use the prebuilt images using one of the following commands:
 
@@ -96,7 +148,7 @@ docker run -p 8080:3000 aiostreams
 ```
 
 
-### Cloudflare Workers
+## Cloudflare Workers
 
 > [!IMPORTANT]
 > Cloudflare Workers can be considered deprecated, and it is not certain that I will maintain it. I do not recommend using this option. 
@@ -170,14 +222,14 @@ npm run build
 npm run deploy:cloudflare-worker
 ```
 
-### ElfHosted (paid)
+## ElfHosted (paid)
 
 > [!NOTE]
 > Use the link below to support me, 33% of your AIOStreams subscription will go to me ❤️
 
 AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted.com/product/aiostreams/elf/viren070/). This offers you a no-hassle experience where you can expect things to "just work".
 
-### Heroku (paid)
+## Heroku (paid)
 
 > [!TIP]
 > Heroku have a [student offer](https://www.heroku.com/github-students/) which gives you $13 worth of credit each month to spend for 24 months.
@@ -185,7 +237,7 @@ AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted
 To deploy AIOStreams on [Heroku](https://heroku.com/), you can fork this repository, and create a new app on the [Heroku Dashboard](https://dashboard.heroku.com/), using `GitHub` as the deployment method in the `Deploy` tab, and choosing the `Node.js` buildpack in the `Settings` tab.
 
 
-### Other
+## Other
 
 This addon can be deployed using some free solutions, but these should not be considered permanent solutions and can stop working at any point.
 
@@ -197,7 +249,7 @@ This addon can be deployed using some free solutions, but these should not be co
 - [Koyeb](https://koyeb.com/)
 - [Render](https://render.com)
 
-### From source
+## From source
 
 You need Node.js and git installed. Node v22 and npm v10.9 were used in the development of this project. I can not guarantee earlier versions will work.
 
