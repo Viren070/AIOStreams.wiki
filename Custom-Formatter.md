@@ -116,6 +116,18 @@ For example, to show the seeders if greater than 1, you would do the following:
 > The istrue and isfalse modifiers returns false when the property is null. 
 > Therefore, you must use two conditional modifiers when wanting to show an output depending on whether a value is true or false but not null.
 
+## Tools
+
+You also have a few formatting tools available throw the following syntax: 
+
+`{tools.toolName}`
+
+
+|        Access           |                   Description                 |
+|:-----------------------:|:--------------------------------------------:|
+| `{tools.newLine}`       |   Will add a newline wherever placed      |
+| `{tools.removeLine}`    |   Will remove the entire line wherever found | 
+
 ## Examples
 
 Find formats created by the community and share your own at the [Discord Server](https://discord.viren070.me)
