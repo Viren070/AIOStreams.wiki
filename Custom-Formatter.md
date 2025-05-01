@@ -102,7 +102,7 @@ For example, to show the seeders if greater than 1, you would do the following:
 
 ## Examples
 
-If you would like a format featured here, please DM me on Discord/Reddit at Viren_7.
+Find formats created by the community and share your own at the [Discord Server](https://discord.viren070.me)
 
 ### GDrive 
 
