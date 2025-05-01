@@ -13,7 +13,9 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 ### Stream
 |        Access           |                Type               |                  Description                 |
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
-|   `{stream.name}`       | [`string`](#string-modifiers)     | Name of the stream or media file            |
+| `{stream.proxied}`      |   [`boolean`](#boolean-modifiers) | Whether the stream is proxied using MediaFlow proxy  |
+|   `{stream.filename}`<br/>   `{stream.name}` (deprecated)       | [`string`](#string-modifiers)     | Filename of the stream or media file            |
+|   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the stream, usually only available to specific addons.
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
 | `{stream.personal}`     | [`boolean`](#conditional-modifiers)   | Whether the stream is from personal library |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
@@ -24,6 +26,11 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
 | `{stream.indexer}`      | [`string`](#string-modifiers)     | Source indexer that provided the stream     |
+| `{stream.title}`        | [`string`](#string-modifers)      | The title of the movie or show, extracted from the filename |
+| `{stream.year}`         | [`string`](#string-modifiers)     | Any year contained in the filename         | 
+| `{stream.season}`       | [`number`](#number-modifiers)     | The season number                          | 
+| `{stream.seasons}`      | [`number[]`(#array-modifier)      | A list of seasons detected for multi-season packs |
+| `{stream.episode}`      | [`number`](#number-modifiers)     | The episode number                         |
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
