@@ -23,7 +23,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |        Access           |                Type               |                  Description                 |
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
 | `{stream.proxied}`      |   [`boolean`](#boolean-modifiers) | Whether the stream is proxied using MediaFlow proxy  |
-|   `{stream.filename}`<br/>   `{stream.name}` (deprecated)       | [`string`](#string-modifiers)     | Filename of the stream or media file            |
+|   `{stream.filename}`<br/>  or  `{stream.name}` (deprecated)       | [`string`](#string-modifiers)     | Filename of the stream or media file            |
 |   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the stream, usually only available to specific addons.
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
 | `{stream.personal}`     | [`boolean`](#conditional-modifiers)   | Whether the stream is from personal library |
