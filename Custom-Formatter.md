@@ -10,6 +10,15 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 ## Variables
 
+
+### Config 
+
+|        Access           |                Type               |                  Description                 |
+|:-----------------------:|:---------------------------------:|:--------------------------------------------:|
+| `{config.addonName}`    |   [`string`](#string-modifiers)   | The name of the AIOStreams instance (the value of the `ADDON_NAME` environment variable) |
+| `{config.showDie}`      |   [`boolean`](#boolean-modifiers  | The value of the `SHOW_DIE` environment variable, which controls whether to show a 🎲 emoji |
+
+
 ### Stream
 |        Access           |                Type               |                  Description                 |
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
