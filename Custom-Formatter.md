@@ -126,7 +126,7 @@ You also have a few formatting tools available through the following syntax:
 
 |        Access           |                   Description                 |
 |:-----------------------:|:--------------------------------------------:|
-| `{tools.newLine}`       |   Will add a newline wherever placed      |
+| `{tools.newLine}`       |   Will add a newline wherever placed. Use this when you want an empty line.     |
 | `{tools.removeLine}`    |   Will remove the entire line wherever found | 
 
 ## Examples
