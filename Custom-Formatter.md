@@ -39,7 +39,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.title}`        | [`string`](#string-modifers)      | The title of the movie or show, extracted from the filename |
 | `{stream.year}`         | [`string`](#string-modifiers)     | Any year contained in the filename         | 
 | `{stream.season}`       | [`number`](#number-modifiers)     | The season number                          | 
-| `{stream.seasons}`      | [`number[]`(#array-modifier)      | A list of seasons detected for multi-season packs |
+| `{stream.seasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected for multi-season packs |
 | `{stream.episode}`      | [`number`](#number-modifiers)     | The episode number                         |
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
@@ -119,7 +119,7 @@ For example, to show the seeders if greater than 1, you would do the following:
 
 ## Tools
 
-You also have a few formatting tools available throw the following syntax: 
+You also have a few formatting tools available through the following syntax: 
 
 `{tools.toolName}`
 
