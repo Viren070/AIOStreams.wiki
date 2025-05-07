@@ -34,6 +34,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.visualTags}`   | [`string[]`](#conditional-modifiers)    | Tags related to video characteristics       |
 | `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
+| `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
 | `{stream.indexer}`      | [`string`](#string-modifiers)     | Source indexer that provided the stream     |
 | `{stream.title}`        | [`string`](#string-modifers)      | The title of the movie or show, extracted from the filename |
