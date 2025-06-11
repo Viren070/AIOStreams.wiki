@@ -1,5 +1,3 @@
-# AIOStreams: Smart Stream Grouping (Simplified Guide)
-
 The Grouping feature in AIOStreams v2 lets you control *when* different sets of your addons are asked for streams. This is great for making AIOStreams faster and smarter about finding what you want.
 
 **Why use Grouping?**
