@@ -13,8 +13,8 @@ The Grouping feature in AIOStreams v2 lets you control *when* different sets of 
 2.  **Other Groups Need a "Go Ahead":** For Group 2, Group 3, and so on, you set a **Condition**.
 3.  **Condition Check:** Before searching a group (like Group 2), AIOStreams checks its Condition.
     *   If the Condition is `true`: The addons in that group will search.
-    *   If the Condition is `false`: That whole group is skipped.
-4.  **Step-by-Step:** This happens for each group in order.
+    *   If the Condition is `false`: That whole group, and any group afterward is skipped.
+4.  **Step-by-Step:** This happens for each group in order, until either all groups return true or a group returns false.
 
 **Example:** You can tell Group 2, "Only search if Group 1 found less than 5 streams."
 
