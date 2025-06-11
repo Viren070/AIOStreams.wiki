@@ -20,7 +20,7 @@ The Grouping feature in AIOStreams v2 lets you control *when* different sets of 
 
 ## Building Conditions: Your "Rules"
 
-You write conditions using a simple expression. Think of it like a basic math or logic statement.
+You write conditions using a simple expression. Think of it like a basic math or logic statement. Each of your conditions must result in a value of `true` or `false`.
 
 ### Key Ingredients for Your Conditions:
 
@@ -79,5 +79,3 @@ You can combine these functions to create very specific checks. The output of on
 *   **`previousStreams` vs. `totalStreams`:** Use `previousStreams` for logic based on the *immediately preceding* group. Use `totalStreams` for logic based on *everything found so far*.
 *   **Readability is Key:** Make conditions easy for *you* to understand later.
 *   **Errors?** If a condition is written incorrectly, the group will usually just be skipped. Check the AIOStreams UI for any error messages.
-
-Experiment with these tools to fine-tune how AIOStreams fetches streams, making it faster and more personalized to your needs! For a full list of all functions and advanced syntax, refer to the detailed documentation.
