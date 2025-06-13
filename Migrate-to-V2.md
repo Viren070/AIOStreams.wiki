@@ -16,7 +16,7 @@ Welcome to AIOStreams v2! This guide will walk you through transitioning your ex
 
 The migration process will focus on these main areas:
 
-1.  **Docker Compose Adjustments** (for Docker self-hosters)
+1.  **Deployment Configuration Updates**
 2.  **Environment Variable Updates**
 3.  **Custom Formatter Syntax Revisions**
 
@@ -24,11 +24,20 @@ Let's break each one down.
 
 ---
 
-## 1. Docker Compose Adjustments (`compose.yaml`)
+## 1. Deployment Configuration Updates
 
-AIOStreams v2 now relies on a persistent database to store your configurations. This means you'll need to add a volume mount to your `compose.yaml` file. Additionally, the v1 health check endpoint is no longer valid.
+AIOStreams v2 introduces critical changes to how it's deployed and managed, primarily because it now relies on a persistent database to store your configurations.
 
-**👉 Action Required: Update your `compose.yaml` file.**
+**👉 Action Required: Update your deployment configuration.**
+
+Two key things have changed:
+
+1.  **YOU NEED TO ADD A VOLUME MOUNT.** AIOStreams v2 requires a persistent volume to store its database (e.g., `db.sqlite` if using SQLite) and other configuration data. Without this, your configurations will be lost when the AIOStreams instance restarts.
+2.  The **previous v1 health check endpoint (`/health`) is no longer valid.** Using the old health check will cause your container or service to report as unhealthy.
+
+**If you are using Docker (e.g., with Docker Compose):**
+
+This is how you would typically adjust your `compose.yaml`.
 
 **V1 `compose.yaml` (Example):**
 
@@ -54,7 +63,7 @@ services:
     # No persistent volume was typically required for core config in v1
 ```
 
-**V2 `compose.yaml` (Example):**
+**V2 `compose.yaml` (Example with necessary changes):**
 
 Your new v2 `compose.yaml` should be updated as follows:
 
@@ -69,8 +78,8 @@ services:
       - "3000:3000" # Or your preferred host port
     env_file:
       - .env # Ensure your .env file is updated per Section 2
-    volumes:
-      - ./data:/app/data # Crucial for persistent database
+    volumes: # <<< THIS IS THE CRUCIAL VOLUME MOUNT
+      - ./data:/app/data # Mounts a local './data' directory to '/app/data' inside the container
 # Health check is now built-in. Remove your old healthcheck or update if customizing.
 # The default internal healthcheck is robust. If you must override, use:
 #    healthcheck:
@@ -81,29 +90,29 @@ services:
 #      start_period: 10s
 ```
 
-**Key Changes & What To Do:**
+**Key Changes & What To Do (Illustrated by Docker Compose example):**
 
-*   **`image`:**
-    *   Double-check that your image tag (e.g., `ghcr.io/viren070/aiostreams:latest`) is indeed pulling a v2-compatible version.
-*   **`volumes`:**
-    *   The line `- ./data:/app/data` is **ESSENTIAL**.
-    *   This creates a directory named `data` in the same location as your `compose.yaml` on your host machine (e.g., `./data`).
-    *   This `data` directory will store the SQLite database (`db.sqlite`) and other persistent data for AIOStreams v2.
-    *   **Action:** Ensure this volume is correctly mapped and the Docker process has write permissions to the `./data` directory on your host.
-*   **`healthcheck`:**
-    *   The v1 health check endpoint (`/health`) is **no longer valid** and will cause your container to report as unhealthy if left unchanged.
+*   **Image Tag:**
+    *   Ensure your image source (e.g., `ghcr.io/viren070/aiostreams:latest`) points to a v2-compatible version.
+*   **Volume Mount (ESSENTIAL):**
+    *   In the Docker Compose example, the line `- ./data:/app/data` maps a directory named `data` (created in the same location as your `compose.yaml` on your host machine) to the `/app/data` directory inside the AIOStreams container.
+    *   This `/app/data` internal directory is where AIOStreams v2 expects to store its SQLite database (`db.sqlite`) and other persistent data.
+    *   **Action:** Regardless of your deployment method (Docker, Kubernetes, etc.), you **MUST** configure a persistent volume that maps to the container's `/app/data` directory (or the path specified by the `DATABASE_URI` if you change it for SQLite). Ensure the AIOStreams process has write permissions to this volume.
+*   **Health Check Endpoint:**
+    *   The v1 health check endpoint (`/health`) is **no longer valid.**
     *   **Action:**
-        *   **Recommended:** Remove the entire `healthcheck:` block from your `compose.yaml`. AIOStreams v2 includes a more robust health check built into the Docker image itself.
-        *   **Alternative (if you must customize):** If you need an external health check, update the `test` URL to the new v2 status endpoint: `http://localhost:3000/api/v1/status`.
-*   **`env_file` / `environment`:**
-    *   Environment variables have changed significantly. Proceed to the next section for details.
+        *   **Recommended:** If your deployment system uses health checks, remove any configuration pointing to the old `/health` endpoint. AIOStreams v2 includes a more robust health check built into the Docker image itself, which many orchestrators can use by default.
+        *   **Alternative (if you must customize or your system requires an explicit endpoint):** Update any health check configurations to use the new v2 status endpoint: `http://<your-aiostreams-host>:<port>/api/v1/status`.
+*   **Environment Variables:**
+    *   These have changed significantly and are covered in the next section.
 
-**Migration Steps for Docker Compose:**
-1.  Stop your v1 AIOStreams container (e.g., `docker compose down`).
-2.  Modify your `compose.yaml` according to the v2 example above.
-3.  Ensure your environment variables (in `.env` or the `environment:` block) are updated as per Section 2 below.
-4.  Pull the new v2 image (e.g., `docker compose pull`).
-5.  Start the v2 container (e.g., `docker compose up -d`).
+**General Migration Steps for Deployment Configuration:**
+1.  Stop your v1 AIOStreams instance.
+2.  Modify your deployment configuration (e.g., `compose.yaml`, Kubernetes deployment files, systemd service files, etc.) to:
+    *   **ADD THE REQUIRED PERSISTENT VOLUME MOUNT** targeting `/app/data` inside the container.
+    *   Remove or update any health check configurations.
+3.  Ensure your environment variables are updated as per Section 2 below.
+4.  Deploy/start your v2 AIOStreams instance using the new configuration and image.
 
 ---
 
