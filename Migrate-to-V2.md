@@ -147,6 +147,10 @@ Here’s a summary of notable changes:
     *   **V2 Levels:** `error`, `warn`, `info`, `http`, `verbose`, `debug`, `silly`.
     *   **Action:** Update to one of the new v2 levels if you have this set. `info` is a good default.
 
+*   **`SHOW_DIE`**
+    *   **Change:** Removed.
+    *   **Behavior:** Results will no longer show a game die emoji.
+
 *   **`ALIASED_CONFIGURATIONS`** (Formerly `CUSTOM_CONFIGS`)
     *   **Change:** Format and endpoint structure.
     *   **V1 Behavior:** Accepted a JSON string of `{"aliasName": "configString"}`. Accessed at `/aliasName/manifest.json`.
