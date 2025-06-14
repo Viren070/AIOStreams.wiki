@@ -156,8 +156,7 @@ Private ElfHosted instances have Torrentio enabled, avoid ratelimits of other El
 ## Cloudflare Workers
 
 > [!IMPORTANT]
-> Cloudflare Workers can be considered deprecated, and it is not certain that I will maintain it. I do not recommend using this option. 
-> I recommend trying Koyeb or using a private ElfHosted instance 
+> As of 13/06/24, this method will no longer work. The cloudflare worker has been removed from the repository in preparation for V2. Please wait until the announcement of V2 for more information.
 
 This addon can be deployed as a [Cloudflare Worker](https://workers.cloudflare.com/).
 
