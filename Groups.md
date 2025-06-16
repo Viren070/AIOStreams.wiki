@@ -69,7 +69,7 @@ These are used with your counts and constants to make the final `true` or `false
 4.  **Group 2: Run if Group 1 found no 4K streams OR if it took Group 1 longer than 5 seconds (5000ms).**
     *   Condition: `count(resolution(previousStreams, '4k')) == 0 or previousGroupTimeTaken > 5000`
 
-# AIOStreams Function Reference
+
 
 ## Complete Function Reference
 
