@@ -32,7 +32,7 @@ AIOStreams v2 introduces critical changes to how it's deployed and managed, prim
 
 Two key things have changed:
 
-1.  **YOU NEED TO ADD A VOLUME MOUNT.** AIOStreams v2 requires a persistent volume to store its database (e.g., `db.sqlite` if using SQLite) and other configuration data. Without this, your configurations will be lost when the AIOStreams instance restarts.
+1.  **YOU NEED TO ADD A VOLUME MOUNT.** AIOStreams v2 requires a persistent volume to store its database (e.g., `db.sqlite` if using SQLite) and other configuration data. Without this, your configurations will be lost when the AIOStreams instance restarts. The default volume within the container that needs to be mounted is `/app/data`
 2.  The **previous v1 health check endpoint (`/health`) is no longer valid.** Using the old health check will cause your container or service to report as unhealthy.
 
 **If you are using Docker (e.g., with Docker Compose):**
@@ -124,6 +124,12 @@ Many environment variables have been renamed, removed, or have new behaviors in 
 
 Here’s a summary of notable changes:
 
+
+*   **`SECRET_KEY`**
+    *   **Change:** Stricter requirements and is now **required**.
+    *   **Behavior:** Previously, 32-character keys of any kind were allowed for backward compatibility. V2 now **requires a 64-character hexadecimal key.**
+    *   **Action:** If you had a custom `SECRET_KEY`, generate a new 64-character hex key. If this variable is not set correctly, AIOStreams will fail to start.
+
 *   **`ADDON_PASSWORD`** (Formerly `API_KEY`)
     *   **Change:** Renamed.
     *   **Action:** Update `API_KEY` to `ADDON_PASSWORD` in your `.env` file or environment configuration. This password protects your AIOStreams instance.
@@ -135,11 +141,6 @@ Here’s a summary of notable changes:
 *   **`DETERMINISTIC_ADDON_ID`**
     *   **Change:** Removed.
     *   **Behavior:** The v2 behavior of adjusting the addon ID for different configurations (to ensure uniqueness in Stremio) can no longer be disabled. This is now standard.
-
-*   **`SECRET_KEY`**
-    *   **Change:** Stricter requirements.
-    *   **Behavior:** Previously, 32-character keys of any kind were allowed for backward compatibility. V2 now **requires a 64-character hexadecimal key.**
-    *   **Action:** If you had a custom `SECRET_KEY`, generate a new 64-character hex key. If this variable is not set correctly, AIOStreams will fail to start.
 
 *   **`DATABASE_URI`**
     *   **Change:** New variable.
