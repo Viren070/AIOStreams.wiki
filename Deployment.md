@@ -2,7 +2,9 @@ This page covers the ways that this addon can be deployed.
 
 ## Docker
 
-[Docker](https://docs.docker.com/get-docker/) is a quick and convenient way to run this. Official images are available at the [ghcr.io](https://github.com/Viren070/AIOStreams/pkgs/container/aiostreams) and [docker.io](https://hub.docker.com/r/viren070/aiostreams) registries
+[Docker](https://docs.docker.com/get-docker/) is a quick and convenient way to run this. Official images are available at the [ghcr.io](https://github.com/Viren070/AIOStreams/pkgs/container/aiostreams) and [docker.io](https://hub.docker.com/r/viren070/aiostreams) registries.
+
+You can use either the `latest` tag to get the latest stable release, or the `nightly` tag to get the latest build available - it builds off of every commit made to the repository.
 
 Rather than running this on a personal device, you can follow these instructions to run it on a server or VPS.
 You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/oracle) for this, or some cheap ones found on [LowEndBox](https://lowendbox.com/).
@@ -50,12 +52,6 @@ services:
       - 3000:3000
     env_file:
       - .env
-    healthcheck:
-      test: wget -qO- http://localhost:3000/health
-      interval: 1m
-      timeout: 10s
-      retries: 5
-      start_period: 10s
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.aiostreams.rule=Host(`aiostreams.example.com`)"
@@ -113,22 +109,22 @@ If you are looking for a more complete `compose.yaml` with more addons, you can 
 
 ### Docker CLI
 
-You can use the prebuilt images using one of the following commands:
+You can use the prebuilt images using one of the following commands, just make sure to provide a `SECRET_KEY` as AIOStreams will not start without it. 
+See the https://github.com/Viren070/AIOStreams/blob/main/.env.sample for details on generating one, as it requires a specific format. 
 
 **GitHub Container Registry**:
 
 ```
-docker run -p 8080:3000 ghcr.io/viren070/aiostreams:latest
+docker run -p 8080:3000 -e SECRET_KEY=Your64CharacterHexKeyGoesHere -v aiostreams-data:/app/data ghcr.io/viren070/aiostreams:latest
 ```
 
 **Docker Hub**:
 
 ```
-docker run -p 8080:3000 viren070/aiostreams:latest
+docker run -p 8080:3000 -e SECRET_KEY=Your64CharacterHexKeyGoesHere -v aiostreams-data:/app/data viren070/aiostreams:latest
 ```
 
-If you would like to pass one of the [environment variables](CONFIGURING.md), you can provide the -e flag, e.g. to provide a SECRET_KEY (recommended, see [CONFIGURING.md](CONFIGURING.md) for how to generate a secret key.):
-
+If you would like to pass one of the [environment variables](CONFIGURING.md), you can provide the -e flag, e.g. to provide a SECRET_KEY 
 ```
 docker run -p 8080:3000 -e SECRET_KEY=... viren070/aiostreams:latest
 ```
@@ -153,78 +149,7 @@ AIOStreams is available as a [paid product on ElfHosted](https://store.elfhosted
 
 Private ElfHosted instances have Torrentio enabled, avoid ratelimits of other ElfHosted instances, and your instance itself will also have no rate limit. 
 
-## Cloudflare Workers
 
-> [!IMPORTANT]
-> As of 13/06/24, this method will no longer work. The cloudflare worker has been removed from the repository in preparation for V2. Please wait until the announcement of V2 for more information.
-
-This addon can be deployed as a [Cloudflare Worker](https://workers.cloudflare.com/).
-
-> [!NOTE]
-> Cloudflare Workers cannot make requests to other Cloudflare Workers from the same account. If you have deployed the Stremio GDrive addon already on a Cloudflare account, the AIOStreams worker on the same account will not be able to fetch streams from your Stremio GDrive worker.
-
-> [!WARNING]
-> A Cloudflare Worker may get blocked by Torrentio. You may also encounter a build error, in which case you will have to edit the code slightly and lose the functionality of the `ADDON_PROXY` environment variable
-
-There are 2 methods to do this. Method 2 requires you to have Git and Node.js installed, method 1 does not, and only requires a web browser and a Cloudflare account.
-
-**Method 1**
-
-1. Fork my GitHub repository.
-2. Head to the [Cloudflare Dashboard](https://dash.cloudflare.com/sign-up/workers-and-pages), signing up for an account if needed.
-3. Click the `Create` button and call your worker `aiostreams`
-4. Click `Continue to project` after it's done creating
-5. Go to the `Settings` tab.
-6. Scroll down to the `Build` section, and click `Connect` on the Git repository option.
-   - Choose your GitHub account, and the repository you created earlier when forking my repository
-   - Leave the branch as main
-   - Build command:
-     ```bash
-     npm install | npm run build
-     ```
-   - Deploy command:
-     ```bash
-     npm run deploy:cloudflare-worker
-     ```
-7. Click `Connect`
-8. Trigger a redeployment by editing the README file at your fork (you can just add a letter and click commit changes)
-9. You can find the URL for your cloudflare worker by clicking `View version` at the `Deployments` tab under the `Active deployments` section
-
-If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959), editing the code at your forked GitHub repository.
-
-**Method 2**
-
-1. Sign up for a [Cloudflare Account](https://dash.cloudflare.com/sign-up/workers-and-pages)
-2. Install Node.js (I would recommend using package managers e.g. fnm on Windows)
-3. Install Git
-4. Run the following commands:
-
-```bash
-git clone https://github.com/Viren070/AIOStreams.git
-cd AIOStreams
-npm i
-npm run build
-npm run deploy:cloudflare-worker
-```
-
-If you get an error about the `node:sqlite` module, follow [these instructions](https://github.com/Viren070/AIOStreams/issues/32#issuecomment-2602643959)
-
-#### Updating
-
-**Method 1**
-
-Go to your forked GitHub repository and click sync fork. This should trigger a deployment, if not follow the same steps above to redeploy.
-
-**Method 2**
-
-To update the addon, you can simply run the following commands to pull the latest changes, build the project, and deploy the worker.
-This will update the worker with the latest changes, which may not be stable. In case, you get the build error about `node:sqlite` again, follow the instructions linked above again.
-
-```
-git pull --rebase
-npm run build
-npm run deploy:cloudflare-worker
-```
 
 ## Heroku (paid)
 
@@ -267,7 +192,7 @@ You need Node.js and git installed. Node v22 and npm v10.9 were used in the deve
    ```
 4. Run project
    ```
-   npm run start:addon
+   npm run start
    ```
 5. Go to `http://localhost:3000/configure`
 
