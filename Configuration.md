@@ -9,23 +9,9 @@ With encryption, someone who has your manifest URL can't directly see your API k
 
 ### Environment Variables
 
-Please see the [sample .env file](https://github.com/Viren070/AIOStreams/blob/main/.env.sample) (or the outdated [CONFIGURING.md](https://github.com/Viren070/AIOStreams/blob/main/CONFIGURING.md)) for a list of environment variables that can be set.
+Please see the [sample .env file](https://github.com/Viren070/AIOStreams/blob/main/.env.sample) for a list of environment variables that can be set.
 
-Below, you can find how to set environment variables for the different methods of deployment.
 
-### Cloudflare Workers
+Some methods of deployments will allow a .env file (like Docker), which is recommended in order to keep things organised. Simply take the sample .env linked above and fill in the values as necessary
 
-Unfortunately, it is not currently possible to set environment variables for this addon on a Cloudflare Worker. You will have to modify the code directly. You can look in `packages/utils/src/settings.ts` to change the default values.
-
-### Local
-
-You can set environment variables using a .env file in the root of the project.
-
-```
-ADDON_NAME=AIOStreams
-ADDON_ID=aiostreams.viren070.com
-PORT=3000
-SECRET_KEY=your_secret_key
-COMET_URL=https://comet.elfhosted.com/
-...
-```
+Others may require you to manually add the name and value for each environment variable separately in the settings for the deployment.
