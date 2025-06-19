@@ -15,7 +15,7 @@ You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/orac
 
    ```bash
    curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/compose.yaml
-   curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/.env.sample -o .env
+   curl -o .env https://raw.githubusercontent.com/Viren070/AIOStreams/main/.env.sample
    ```
 
 2. Edit the `.env` file to your liking.
