@@ -57,7 +57,7 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Returns:** A number.
     *   **Example (Group Condition):** `count(previousStreams) < 5`
 
-*   **`not(streamsToExclude: ParsedStream[], originalStreamList: ParsedStream[])`**
+*   **`negate(streamsToExclude: ParsedStream[], originalStreamList: ParsedStream[])`**
     *   **Purpose:** Returns a new list of streams from `originalStreamList` that are NOT present in `streamsToExclude`.
     *   **Parameters:**
         *   `streamsToExclude`: An array of streams to exclude.
