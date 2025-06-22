@@ -38,7 +38,7 @@ Functions help you filter and count streams to get the information you need. The
 
 For example, `count(cached(previousStreams))` gives you the number of cached streams from the last group. You can then compare this: `count(cached(previousStreams)) > 0`.
 
-> For a complete list of all available functions like `cached()`, `resolution()`, `service()`, and more, please see the full **[Stream Expression Language](.[/Stream-Expression-Language-(SEL)-Reference.m](https://github.com/Viren070/AIOStreams/wiki/Stream-Expression-Language)d)**.
+> For a complete list of all available functions like `cached()`, `resolution()`, `service()`, and more, please see the full **[Stream Expression Language](https://github.com/Viren070/AIOStreams/wiki/Stream-Expression-Language)**.
 
 ## Quick Examples:
 
