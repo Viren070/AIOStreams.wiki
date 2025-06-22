@@ -48,158 +48,186 @@ The constants available to you depend on which AIOStreams feature you are using 
 
 ## Complete Function Reference
 
+### Utility Functions
+
 *   **`count(streams: ParsedStream[])`**
-    *   **Purpose:** Returns the total number of stream objects in the provided `streams` array.
+    *   **Purpose:** Returns the total number of stream objects in the provided `streams` array. Primarily used in Group Conditions.
     *   **Parameters:**
         *   `streams`: An array of stream objects (e.g., `previousStreams`, `totalStreams`, or the result of another filter function).
     *   **Returns:** A number.
-    *   **Example:** `count(previousStreams)`
+    *   **Example (Group Condition):** `count(previousStreams) < 5`
 
-*   **`regexMatched(streams: ParsedStream[], regexFilterName?: string)`**
-    *   **Purpose:** Filters the `streams` array to include only those streams that have matched one of your configured Regex Filters in AIOStreams.
+*   **`not(streamsToExclude: ParsedStream[], originalStreamList: ParsedStream[])`**
+    *   **Purpose:** Returns a new list of streams from `originalStreamList` that are NOT present in `streamsToExclude`.
+    *   **Parameters:**
+        *   `streamsToExclude`: An array of streams to exclude.
+        *   `originalStreamList`: The complete array of streams to filter from.
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `not(quality(streams, 'CAM', 'TS'), streams)` returns all streams except for CAM and TS quality.
+
+*   **`merge(streamArrays: ParsedStream[]...)`**
+    *   **Purpose:** Combines multiple arrays of streams into a single array, removing any duplicate streams.
+    *   **Parameters:**
+        *   `streamArrays`: Two or more arrays of stream objects.
+    *   **Returns:** A single, merged array of stream objects.
+    *   **Example:** `merge(visualTag(streams, 'DV'), audioTag(streams, 'Atmos'))` returns a single list of all streams that are either Dolby Vision or have Atmos audio.
+
+### Filter Functions
+
+*   **`regexMatched(streams: ParsedStream[], ...regexFilterNames: string[])`**
+    *   **Purpose:** Filters for streams that have matched one of your configured Regex Filters.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `regexFilterName` (optional string): If provided, only returns streams that matched the *specific* Regex Filter by its name (the name you gave the filter in the AIOStreams UI). If omitted, returns streams that matched *any* of your Regex Filters.
+        *   `regexFilterNames` (optional strings): If provided, returns streams that matched any of the *specific* Regex Filters by name. If omitted, returns streams that matched *any* Regex Filter.
     *   **Returns:** An array of stream objects.
-    *   **Example (any regex match):** `count(regexMatched(previousStreams)) > 0`
-    *   **Example (specific regex match):** `count(regexMatched(totalStreams, 'MyHighQualityFilter')) > 0`
+    *   **Example (any match):** `regexMatched(streams)`
+    *   **Example (specific match):** `regexMatched(streams, 'MyHighQualityFilter', 'MyOtherFilter')`
 
-*   **`indexer(streams: ParsedStream[], indexerName: string)`**
-    *   **Purpose:** Filters the `streams` array by the name of the originating addon/indexer (as AIOStreams sees it).
+*   **`regexMatchedInRange(streams: ParsedStream[], min: number, max: number)`**
+    *   **Purpose:** Filters for streams where the matched Regex Filter's index is within a specified range.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `indexerName` (string): The exact name of the addon/indexer. This is usually the name you see in your AIOStreams addon list or the name the addon reports. This is case sensitive.
+        *   `min` (number): The minimum index (inclusive).
+        *   `max` (number): The maximum index (inclusive).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(indexer(previousStreams, '1337x')) == 0`
+    *   **Example:** `regexMatchedInRange(streams, 0, 5)`
 
-*   **`resolution(streams: ParsedStream[], resolutionName: string)`**
-    *   **Purpose:** Filters the `streams` array by video resolution.
+*   **`indexer(streams: ParsedStream[], ...indexerNames: string[])`**
+    *   **Purpose:** Filters streams by the name of the originating indexer.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `resolutionName` (string): The desired resolution string
-            *   **Accepted Values:** `2160p`, `1440p`, `1080p`, `720p`, `576p`, `480p`, `360p`, `240p`, `144p`, `Unknown`
+        *   `indexerNames` (strings): One or more indexer names (case-sensitive).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(resolution(totalStreams, '1080p')) < 5`
+    *   **Example:** `indexer(streams, '1337x', 'RARBG')`
 
-*   **`quality(streams: ParsedStream[], qualityName: string)`**
-    *   **Purpose:** Filters the `streams` array by a general quality tag (often derived from resolution or other metadata).
+*   **`resolution(streams: ParsedStream[], ...resolutionNames: string[])`**
+    *   **Purpose:** Filters streams by video resolution.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `qualityName` (string): The desired quality string.
-            *   **Accepted Values:** `Bluray REMUX`, `Bluray`, `WEB-DL`, `WEBRip`, `HDRip`, `HC HD-Rip`, `DVDRip`, `HDTV`, `CAM`, `TS`, `TC`, `SCR`, `Unknown`
+        *   `resolutionNames` (strings): One or more resolution strings.
+            *   **Accepted Values:** `'2160p'`, `'1440p'`, `'1080p'`, `'720p'`, `'576p'`, `'480p'`, `'360p'`, `'240p'`, `'144p'`, `'Unknown'`
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(quality(previousStreams, 'HD')) > 2`
+    *   **Example:** `resolution(streams, '2160p', '1080p')`
 
-*   **`encode(streams: ParsedStream[], encodeName: string)`**
-    *   **Purpose:** Filters the `streams` array by video encoding format.
+*   **`quality(streams: ParsedStream[], ...qualityNames: string[])`**
+    *   **Purpose:** Filters streams by a general quality tag.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `encodeName` (string): The desired encoding format (e.g., `'H.264'`, `'H.265'`, `'HEVC'`, `'x264'`, `'x265'`).
+        *   `qualityNames` (strings): One or more quality strings.
+            *   **Accepted Values:** `'Bluray REMUX'`, `'Bluray'`, `'WEB-DL'`, `'WEBRip'`, `'HDRip'`, `'HC HD-Rip'`, `'DVDRip'`, `'HDTV'`, `'CAM'`, `'TS'`, `'TC'`, `'SCR'`, `'Unknown'`
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(encode(previousStreams, 'H.265')) > 0`
+    *   **Example:** `quality(streams, 'Bluray', 'WEB-DL')`
 
-*   **`type(streams: ParsedStream[], streamType: string)`**
-    *   **Purpose:** Filters the `streams` array by the type of the stream.
+*   **`encode(streams: ParsedStream[], ...encodeNames: string[])`**
+    *   **Purpose:** Filters streams by video encoding format.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `streamType` (string): The type of stream.
-            *   **Accepted Values:** `debrid`, `usenet`, `http`, `live`, `p2p`, `external`, `youtube`
+        *   `encodeNames` (strings): One or more encoding formats (e.g., `'H.264'`, `'H.265'`, `'HEVC'`, `'x264'`, `'x265'`).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(type(totalStreams, 'debrid')) > 0`
+    *   **Example:** `encode(streams, 'H.265', 'HEVC')`
 
-*   **`visualTag(streams: ParsedStream[], visualTagName: string)`**
-    *   **Purpose:** Filters the `streams` array by visual tags (e.g., HDR, DV, etc.).
+*   **`type(streams: ParsedStream[], ...streamTypes: string[])`**
+    *   **Purpose:** Filters streams by their type.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `visualTagName` (string): The desired visual tag (e.g., `'HDR'`, `'DV'`, `'HDR10'`).
+        *   `streamTypes` (strings): One or more stream types.
+            *   **Accepted Values:** `'debrid'`, `'usenet'`, `'http'`, `'live'`, `'p2p'`, `'external'`, `'youtube'`
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(visualTag(previousStreams, 'HDR')) > 0`
+    *   **Example:** `type(streams, 'debrid', 'p2p')`
 
-*   **`audioTag(streams: ParsedStream[], audioTagName: string)`**
-    *   **Purpose:** Filters the `streams` array by audio format tags.
+*   **`visualTag(streams: ParsedStream[], ...visualTagNames: string[])`**
+    *   **Purpose:** Filters streams by visual tags (e.g., HDR, DV).
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `audioTagName` (string): The desired audio tag (e.g., `'Atmos'`, `'DTS'`, `'AC3'`).
+        *   `visualTagNames` (strings): One or more visual tags (e.g., `'HDR'`, `'DV'`, `'HDR10'`).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(audioTag(totalStreams, 'Atmos')) > 0`
+    *   **Example:** `visualTag(streams, 'HDR', 'DV')`
 
-*   **`audioChannels(streams: ParsedStream[], audioChannelsName: string)`**
-    *   **Purpose:** Filters the `streams` array by audio channel configuration.
+*   **`audioTag(streams: ParsedStream[], ...audioTagNames: string[])`**
+    *   **Purpose:** Filters streams by audio format tags.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `audioChannelsName` (string): The desired audio channel configuration (e.g., `'5.1'`, `'7.1'`, `'2.0'`).
+        *   `audioTagNames` (strings): One or more audio tags (e.g., `'Atmos'`, `'DTS'`, `'AC3'`).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(audioChannels(previousStreams, '5.1')) > 0`
+    *   **Example:** `audioTag(streams, 'Atmos', 'DTS-HD MA')`
 
-*   **`language(streams: ParsedStream[], languageName: string)`**
-    *   **Purpose:** Filters the `streams` array by language.
+*   **`audioChannels(streams: ParsedStream[], ...audioChannelsNames: string[])`**
+    *   **Purpose:** Filters streams by audio channel configuration.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `languageName` (string): The desired language (e.g., `'English'`, `'Spanish'`, `'French'`).
+        *   `audioChannelsNames` (strings): One or more audio channel configurations (e.g., `'5.1'`, `'7.1'`, `'2.0'`).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(language(totalStreams, 'English')) > 0`
+    *   **Example:** `audioChannels(streams, '7.1', '5.1')`
+
+*   **`language(streams: ParsedStream[], ...languageNames: string[])`**
+    *   **Purpose:** Filters streams by language.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `languageNames` (strings): One or more languages (e.g., `'English'`, `'Spanish'`, `'French'`).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `language(streams, 'English')`
 
 *   **`seeders(streams: ParsedStream[], minSeeders?: number, maxSeeders?: number)`**
-    *   **Purpose:** Filters the `streams` array by torrent seeder count range.
+    *   **Purpose:** Filters streams by torrent seeder count.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `minSeeders` (optional number): Minimum number of seeders required.
-        *   `maxSeeders` (optional number): Maximum number of seeders allowed.
+        *   `minSeeders` (optional number): Minimum seeders required.
+        *   `maxSeeders` (optional number): Maximum seeders allowed.
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(seeders(previousStreams, 10)) > 0`
-    *   **Example (range):** `count(seeders(totalStreams, 5, 100)) > 0`
+    *   **Example (minimum):** `seeders(streams, 10)`
+    *   **Example (range):** `seeders(streams, 5, 100)`
 
 *   **`size(streams: ParsedStream[], minSize?: string | number, maxSize?: string | number)`**
-    *   **Purpose:** Filters the `streams` array by file size range.
+    *   **Purpose:** Filters streams by file size.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `minSize` (optional string or number): Minimum file size. Can be a number (bytes) or string with units (e.g., `'1GB'`, `'500MB'`).
-        *   `maxSize` (optional string or number): Maximum file size. Can be a number (bytes) or string with units (e.g., `'5GB'`, `'2TB'`).
+        *   `minSize` (optional): Minimum size (e.g., `'1GB'`, `'500MB'`, or bytes as a number).
+        *   `maxSize` (optional): Maximum size (e.g., `'5GB'`, `'2TB'`, or bytes as a number).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(size(previousStreams, '1GB', '10GB')) > 0`
+    *   **Example:** `size(streams, '1GB', '10GB')`
 
-*   **`service(streams: ParsedStream[], serviceName: string)`**
-    *   **Purpose:** Filters the `streams` array by a specific Debrid service.
+*   **`service(streams: ParsedStream[], ...serviceNames: string[])`**
+    *   **Purpose:** Filters streams by a specific Debrid service.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `serviceName` (string): The identifier for the Debrid service.
+        *   `serviceNames` (strings): One or more Debrid service identifiers.
             *   **Accepted Values:** `'realdebrid'`, `'debridlink'`, `'alldebrid'`, `'torbox'`, `'pikpak'`, `'seedr'`, `'offcloud'`, `'premiumize'`, `'easynews'`, `'easydebrid'`
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(service(previousStreams, 'realdebrid')) > 0`
+    *   **Example:** `service(streams, 'realdebrid', 'premiumize')`
 
 *   **`cached(streams: ParsedStream[])`**
-    *   **Purpose:** Filters the `streams` array and returns a new array containing only streams that are marked as cached by a Debrid service.
+    *   **Purpose:** Filters for streams that are marked as cached by a Debrid service.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(cached(previousStreams)) > 0`
+    *   **Example:** `cached(streams)`
 
 *   **`uncached(streams: ParsedStream[])`**
-    *   **Purpose:** Filters the `streams` array and returns a new array containing only streams that are specifically *not* marked as cached.
+    *   **Purpose:** Filters for streams that are *not* marked as cached.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(uncached(totalStreams)) == 0`
+    *   **Example:** `uncached(streams)`
 
-*   **`releaseGroup(streams: ParsedStream[], releaseGroupName: string)`**
-    *   **Purpose:** Filters the `streams` array by the parsed release group from the stream's filename or title.
+*   **`releaseGroup(streams: ParsedStream[], ...releaseGroupNames: string[])`**
+    *   **Purpose:** Filters streams by the release group.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `releaseGroupName` (string): The release group name (e.g., `'FLUX'`, `'RARBG'`). This is case-sensitive.
+        *   `releaseGroupNames` (strings): One or more release group names (case-sensitive).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(releaseGroup(totalStreams, 'FLUX')) > 0`
+    *   **Example:** `releaseGroup(streams, 'FLUX', 'RARBG')`
 
-*   **`addon(streams: ParsedStream[], addonName: string)`**
-    *   **Purpose:** Filters the `streams` array by the specific addon name that provided the stream.
+*   **`addon(streams: ParsedStream[], ...addonNames: string[])`**
+    *   **Purpose:** Filters streams by the addon name that provided it.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `addonName` (string): The exact name of the addon. This is case-sensitive.
+        *   `addonNames` (strings): One or more addon names (case-sensitive).
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(addon(previousStreams, 'Torrentio')) > 0`
+    *   **Example:** `addon(streams, 'Torrentio', 'Knightcrawler')`
 
 *   **`library(streams: ParsedStream[])`**
-    *   **Purpose:** Filters the `streams` array and returns only streams that are marked as being from a personal library.
+    *   **Purpose:** Filters for streams marked as being from a personal library.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
-    *   **Example:** `count(library(totalStreams)) > 0`
+    *   **Example:** `library(streams)`
