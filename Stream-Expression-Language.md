@@ -1,5 +1,3 @@
-# Stream Expression Language (SEL) Reference
-
 The Stream Expression Language (SEL) is a powerful feature in AIOStreams that allows you to write custom logic to filter, select, and evaluate lists of streams. It is used by features like **Groups** and **Stream Selectors**.
 
 This page serves as the complete technical reference for SEL syntax, operators, and functions.
