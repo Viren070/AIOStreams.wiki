@@ -22,7 +22,7 @@ The Grouping feature in AIOStreams lets you control *when* different sets of you
 
 To make a group run, you must write a condition that results in a `true` value. To skip a group, the condition must result in `false`.
 
-You build these conditions using the **[Stream Expression Language (SEL)](./Stream-Expression-Language-(SEL)-Reference.md)**.
+You build these conditions using the **[Stream Expression Language (SEL)](https://github.com/Viren070/AIOStreams/wiki/Stream-Expression-Language)**.
 
 ### Key Ingredients for Group Conditions:
 
