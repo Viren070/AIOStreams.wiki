@@ -14,7 +14,9 @@ These are used to compare values and combine logic.
 *   **Comparison:** `==` (equals), `!=` (not equals), `>` (greater than), `<` (less than), `>=` (greater than or equal), `<=` (less than or equal)
 *   **Addition/Subtraction:** `+` (add), `-` (subtract)
 *   **Logical:** `and`, `or`, `not`
+*   **Conditional:** `x ? y : z` (Ternary conditional - if x is true, then y else z)
 *   **Grouping:** `()` (used to control the order of operations, just like in math).
+
 
 ### Working with Stream Lists
 Most functions either take a list of streams as input or produce a list of streams as output. You can chain functions together to create powerful, multi-step filters. This is called **nesting**.
