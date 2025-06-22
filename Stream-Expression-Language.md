@@ -12,6 +12,7 @@ An expression in SEL is a combination of constants, functions, and operators tha
 These are used to compare values and combine logic.
 
 *   **Comparison:** `==` (equals), `!=` (not equals), `>` (greater than), `<` (less than), `>=` (greater than or equal), `<=` (less than or equal)
+*   **Addition/Subtraction:** `+` (add), `-` (subtract)
 *   **Logical:** `and`, `or`, `not`
 *   **Grouping:** `()` (used to control the order of operations, just like in math).
 
