@@ -63,7 +63,7 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `streamsToExclude`: An array of streams to exclude.
         *   `originalStreamList`: The complete array of streams to filter from.
     *   **Returns:** An array of stream objects.
-    *   **Example:** `not(quality(streams, 'CAM', 'TS'), streams)` returns all streams except for CAM and TS quality.
+    *   **Example:** `negate(quality(streams, 'CAM', 'TS'), streams)` returns all streams except for CAM and TS quality.
 
 *   **`merge(streamArrays: ParsedStream[]...)`**
     *   **Purpose:** Combines multiple arrays of streams into a single array, removing any duplicate streams.
