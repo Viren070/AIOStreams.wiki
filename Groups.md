@@ -36,7 +36,7 @@ You build these conditions using the **[Stream Expression Language (SEL)](https:
 **2. Functions (Tools to check streams):**
 Functions help you filter and count streams to get the information you need. The most important function for group conditions is `count()`, which tells you how many streams are in a list. You use this to compare against a number.
 
-For example, `count(cached(previousStreams))` gives you the number of cached streams from the last group. You can then compare this: `count(cached(previousStreams)) > 0`.
+For example, `count(cached(previousStreams))` gives you the number of cached streams from the last group. You can then compare this: `count(cached(previousStreams)) > 0`. This results in a true/false value.
 
 > For a complete list of all available functions like `cached()`, `resolution()`, `service()`, and more, please see the full **[Stream Expression Language](https://github.com/Viren070/AIOStreams/wiki/Stream-Expression-Language)**.
 
