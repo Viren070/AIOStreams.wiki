@@ -52,7 +52,7 @@ For example, `count(cached(previousStreams))` gives you the number of cached str
     *   Condition: `queryType == "series" and count(resolution(totalStreams, '1080p')) < 2`
 
 4.  **Group 2: Run if Group 1 found no 4K streams OR if it took Group 1 longer than 5 seconds (5000ms).**
-    *   Condition: `count(resolution(previousStreams, '4k')) == 0 or previousGroupTimeTaken > 5000`
+    *   Condition: `count(resolution(previousStreams, '2160p')) == 0 or previousGroupTimeTaken > 5000`
 
 ## Tips for Success:
 
