@@ -71,6 +71,14 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `streamArrays`: Two or more arrays of stream objects.
     *   **Returns:** A single, merged array of stream objects.
     *   **Example:** `merge(visualTag(streams, 'DV'), audioTag(streams, 'Atmos'))` returns a single list of all streams that are either Dolby Vision or have Atmos audio.
+*   **`slice(streams: ParsedStream[], start: number, end: number)`**
+    *   **Purpose:** Returns a section ("slice") of the streams parameter between the given indexes. For both start and end, a negative index can be used to indicate an offset from the end of the array. For example, -2 refers to the second to last element of the array.
+    *   **Parameters:**
+        *   `streams`: An array of streams to take a slice from
+        *   `start`: The beginning index of the specified portion of the array
+        *   `end`: The end index of the specified portion of the array. This is exclusive of the element at the index 'end'
+    *   **Returns:** An array of stream objects
+    *   **Example:** `slice(addon(streams, 'TorBox'), 0, 5)` returns the first 5 streams from the TorBox addon.
 
 ### Filter Functions
 
