@@ -24,11 +24,11 @@ Most functions either take a list of streams as input or produce a list of strea
 **Example of Nesting:**
 To get a *count* of only the *4K* streams that are also *cached*, you would nest the functions like this:
 
-`count(resolution(cached(streams), '4k'))`
+`count(resolution(cached(streams), '2160p'))`
 
 *   **How it reads:**
     1.  `cached(streams)`: First, get a list of only the cached streams.
-    2.  `resolution(..., '4k')`: Then, from that list, get a new list of only the ones that are 4K.
+    2.  `resolution(..., '2160p')`: Then, from that list, get a new list of only the ones that are 4K.
     3.  `count(...)`: Finally, count how many streams are in that final list.
 
 ### Context-Specific Constants
