@@ -57,6 +57,8 @@ services:
       - "traefik.http.routers.aiostreams.rule=Host(`aiostreams.example.com`)"
       - "traefik.http.routers.aiostreams.entrypoints=websecure"
       - "traefik.http.routers.aiostreams.tls.certresolver=letsencrypt"
+    volumes:
+      - ./data:/app/data
 
   traefik:
     image: traefik:v3
