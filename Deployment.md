@@ -69,6 +69,7 @@ services:
     ports:
       - 443:443
     command:
+      - '--ping=true'
       - '--api=true'
       - '--api.dashboard=false'
       - '--api.insecure=false'
