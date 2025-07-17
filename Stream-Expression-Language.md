@@ -76,7 +76,7 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Parameters:**
         *   `streams`: An array of streams to take a slice from
         *   `start`: The beginning index of the specified portion of the array
-        *   `end`: The end index of the specified portion of the array. This is exclusive of the element at the index 'end'
+        *   `end`: The end index of the specified portion of the array. This is exclusive of the element at the index 'end'. If end is undefined/ommitted, then the slice extends to the end of the array.
     *   **Returns:** An array of stream objects
     *   **Example:** `slice(addon(streams, 'TorBox'), 0, 5)` returns the first 5 streams from the TorBox addon.
 
