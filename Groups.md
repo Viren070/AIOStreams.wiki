@@ -5,18 +5,26 @@ The Grouping feature in AIOStreams lets you control *when* different sets of you
 **Why use Grouping?**
 *   Make your favorite or fastest addons search first.
 *   Only use backup or slower addons if your main ones don't find enough streams.
-*   Speed up results by not always asking *all* your addons for streams at once.
+*   Speed up results by not always asking *all* your addons for streams at once and waiting for them all to respond.
 
 ## How It Works: The Basics
 
-1.  **Group 1 Always Runs:** Addons in your first group ("Group 1") will always search for streams.
-2.  **Other Groups Need a "Go Ahead":** For Group 2, Group 3, and so on, you set a **Condition**.
-3.  **Condition Check:** Before searching a group (like Group 2), AIOStreams checks its Condition.
-    *   If the Condition is `true`: The addons in that group will search.
-    *   If the Condition is `false`: That group **and all subsequent groups are skipped.**
-4.  **Step-by-Step:** This happens for each group in order. If a group's condition is false, no further groups are processed.
 
-**Example:** You can tell Group 2, "Only search if Group 1 found less than 5 streams." If this condition is met, Group 2 runs. If not, Group 2 (and any Group 3, 4, etc.) will be skipped.
+1. **Parallel Fetch Start:** AIOStreams begins fetching from **all groups** at once.
+2. **Evaluate as Results Arrive:**  
+   - As soon as **Group 1** responds, AIOStreams immediately checks **Group 2**’s Condition.  
+   - If the Condition is `false`, AIOStreams **ignores any pending results** from Group 2 (and beyond) and **exits early**.  
+   - If the Condition is `true`, AIOStreams will include Group 2’s results once they arrive and then check Group 3’s Condition, and so on.
+3. **Early Exit:** The moment a group's Condition evaluates to `false`, **all subsequent groups** (those whose results are still pending) are skipped—no waiting or processing.
+4. **Final Results:** You’ll receive results only from Group 1 and any later groups whose Conditions were met before an early exit occurred.
+
+---
+
+**Example:**  
+- AIOStreams fires off fetches for Group 1, Group 2, Group 3 concurrently.  
+- Group 1 returns 3 streams → check “Group 2 Condition.”  
+- If you’ve set Group 2 to “only run if Group 1 found fewer than 5 streams” and that Condition is **false**, AIOStreams ignores Group 2 and Group 3 entirely and returns just Group 1’s results immediately.  
+- If the Condition is **true**, AIOStreams waits for Group 2 to finish and includes their streams as they arrive. The process then repeats as Group 3's condition is evaluated, until either all groups get processed, or an early exit occurs.
 
 ## Building Group Conditions
 
