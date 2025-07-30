@@ -9,8 +9,27 @@ You can use either the `latest` tag to get the latest stable release, or the `ni
 Rather than running this on a personal device, you can follow these instructions to run it on a server or VPS.
 You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/oracle) for this, or some cheap ones found on [LowEndBox](https://lowendbox.com/).
 
->[!NOTE]
-> Torrentio and other strem.fun addons (Anime Kitsu, Torrent Catalogs) block certain server IP ranges from accessing the addon, like Oracle VPS. To workaround this, you can run the [`caomingjun/warp`](https://github.com/cmj2002/warp-docker) docker image on the same docker network by adding the example service definition below to your existing `compose.yaml` and add the following to your AIOStreams .env
+### Docker Compose
+
+1. Download the `compose.yaml` and `.env.sample` files:
+
+   ```bash
+   curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/compose.yaml
+   curl -o .env https://raw.githubusercontent.com/Viren070/AIOStreams/main/.env.sample
+   ```
+
+2. Edit the `.env` file to your liking.
+
+3. Run the following command:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Access the addon at `http://localhost:3000` 
+
+> [!NOTE]
+> Torrentio and other strem.fun addons (Anime Kitsu, Torrent Catalogs) block certain server IP ranges from accessing the addon, like Oracle VPS. This causes 403 errors when attempting to create a user with these addons. To workaround this, you can run the [`caomingjun/warp`](https://github.com/cmj2002/warp-docker) docker image on the same docker network by adding the example service definition below to your existing `compose.yaml` and add the following to your AIOStreams .env
 > ```
 > ADDON_PROXY=http://warp:1080
 > ADDON_PROXY_CONFIG=*:false,*.strem.fun:true
@@ -44,26 +63,6 @@ You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/orac
 >       start_period: 5s
 > ```
 > </details>
-
-
-### Docker Compose
-
-1. Download the `compose.yaml` and `.env.sample` files:
-
-   ```bash
-   curl -O https://raw.githubusercontent.com/Viren070/AIOStreams/main/compose.yaml
-   curl -o .env https://raw.githubusercontent.com/Viren070/AIOStreams/main/.env.sample
-   ```
-
-2. Edit the `.env` file to your liking.
-
-3. Run the following command:
-
-   ```bash
-   docker compose up -d
-   ```
-
-4. Access the addon at `http://localhost:3000` 
 
 #### Traefik
 
