@@ -191,14 +191,6 @@ Private ElfHosted instances have Torrentio enabled, avoid ratelimits of other El
 
 
 
-## Heroku (paid)
-
-> [!TIP]
-> Heroku have a [student offer](https://www.heroku.com/github-students/) which gives you $13 worth of credit each month to spend for 24 months.
-
-To deploy AIOStreams on [Heroku](https://heroku.com/), you can fork this repository, and create a new app on the [Heroku Dashboard](https://dashboard.heroku.com/), using `GitHub` as the deployment method in the `Deploy` tab, and choosing the `Node.js` buildpack in the `Settings` tab.
-
-
 ## Other
 
 This addon can be deployed using some free solutions, but these should not be considered permanent solutions and can stop working at any point.
@@ -229,6 +221,7 @@ You need Node.js and git installed. Node v22 and npm v10.9 were used in the deve
 3. Build project
    ```
    npm run build
+   npm run metadata --channel=nightly
    ```
 4. Run project
    ```
