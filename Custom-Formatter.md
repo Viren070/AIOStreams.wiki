@@ -28,8 +28,10 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.library}`      | [`boolean`](#conditional-modifiers)   | Whether the stream is considered to be a stream from a personal library (e.g. debrid account |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
 | `{stream.resolution}`   | [`string`](#string-modifiers)     | Video resolution (e.g., "1080p", "4K")      |
-| `{stream.languages}`    | [`string[]`](#conditional-modifiers)    | Available audio/subtitle languages          |
-| `{stream.languageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio/subtitle languages in emoji form        |
+| `{stream.languages}`    | [`string[]`](#conditional-modifiers)    | Available audio languages          |
+| `{stream.languageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in emoji form        |
+| `{stream.languageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in ISO 639        |
+| `{stream.smallLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in small caps        |
 | `{stream.visualTags}`   | [`string[]`](#conditional-modifiers)    | Tags related to video characteristics       |
 | `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
