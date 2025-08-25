@@ -22,9 +22,11 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |        Access           |                Type               |                  Description                 |
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
 | `{stream.proxied}`      | [`boolean`](#boolean-modifiers) | Whether the stream is proxied using MediaFlow proxy  |
+|   `{stream.type}`   | [`string`](#string-modifiers)     | Type of the stream e.g. `debrid`, `usenet`, `http`, `live`, `youtube`, `p2p`          |
 |   `{stream.filename}`   | [`string`](#string-modifiers)     | Filename of the stream or media file            |
 |   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the stream, usually only available to specific addons.
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
+|   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder that the file is in          |
 | `{stream.library}`      | [`boolean`](#conditional-modifiers)   | Whether the stream is considered to be a stream from a personal library (e.g. debrid account |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
 | `{stream.resolution}`   | [`string`](#string-modifiers)     | Video resolution (e.g., "1080p", "4K")      |
@@ -34,6 +36,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.smallLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in small caps        |
 | `{stream.visualTags}`   | [`string[]`](#conditional-modifiers)    | Tags related to video characteristics       |
 | `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
+| `{stream.audioChannels}`    | [`string[]`](#conditional-modifiers)    | List of detected audio channels |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
 | `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
