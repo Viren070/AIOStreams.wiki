@@ -34,6 +34,10 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.languageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in emoji form        |
 | `{stream.languageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in ISO 639        |
 | `{stream.smallLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in small caps        |
+| `{stream.uLanguages}`    | [`string[]`](#conditional-modifiers)    | Available audio languages (that are also defined in your language settings)          |
+| `{stream.uLanguageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in emoji form (that are also defined in your language settings)       |
+| `{stream.uLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in ISO 639 (that are also defined in your language settings)       |
+| `{stream.uSmallLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in small caps (that are also defined in your language settings)       |
 | `{stream.visualTags}`   | [`string[]`](#conditional-modifiers)    | Tags related to video characteristics       |
 | `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
 | `{stream.audioChannels}`    | [`string[]`](#conditional-modifiers)    | List of detected audio channels |
