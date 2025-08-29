@@ -39,7 +39,7 @@ Alternatively, you can provide the `x-aiostreams-user-data` header.
 
 - Add the header `x-aiostreams-user-data` with a **base64-encoded UserData object**.
 - UserData can be exported from the config page.
-- [See the UserData schema here.](#) <!-- Replace with actual schema link -->
+- [See the UserData schema here.](#schemas) 
 
 ---
 
@@ -117,7 +117,7 @@ x-aiostreams-user-data: eyJ1c2VySWQiOiAiYWJjZCIsICJwYXNzd29yZCI6ICJzZWNyZXQifQ==
   "data": {
     "results": [
       {
-        /* SearchResult object; [see schema](#) */
+        /* SearchResult object; [see schema](#schemas) */
       }
     ],
     "errors": []
@@ -143,7 +143,7 @@ If an error occurs:
 
 ### Schemas
 
-- [UserData schema](#)
-- [SearchResult schema](#)
+- [UserData schema](https://github.com/Viren070/AIOStreams/blob/571ea7fbc30f5216cbe439be7333b310eafbb2c1/packages/core/src/db/schemas.ts#L286-L442)
+- [SearchResult schema](https://github.com/Viren070/AIOStreams/blob/571ea7fbc30f5216cbe439be7333b310eafbb2c1/packages/core/src/transformers/api.ts#L12-L37)
 
 ---
