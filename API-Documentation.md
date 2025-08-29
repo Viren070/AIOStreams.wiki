@@ -35,7 +35,7 @@ You must authenticate your request by **one** of the following methods:
 
 Alternatively, you can provide the `x-aiostreams-user-data` header.  
 > [!NOTE]
-> This method allows unauthenticated requests and may be disabled. Check the [status](#-status) endpoint's `allowUnauthenticatedSearchApiRequests`.
+> While you don't need to create a user beforehand, if this instance is password protected, the `addonPassword` field is still required.
 
 - Add the header `x-aiostreams-user-data` with a **base64-encoded UserData object**.
 - UserData can be exported from the config page.
