@@ -1,4 +1,4 @@
-`Base URL`: `/api/v1`
+`Base Path`: `/api/v1`
 
 ## `/search`
 
