@@ -11,7 +11,7 @@ The `/search` endpoint lets you search for media content (movies, series, anime,
 | Name  | Type   | Required | Description                                   | Example            |
 |-------|--------|----------|-----------------------------------------------|--------------------|
 | type  | string | Yes      | Type of content to search for. Supported values include: `movie`, `series`, `anime`, etc. | `movie`            |
-| id    | string | Yes      | ID of the media (TMDb, IMDb, or other supported identifier). | `tt1234567`, `tmdb:2131` |
+| id    | string | Yes      | ID of the media, including season/episode (TMDb, IMDb, or other supported identifier). | `tt1234567`, `tmdb:2131:1:3` |
 
 ---
 
