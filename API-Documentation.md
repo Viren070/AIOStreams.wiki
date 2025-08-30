@@ -98,6 +98,10 @@ GET /api/v1/search?type=movie&id=tt1234567 HTTP/1.1
 Authorization: Basic bXktdXVpZDpteS1wYXNzd29yZA==
 ```
 
+```bash
+curl -u uuid:password "{baseUrl}/api/v1/search?type=movie&id=tt1234567"
+```
+
 or
 
 ```http
