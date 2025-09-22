@@ -204,7 +204,7 @@ This addon can be deployed using some free solutions, but these should not be co
 
 ## From source
 
-You need Node.js and git installed. Node v22 and npm v10.9 were used in the development of this project. I can not guarantee earlier versions will work.
+You need Node.js, git, and npm installed. Node v22 and pnpm v10.15 were used in the development of this project. I can not guarantee earlier versions will work.
 
 1. Clone the project and set it as the current directory
    ```
@@ -215,16 +215,16 @@ You need Node.js and git installed. Node v22 and npm v10.9 were used in the deve
    ```
 2. Install project dependencies
    ```
-   npm i
+   pnpm i
    ```
 3. Build project
    ```
-   npm run build
-   npm run metadata --channel=nightly
+   pnpm run build
+   pnpm run metadata --channel=nightly
    ```
 4. Run project
    ```
-   npm run start
+   pnpm run start
    ```
 5. Go to `http://localhost:3000/configure`
 
