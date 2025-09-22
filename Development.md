@@ -1,9 +1,6 @@
 ## Development
 
-You need the following installed: 
-- Node JS >=v22
-- pnpm 
-- Git
+You need Node.js, git, and npm installed. Node v22 and pnpm v10.15 were used in the development of this project. I can not guarantee earlier versions will work.
 
 1. Clone the project and set it as the current directory
    ```
