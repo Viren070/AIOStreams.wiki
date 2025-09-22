@@ -1,5 +1,10 @@
 ## Development
 
+You need the following installed: 
+- Node JS >=v22
+- pnpm 
+- Git
+
 1. Clone the project and set it as the current directory
    ```
    git clone https://github.com/Viren070/AIOStreams.git
