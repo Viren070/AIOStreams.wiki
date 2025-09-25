@@ -83,15 +83,25 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 ## Modifiers
 
+To apply a modifier, use it on a variable like so: 
+
+```
+{variableName.propertyName::modifier}
+```
+
+You can apply as many modifiers as you want to the same variable. (Nightly only) 
+
 ### String Modifiers
 - `::upper` - Convert string to uppercase
 - `::lower` - Convert string to lowercase
 - `::title` - Title case the string (capitalise the first letters)
+- `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue` (Nightly only)
 - `::length` - Return the length of the string
 - `::reverse` - Reverses the string
 
 ### Number Modifiers
-- `::bytes` - Format number as bytes with appropriate unit (KB, MB, GB)
+- `::bytes` - Format number as bytes with appropriate unit (KB, MB, GB) 
+- `::bytes2` - Format as number of bytes using base 2 (KiB, MiB, GiB)
 - `::time` - Format number of seconds as human-readable time
 - `::hex` - Encode the number to hex
 - `::octal` - Encode the number to octal
@@ -139,6 +149,31 @@ You also have a few formatting tools available through the following syntax:
 |:-----------------------:|:--------------------------------------------:|
 | `{tools.newLine}`       |   Will add a newline wherever placed. Use this when you want an empty line.     |
 | `{tools.removeLine}`    |   Will remove the entire line wherever found | 
+
+>[!NOTE]
+> While {tools.newLine} is provided to you here and it will correctly display in the formatter preview, how it displays in Stremio is not controlled by AIOStreams. It is known that new lines are not respected in the `name` field on many platforms and as such it is recommended that you do not build your name template relying on {tools.newLine} 
+
+
+## Conditionals (Nightly only)
+
+You can also create conditional statements using one of `and`, `or`, and `xor`. Like so:
+
+```
+{variableName.propertyName::conditionalModifier::conditional::variableName.propertyName::conditionalModifier}
+```
+You can continue chaining together conditionals as many times as you want, they are applied left to right so the statement (x and y or z) is evaluated as ((x and y) or (z)) whereas if written like (y or z and x) is evaluated as ((y or z) and x).
+
+- `and` - both expressions must evaluate to true
+- `or` - at least one of the expressions must evaluate to true
+- `xor` - only one of the expressions must evaluate to true
+
+For example:
+
+```
+{serivce.cached::isfalse::or::stream.type::=p2p::and::stream.seeders::>0["Seeders: {stream.seeders}"||""]}
+```
+> Only show seeders when the stream is either uncached or P2P.
+
 
 ## Examples
 If you would like to see some examples of formatters, join the [Discord Server](https://discord.viren070.me) to see all the formats that have been created by the community. 
