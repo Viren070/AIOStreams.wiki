@@ -159,7 +159,7 @@ You also have a few formatting tools available through the following syntax:
 You can also create conditional statements using one of `and`, `or`, and `xor`. Like so:
 
 ```
-{variableName.propertyName::conditionalModifier::conditional::variableName.propertyName::conditionalModifier}
+{variableName.propertyName::conditionalModifier::conditional::variableName.propertyName::conditionalModifier["trueString"||"falseString"]}
 ```
 You can continue chaining together conditionals as many times as you want, they are applied left to right so the statement (x and y or z) is evaluated as ((x and y) or (z)) whereas if written like (y or z and x) is evaluated as ((y or z) and x).
 
