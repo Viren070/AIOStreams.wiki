@@ -85,9 +85,8 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 To apply a modifier, use it on a variable like so: 
 
-```
-{variableName.propertyName::modifier}
-```
+
+`{variableName.propertyName::modifier}`
 
 You can apply as many modifiers as you want to the same variable. (Nightly only) 
 
@@ -158,9 +157,9 @@ You also have a few formatting tools available through the following syntax:
 
 You can also create conditional statements using one of `and`, `or`, and `xor`. Like so:
 
-```
-{variableName.propertyName::conditionalModifier::conditional::variableName.propertyName::conditionalModifier["trueString"||"falseString"]}
-```
+
+`{variableName.propertyName::conditionalModifier::conditional::variableName.propertyName::conditionalModifier["trueString"||"falseString"]}`
+
 You can continue chaining together conditionals as many times as you want, they are applied left to right so the statement (x and y or z) is evaluated as ((x and y) or (z)) whereas if written like (y or z and x) is evaluated as ((y or z) and x).
 
 - `and` - both expressions must evaluate to true
