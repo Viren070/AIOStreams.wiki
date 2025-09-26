@@ -139,20 +139,6 @@ For example, to show the seeders if greater than 1, you would do the following:
 > The istrue and isfalse modifiers returns false when the property is null. 
 > Therefore, you must use two conditional modifiers when wanting to show an output depending on whether a value is true or false but not null.
 
-## Tools
-
-You also have a few formatting tools available through the following syntax: 
-
-`{tools.toolName}`
-
-
-|        Access           |                   Description                 |
-|:-----------------------:|:--------------------------------------------:|
-| `{tools.newLine}`       |   Will add a newline wherever placed. Use this when you want an empty line.     |
-| `{tools.removeLine}`    |   Will remove the entire line wherever found | 
-
->[!NOTE]
-> While {tools.newLine} is provided to you here and it will correctly display in the formatter preview, how it displays in Stremio is not controlled by AIOStreams. It is known that new lines are not respected in the `name` field on many platforms and as such it is recommended that you do not build your name template relying on {tools.newLine} 
 
 
 ## Conditionals
@@ -174,6 +160,23 @@ For example:
 {serivce.cached::isfalse::or::stream.type::=p2p::and::stream.seeders::>0["Seeders: {stream.seeders}"||""]}
 ```
 > Only show seeders when the stream is either uncached or P2P.
+
+
+
+## Tools
+
+You also have a few formatting tools available through the following syntax: 
+
+`{tools.toolName}`
+
+
+|        Access           |                   Description                 |
+|:-----------------------:|:--------------------------------------------:|
+| `{tools.newLine}`       |   Will add a newline wherever placed. Use this when you want an empty line.     |
+| `{tools.removeLine}`    |   Will remove the entire line wherever found | 
+
+>[!NOTE]
+> While {tools.newLine} is provided to you here and it will correctly display in the formatter preview, how it displays in Stremio is not controlled by AIOStreams. It is known that new lines are not respected in the `name` field on many platforms and as such it is recommended that you do not build your name template relying on {tools.newLine} 
 
 
 ## Examples
