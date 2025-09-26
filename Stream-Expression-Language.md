@@ -43,6 +43,7 @@ The constants available to you depend on which AIOStreams feature you are using 
 
 **For Stream Selectors:**
 *   `streams`: A list of all available streams that can be filtered.
+*   `queryType`: The type of media being queried for each search. Can be `movie`, `series, `anime` etc.
 
 ---
 
