@@ -88,13 +88,13 @@ To apply a modifier, use it on a variable like so:
 
 `{variableName.propertyName::modifier}`
 
-You can apply as many modifiers as you want to the same variable. (Nightly only) 
+You can apply as many modifiers as you want to the same variable.
 
 ### String Modifiers
 - `::upper` - Convert string to uppercase
 - `::lower` - Convert string to lowercase
 - `::title` - Title case the string (capitalise the first letters)
-- `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue` (Nightly only)
+- `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue`
 - `::length` - Return the length of the string
 - `::reverse` - Reverses the string
 
@@ -155,7 +155,7 @@ You also have a few formatting tools available through the following syntax:
 > While {tools.newLine} is provided to you here and it will correctly display in the formatter preview, how it displays in Stremio is not controlled by AIOStreams. It is known that new lines are not respected in the `name` field on many platforms and as such it is recommended that you do not build your name template relying on {tools.newLine} 
 
 
-## Conditionals (Nightly only)
+## Conditionals
 
 You can also create conditional statements using one of `and`, `or`, and `xor`. Like so:
 
