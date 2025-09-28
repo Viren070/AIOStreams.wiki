@@ -12,6 +12,7 @@ An expression in SEL is a combination of constants, functions, and operators tha
 These are used to compare values and combine logic.
 
 *   **Comparison:** `==` (equals), `!=` (not equals), `>` (greater than), `<` (less than), `>=` (greater than or equal), `<=` (less than or equal)
+*   **Membership:**  `in` (checks if a value is present in a sequence e.g. 'Addon' in queriedAddons)
 *   **Addition/Subtraction:** `+` (add), `-` (subtract)
 *   **Logical:** `and`, `or`, `not`
 *   **Conditional:** `x ? y : z` (Ternary conditional - if x is true, then y else z)
@@ -40,6 +41,12 @@ The constants available to you depend on which AIOStreams feature you are using 
 *   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`).
 *   `previousGroupTimeTaken`: How long the last group took (in milliseconds).
 *   `totalTimeTaken`: Total time spent so far (in milliseconds).
+
+**For Dynamic Exit Conditions:**
+*   `totalStreams`: A list of *all* streams found by *all* groups that have run so far.
+*   `totalTimeTaken`: Total time spent so far (in milliseconds).
+*   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`).
+*   `queriedAddons`: A list of addon names that have been queried so far. 
 
 **For Stream Selectors:**
 *   `streams`: A list of all available streams that can be filtered.
