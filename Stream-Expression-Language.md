@@ -12,7 +12,7 @@ An expression in SEL is a combination of constants, functions, and operators tha
 These are used to compare values and combine logic.
 
 *   **Comparison:** `==` (equals), `!=` (not equals), `>` (greater than), `<` (less than), `>=` (greater than or equal), `<=` (less than or equal)
-*   **Membership:**  `in` (checks if a value is present in a sequence e.g. 'Addon' in queriedAddons)
+*   **Membership:**  `in` (checks if a value is present in a sequence e.g. `'Addon' in queriedAddons`)
 *   **Addition/Subtraction:** `+` (add), `-` (subtract)
 *   **Logical:** `and`, `or`, `not`
 *   **Conditional:** `x ? y : z` (Ternary conditional - if x is true, then y else z)
