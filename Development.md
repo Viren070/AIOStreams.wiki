@@ -49,7 +49,7 @@ NEXT_PUBLIC_BACKEND_BASE_URL=http://localhost:3000/api/v1 pnpm run start:fronten
 
 **PowerShell** (Windows):
 ```
-$Env:NEXT_PUBLIC_BACKEND_BASE_URL=http://localhost:3000/api/v1;pnpm run start:frontend:dev -p 3001
+$Env:NEXT_PUBLIC_BACKEND_BASE_URL="http://localhost:3000/api/v1";pnpm run start:frontend:dev -p 3001
 ```
 
 
