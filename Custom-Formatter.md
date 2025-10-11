@@ -152,7 +152,7 @@ You can continue chaining together conditionals as many times as you want, they 
 
 - `and` - both expressions must evaluate to true
 - `or` - at least one of the expressions must evaluate to true
-- `xor` - only one of the expressions must evaluate to true
+- `xor` - exactly one of the expressions must evaluate to true
 
 For example:
 
