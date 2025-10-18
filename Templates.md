@@ -48,7 +48,7 @@ The following placeholders are supported:
 *   **`<template_placeholder>`**: This placeholder indicates that the option *must* be filled in by the user when the template is applied. An input field will be displayed, and the user must provide a value.
 *   **`<optional_template_placeholder>`**: This placeholder indicates that the option *can* be filled in by the user. An input field will be displayed, but the user can leave it blank if desired.
 
-These placeholders can be used in any text-based input fields:
+These placeholders can be used in any of the following text-based input fields:
 
 *   `tmdbApiKey`, `tmdbAccessToken`, `rpdbApiKey`, `tvdbApiKey` fields.
 *   Addon configuration options (e.g. Nuviostreams' ShowBox API Key)
