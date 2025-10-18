@@ -66,10 +66,9 @@ The `services` and `serviceRequired` metadata fields control how debrid services
 
 ## Template Location and Import
 
-Instance hosters can upload templates to the following directories:
+Instance hosters should upload their own templates to the `template` folder in the data directory. The data directory is `./data` by default but will change if you have your `DATABASE_URI` set to a different folder and are using SQLite. 
 
-*   `/app/data/templates`
-*   `/app/resources/templates`
+In the docker container, this will be at `/app/data/templates`. Templates provided here will show above the "built-in" templates. 
 
 Users can then choose from these templates within the AIOStreams interface.  Additionally, users can import templates from:
 
