@@ -14,7 +14,6 @@ export const TemplateSchema = z.object({
     name: z.string().min(1).max(20), // name of the template
     description: z.string().min(1).max(500), // description of the template
     author: z.string().min(1).max(20), // author of the template (predefined templates will have Viren)
-    predefined: z.boolean().optional(), // whether the template is predefined or not.
     category: z.string().min(1).max(20), // category of the template
     services: z.array(ServiceIds).optional(),
     serviceRequired: z.boolean().optional(), // whether a service is required for this template or not.
