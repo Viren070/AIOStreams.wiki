@@ -29,7 +29,6 @@ The `metadata` object contains information about the template:
 *   **`name`**:  The name of the template (string, 1-20 characters). This is how the template will be identified.
 *   **`description`**: A description of the template (string, 1-500 characters).  Explain what this template is for and what it configures.
 *   **`author`**: The author of the template (string, 1-20 characters). Predefined templates will have "Viren" as the author.
-*   **`predefined`**: (Optional) A boolean indicating whether the template is predefined (included by default).
 *   **`category`**: The category of the template (string, 1-20 characters).  Used for organization.
 *   **`services`**: (Optional) An array of `ServiceIds` (string) specifying which debrid services are compatible or required. See "Service Handling" below for details.
 *   **`serviceRequired`**: (Optional) A boolean indicating whether a debrid service is required for this template. See "Service Handling" below for details.
