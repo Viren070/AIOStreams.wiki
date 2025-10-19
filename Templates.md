@@ -85,7 +85,7 @@ In the docker container, this will be at `/app/data/templates`. Templates provid
 
 Users can then choose from these templates within the AIOStreams interface.  Additionally, users can import templates from:
 
-*   A URL pointing to a template file.
+*   A URL pointing to a template file or an array of template objects. 
 *   A local template file on their device.
 
 ## Exporting Templates
