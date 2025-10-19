@@ -34,7 +34,14 @@ The `metadata` object contains information about the template:
 
 *   **`id`**: A unique identifier for this template. While not required,it is highly recommended to provide this. It allows users to import your template again and overwrite any existing templates of the same ID rather than duplicating their template list. e.g. `viren070.my-template-1`
 *   **`name`**:  The name of the template (string, 1-20 characters). This is how the template will be shown to the user..
-*   **`description`**: A description of the template (string, 1-500 characters).  Explain what this template is for and what it configures.
+*   **`description`**: A description of the template (string, 1-500 characters).  Explain what this template is for and what it configures. Some markdown is supported: 
+    * `\n` - New lines.
+    * `**bold text**` -> **bold text**
+    * `*italics*` -> *italics*
+    * `[url](https://example.com)` -> [url](https://example.com)
+    * `* bullet point\n* bullet point 2` ->
+        * bulllet point
+        * bullet point 2
 *   **`author`**: The author of the template (string, 1-20 characters).
 *   **`version`**: Optionally provide a semantic version string to handle changes to your templates. Defaults to 1.0.0
 *   **`category`**: The category of the template (string, 1-20 characters).  Used for organization.
