@@ -101,6 +101,8 @@ You can apply as many modifiers as you want to the same variable.
 ### Number Modifiers
 - `::bytes` - Format number as bytes with appropriate unit (KB, MB, GB) 
 - `::bytes2` - Format as number of bytes using base 2 (KiB, MiB, GiB)
+- `::rbytes` - Same as `bytes` but rounds to the nearest integer
+- `::rbytes2` - Same as `bytes2` but rounds to the nearest integer
 - `::time` - Format number of seconds as human-readable time
 - `::hex` - Encode the number to hex
 - `::octal` - Encode the number to octal
