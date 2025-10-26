@@ -147,7 +147,7 @@ If an error occurs:
 
 ### Schemas
 
-- [UserData schema](https://github.com/Viren070/AIOStreams/blob/571ea7fbc30f5216cbe439be7333b310eafbb2c1/packages/core/src/db/schemas.ts#L286-L442)
+- [UserData schema](https://github.com/Viren070/AIOStreams/blob/373286be67a536304e76017f636e38998faf3a8c/packages/core/src/db/schemas.ts#L296-L493)
 - [SearchResult schema](https://github.com/Viren070/AIOStreams/blob/571ea7fbc30f5216cbe439be7333b310eafbb2c1/packages/core/src/transformers/api.ts#L12-L37)
 
 ---
