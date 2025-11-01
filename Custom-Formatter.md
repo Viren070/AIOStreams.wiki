@@ -44,6 +44,14 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
 | `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
+| `{stream.edition}`      | [`string`](#string-modifiers)     | Special edition information (e.g., "Director's Cut", "Extended Edition", "Anniversary Edition") |
+| `{stream.remastered}`   | [`boolean`](#boolean-modifiers)   | Whether the content is remastered           |
+| `{stream.repack}`       | [`boolean`](#boolean-modifiers)   | Whether the release is a repack             |
+| `{stream.uncensored}`   | [`boolean`](#boolean-modifiers)   | Whether the content is uncensored           |
+| `{stream.unrated}`      | [`boolean`](#boolean-modifiers)   | Whether the content is unrated              |
+| `{stream.upscaled}`     | [`boolean`](#boolean-modifiers)   | Whether the content has been upscaled       |
+| `{stream.network}`      | [`string`](#string-modifiers)     | Source network or streaming service (e.g., "Netflix", "Disney+") |
+| `{stream.container}`    | [`string`](#string-modifiers)     | File container format (e.g., "mkv", "mp4", "avi") |
 | `{stream.indexer}`      | [`string`](#string-modifiers)     | Source indexer that provided the stream     |
 | `{stream.title}`        | [`string`](#string-modifers)      | The title of the movie or show, extracted from the filename |
 | `{stream.year}`         | [`string`](#string-modifiers)     | Any year contained in the filename         | 
