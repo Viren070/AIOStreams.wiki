@@ -37,7 +37,7 @@ You build these conditions using the **[Stream Expression Language (SEL)](https:
 **1. Constants (Information available to you):**
 *   `previousStreams`: List of streams found by the *last* group that ran.
 *   `totalStreams`: List of *all* streams found by *all* groups that have run so far.
-*   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`).
+*   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`, `"anime.series"`, `"anime.movie"`).
 *   `previousGroupTimeTaken`: How long the last group took (in milliseconds).
 *   `totalTimeTaken`: Total time spent so far (in milliseconds).
 
