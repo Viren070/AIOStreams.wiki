@@ -45,12 +45,12 @@ The constants available to you depend on which AIOStreams feature you are using 
 **For Dynamic Exit Conditions:**
 *   `totalStreams`: A list of *all* streams found by *all* groups that have run so far.
 *   `totalTimeTaken`: Total time spent so far (in milliseconds).
-*   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`).
+*   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`, `"anime.series"`, `"anime.movie"`).
 *   `queriedAddons`: A list of addon names that have been queried so far. 
 
 **For Stream Selectors:**
 *   `streams`: A list of all available streams that can be filtered.
-*   `queryType`: The type of media being queried for each search. Can be `movie`, `series, `anime` etc.
+*   `queryType`: The type of media being queried for each search. Can be `movie`, `series`, `anime.series`, `anime.movie` etc.
 
 ---
 
