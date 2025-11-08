@@ -29,38 +29,49 @@ You can use a [free VPS from Oracle](https://guides.viren070.me/selfhosting/orac
 4. Access the addon at `http://localhost:3000` 
 
 > [!NOTE]
-> Torrentio and other strem.fun addons (Anime Kitsu, Torrent Catalogs) block certain server IP ranges from accessing the addon, like Oracle VPS. This causes 403 errors when attempting to create a user with these addons. To workaround this, you can run the [`caomingjun/warp`](https://github.com/cmj2002/warp-docker) docker image on the same docker network by adding the example service definition below to your existing `compose.yaml` and add the following to your AIOStreams .env
+> Torrentio and other strem.fun addons (Anime Kitsu, Torrent Catalogs) block certain server IP ranges from accessing the addon, like Oracle VPS. This causes 403 errors when attempting to create a user with these addons. There is no reliable workaround to this. You can try using a VPN via gluetun and hoping the VPN server you choose is not already blocked but it will likely become blocked. 
+>
+> Adjust your AIOStreams .env as follows
 > ```
-> ADDON_PROXY=http://warp:1080
+> ADDON_PROXY=http://gluetun:8080
 > ADDON_PROXY_CONFIG=*:false,*.strem.fun:true
 > ```
 > <details><summary>Example Compose</summary>
-> 
+>
 > ```yaml
 > services:
->   warp:
->     image: caomingjun/warp
->     container_name: warp
+>   gluetun:
+>     image: qmcgaw/gluetun
+>     container_name: gluetun
 >     restart: unless-stopped
->     device_cgroup_rules:
->       - 'c 10:200 rwm'
->     expose:
->       - 1080
->     environment:
->       - WARP_SLEEP=5
 >     cap_add:
 >       - NET_ADMIN
->     sysctls:
->       - net.ipv6.conf.all.disable_ipv6=0
->       - net.ipv4.conf.all.src_valid_mark=1
+>     devices:
+>       - /dev/net/tun:/dev/net/tun
+>     environment: 
+>       - SETUPYOURVARS=HERE
+>      # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers for details on how to set up your environment variables for your VPN provider.
 >     volumes:
->       - ./warp:/var/lib/cloudflare-warp
+>       - ./gluetun:/gluetun
 >     healthcheck:
->       test: curl -x "socks5h://127.0.0.1:1080" -fsSL "https://www.cloudflare.com/cdn-cgi/trace" | grep -qE "warp=(plus|on)" || exit 1
->       interval: 1m
+>       test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
+>       interval: 60s
 >       timeout: 5s
 >       retries: 3
->       start_period: 5s
+>       start_period: 1m
+>
+>   # Use Gost as a proxy because its better.
+>   gost:
+>     image: ginuerzh/gost
+>     container_name: gost
+>     restart: unless-stopped
+>     network_mode: service:gluetun
+>     command: "-L :8080"
+>     depends_on:
+>       gluetun:
+>         condition: service_healthy
+>         restart: true
+> 
 > ```
 > </details>
 
