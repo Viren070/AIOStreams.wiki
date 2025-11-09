@@ -193,6 +193,16 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Example (minimum):** `seeders(streams, 10)`
     *   **Example (range):** `seeders(streams, 5, 100)`
 
+*   **`age(streams: ParsedStream[], minAge?: number, maxAge?: number)`**
+    *   **Purpose:** Filters streams by their age.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minAge` (optional number): Minimum age in hours allowed.
+        *   `maxAge` (optional number): Maximum age in hours allowed.
+    *   **Returns:** An array of stream objects.
+    *   **Example (minimum):** `age(streams, 24000)` - *Selects streams which have an age of 1000 days or greater*
+    *   **Example (range):** `age(streams, 24, 12000)` - *Selects streams which have an age between 1 - 500 days*
+
 *   **`size(streams: ParsedStream[], minSize?: string | number, maxSize?: string | number)`**
     *   **Purpose:** Filters streams by file size.
     *   **Parameters:**
