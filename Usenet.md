@@ -27,6 +27,8 @@ The easiest way to get started with Usenet on AIOStreams is by using a **TorBox 
 **How it Works:**
 TorBox Pro ($10/mo) gives you access to their Usenet download capabilities. TorBox manages its own private indexers and Usenet providers, so you don't need to subscribe to or configure your own.
 
+You can access these internal indexers results via either the official TorBox addon or TorBox Search. You don't even need to use AIOStreams' built-in addons to connect your own indexers. 
+
 With TorBox, Usenet files function similarly to torrents on debrid services: they are first downloaded to TorBox's servers and then streamed to you. The key advantage is that Usenet downloads are generally much faster and more reliable than torrents.
 
 **Setup:**
@@ -115,12 +117,15 @@ Here are the common scenarios:
 **Scenario 1: AIOStreams and nzbDAV/AltMount are on the Same Local Network (Recommended for Self-Hosters)**
 -   **`URL`:** Use the internal Docker/local network address (e.g., `http://nzbdav:3000` or `http://altmount:8080`). This ensures fast, local communication.
 -   **`Public URL`:**
-    -   **Option A (Proxy - Recommended):** Leave this field blank and **enable the built-in proxy in AIOStreams**. AIOStreams will generate a proxy link that you can access, and then serve the stream to your player. This is the most reliable method and can avoid playback issues. Simply provide the `AIOStreams Auth Token` at the bottom of the service configuration. 
+    -   **Option A (Proxy - Recommended):** Leave this field blank and **provide the AIOStreams Auth Token** below to use the built-in proxy. AIOStreams will generate a proxy link that you can access, and then serve the stream to your player. This is the most reliable method and can avoid playback issues. Simply provide the `AIOStreams Auth Token` at the bottom of the service configuration. 
     -   **Option B (Public Address):** If you don't use the proxy, you must enter the publicly accessible URL for your nzbDAV/AltMount instance (e.g., `https://nzbdav.yourdomain.com`). If you don't, your player will receive an inaccessible local URL (like `http://nzbdav:3000`) and fail to play.
 
 **Scenario 2: AIOStreams is Hosted Remotely (Not Self-Hosted)**
 -   **`URL`:** Enter the public URL of your nzbDAV/AltMount instance (e.g., `https://altmount.yourdomain.com`).
 -   **`Public URL`:** Leave this blank.
 
+
+> [!WARNING]
+> When not using the built-in proxy, playback on external players and devices/apps without a Stremio server (e.g. Stremio Web) will likely not work. If you are encountering issues, try providing the Auth Token (this is not possible if you don't self-host AIOStreams, but it is recommended you self-host both as it will make debugging easier. 
 > [!IMPORTANT]
 > Mismatched protocols (HTTP vs. HTTPS) can cause playback to fail on certain devices. For instance, if you access AIOStreams via `https` but your nzbDAV/AltMount instance is on `http`, the redirect might be blocked by your player. Using the **built-in proxy** is the best way to avoid these issues.
