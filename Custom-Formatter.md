@@ -61,6 +61,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.formattedSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
 | `{stream.episodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected                      |
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
+| `{stream.seasonPack}` | | | 
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
@@ -105,6 +106,7 @@ You can apply as many modifiers as you want to the same variable.
 - `::lower` - Convert string to lowercase
 - `::title` - Title case the string (capitalise the first letters)
 - `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue`
+- `::truncate(N)` - Truncate the string to N characters and append `...`
 - `::length` - Return the length of the string
 - `::reverse` - Reverses the string
 
