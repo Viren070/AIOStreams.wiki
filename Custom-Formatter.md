@@ -63,6 +63,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
 | `{stream.seasonPack}` | | | 
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
+| `{stream.private}`  | | |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
 | `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
