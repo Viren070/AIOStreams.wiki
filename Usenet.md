@@ -127,5 +127,6 @@ Here are the common scenarios:
 
 > [!WARNING]
 > When not using the built-in proxy, playback on external players and devices/apps without a Stremio server (e.g. Stremio Web) will likely not work. If you are encountering issues, try providing the Auth Token (this is not possible if you don't self-host AIOStreams, but it is recommended you self-host both as it will make debugging easier. 
+
 > [!IMPORTANT]
 > Mismatched protocols (HTTP vs. HTTPS) can cause playback to fail on certain devices. For instance, if you access AIOStreams via `https` but your nzbDAV/AltMount instance is on `http`, the redirect might be blocked by your player. Using the **built-in proxy** is the best way to avoid these issues.
