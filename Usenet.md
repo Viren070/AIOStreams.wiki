@@ -14,7 +14,7 @@ AIOStreams offers the following addons to source content from Usenet:
 To use these addons, you must configure one of the following services in AIOStreams.
 
 > [!TIP]
-> With the Newznab addon, it is recommended to enable the `Force query search` option. You can install two instances of the addon per indexer (one with QS on, one with it off), if you have API hits to spare. This is because you can get vastly different results and possibly even only get results via QS with some indexers. 
+> With the Newznab addon, it is recommended to set the `Search Mode` option to both if you have API hits to spare. This is because you can get vastly different results and possibly even only get results via query search with some indexers. Test the different modes and see which one works best for each indexer. 
 
 There is also the Easynews addons, these are not "built-in" addons, and as they are not specific to AIO, it won't be discussed in detail here - but they are an option. It uses Easynews' API to both search for content, and stream them to you. You would simply install one of these addons - either in Stremio or via AIOStreams by adding Easynews as a service and installing them via the marketplace. 
 
