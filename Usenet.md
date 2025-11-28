@@ -81,7 +81,7 @@ Once your chosen application is running, follow the configuration steps below.
 #### nzbDAV Configuration
 
 1.  **Create Admin User:** Register your admin user upon first launch.
-2.  **Usenet Provider:** Go to `Settings` -> `Usenet` and enter your Usenet provider's details. nzbDAV currently supports one provider.
+2.  **Usenet Provider:** Go to `Settings` -> `Usenet` and add the details for your Usenet provider(s)
 3.  **SABnzbd API Key:** Navigate to the `SABnzbd` tab. You don't need to change anything here, but note the API key for use in AIOStreams later.
 4.  **WebDAV Credentials:** In the `WebDAV` tab, set a WebDAV username and password. These are the credentials you will provide to AIOStreams, *not* your admin login.
 
@@ -89,7 +89,7 @@ Once your chosen application is running, follow the configuration steps below.
 
 1.  **Create Admin User:** Complete the onboarding process to create your admin user.
 2.  **WebDAV Credentials:** Go to `Configuration` -> `WebDAV` and set your desired username and password. These are the credentials you will provide to AIOStreams.
-3.  **NNTP Providers:** In the `NNTP Providers` tab, add the details for your Usenet provider(s). AltMount supports multiple providers.
+3.  **NNTP Providers:** In the `NNTP Providers` tab, add the details for your Usenet provider(s).
 4.  **Enable SABnzbd API:** Navigate to the `SABnzbd API` tab and ensure `Enable SABnzbd API` is turned **ON**.
     -   **Important:** Do not change the `Complete` directory. It must be set to `/complete`.
 5.  **System API Key:** Go to the `System` tab and find your API key. You will need this for the AIOStreams setup.
