@@ -20,10 +20,13 @@ After finding content with one of these addons, you need a playback method. The 
 
 ## Method 1: Stremio's Native Usenet Streaming 
 
-The most direct way to stream Usenet is using Stremio's native NNTP feature. It's free, easy to set up, and doesn't require any extra software beyond the Stremio desktop app.
+> [!IMPORTANT]
+> This is currently only available on the latest releases of Stremio desktop V5.
+
+The most direct way to stream Usenet is using Stremio's native NNTP feature. It's free, easy to set up, and doesn't require any extra software beyond the Stremio desktop app. (you obviously still need to bring your own Usenet provider and indexers)
 
 **How it Works:**
-This functionality is built into the Stremio application (latest v5 versions). When you play a Usenet result from AIOStreams, AIOStreams sends your Usenet provider configuration and the NZB file's location to the Stremio app. Stremio will then fetch the NZB and stream its contents by connecting directly to your provider.
+This functionality is built into the Stremio application. When you play a Usenet result from AIOStreams, AIOStreams sends your Usenet provider configuration and the NZB file's location to the Stremio app. Stremio will then fetch the NZB and stream its contents by connecting directly to your provider.
 
 **Setup:**
 1.  In AIOStreams, navigate to the `Services` menu.
