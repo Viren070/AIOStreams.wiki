@@ -2,7 +2,7 @@ This guide serves as a reference for using Usenet with AIOStreams. It assumes yo
 
 AIOStreams integrates with Usenet by first using addons to source content from your indexers, and then using a configured "service" to handle playback. This guide will walk you through the various methods to set up playback.
 
-### Sourcing Content: The Addons
+## Sourcing Content: The Addons
 AIOStreams offers the following addons to find content on Usenet:
 
 -   **Newznab:** Connect your Usenet indexers directly using their API URL and Key.
