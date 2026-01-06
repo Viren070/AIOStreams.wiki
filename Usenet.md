@@ -81,6 +81,8 @@ To improve the experience with uncached Usenet files on TorBox, AIOStreams offer
 
 This advanced method provides the most control over your Usenet streaming setup. Similar to the native Stremio method, it allows you to stream Usenet content directly without waiting for it to download first. However, it achieves this by requiring you to self-host additional software (nzbDAV or AltMount) This path is recommended for users who want maximum customization and are comfortable with a more technical setup, this method will also work on any platform/device as the end result is a normal URL that can be streamed by any video player.
 
+While this does require self-hosting, you can easily set this up for free using an Oracle VPS following my guides on [self-hosting](https://guides.viren070.me/selfhosting). The guides will go through obtaining the VPS, setting up Docker, and setting up [my template](https://github.com/Viren070/docker-compose-template) which comes with preconfigured setups for all necessary software and more. I'd highly recommend using it for anybody new to self-hosting in general. 
+
 > [!NOTE]
 > **Acknowledgements:** The native integration of nzbDAV and AltMount was inspired by the work of the **[UsenetStreamer](https://github.com/Sanket9225/UsenetStreamer)** addon, which was first to serve nzbDAV streams through a Stremio addon. Full credit goes to its developer for the original concept.
 
