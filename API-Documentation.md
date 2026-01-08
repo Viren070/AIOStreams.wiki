@@ -10,7 +10,7 @@ The `/search` endpoint lets you search for media content (movies, series, anime,
 
 | Name  | Type   | Required | Description                                   | Example            |
 |-------|--------|----------|-----------------------------------------------|--------------------|
-| type  | string | Yes      | Type of content to search for. Supported values include: `movie`, `series`, `anime`, etc. | `movie`            |
+| type  | string | Yes      | Type of content to search for. Any string that upstream addons will support, usually only `movie` and `series` | `movie`            |
 | id    | string | Yes      | ID of the media, including season/episode (TMDb, IMDb, or other supported identifier). | `tt1234567`, `tmdb:2131:1:3` |
 | requiredFields | string[] \| string | No | A list of fields from SearchApiResult that are required. Results without this field will be removed. To provide multiple fields, provide the requiredFields parameter multiple times e.g. `requiredFields=infoHash&requiredFields=seeders` | `infoHash` |
 ---
