@@ -257,3 +257,10 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
     *   **Example:** `library(streams)`
+*  **`seadex(streams: ParsedStream[], type?: 'best' | 'all')`**
+   *   **Purpose:** Filters for streams marked as a SeaDex stream. **Only shows once the SeaDex integration in Filters > Miscellaneous is enabled)
+   *   **Parameters:**
+       *   `streams`: An array of stream objects
+       *   `type`: An optional type of SeaDex streams to filter by. `best` gives only SeaDex "Best" streams, and leaving it blank, or set to `all` gives all SeaDex matched streams, regardless of type.
+   *   **Returns:** Am array of stream objects**
+   *   **Example:** `seadex(streams, 'best')`
