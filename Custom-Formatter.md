@@ -26,6 +26,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |   `{stream.filename}`   | [`string`](#string-modifiers)     | Filename of the stream or media file            |
 |   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the stream, usually only available to specific addons.
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
+|   `{stream.bitrate}`    | [`number`](#number-modifiers)     | Bitrate of the stream in bits per second           |
 |   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder that the file is in          |
 | `{stream.library}`      | [`boolean`](#conditional-modifiers)   | Whether the stream is considered to be a stream from a personal library (e.g. debrid account |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
@@ -43,6 +44,8 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.audioChannels}`    | [`string[]`](#conditional-modifiers)    | List of detected audio channels |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
 | `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
+| `{stream.seadex}`       | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best/alternative releases on SeaDex for that anime. |
+| `{stream.seadexBest`}   | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best releases on SeaDex for that anime. |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
 | `{stream.edition}`      | [`string`](#string-modifiers)     | Special edition information (e.g., "Director's Cut", "Extended Edition", "Anniversary Edition") |
 | `{stream.remastered}`   | [`boolean`](#boolean-modifiers)   | Whether the content is remastered           |
@@ -116,6 +119,8 @@ You can apply as many modifiers as you want to the same variable.
 - `::bytes2` - Format as number of bytes using base 2 (KiB, MiB, GiB)
 - `::rbytes` - Same as `bytes` but rounds to the nearest integer
 - `::rbytes2` - Same as `bytes2` but rounds to the nearest integer
+- `::bitrate` - Format as bitrate using appropriate unit (Kbps, Mbps)
+- `::rbitrate` - Same as `bitrate` but rounds to the nearest integer
 - `::time` - Format number of seconds as human-readable time
 - `::hex` - Encode the number to hex
 - `::octal` - Encode the number to octal
