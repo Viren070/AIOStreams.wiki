@@ -212,6 +212,17 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Returns:** An array of stream objects.
     *   **Example:** `size(streams, '1GB', '10GB')`
 
+*   **`bitrate(streams: ParsedStream[], minBitrate?: string | number, maxBitrate?: string | number)`**
+    *   **Purpose:** Filters streams by bitrate range.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minBitrate` (optional): Minimum bitrate (e.g., `'5000kbps'`, `'5Mbps'`, or bits per second as a number).
+        *   `maxBitrate` (optional): Maximum bitrate (e. g., `'20000kbps'`, `'20Mbps'`, or bits per second as a number).
+    *   **Returns:** An array of stream objects. 
+    *   **Note:** You must provide at least one bitrate boundary (min or max).
+    *   **Example (minimum):** `bitrate(streams, '5Mbps')`
+    *   **Example (range):** `bitrate(streams, '1000kbps', '10000kbps')`
+
 *   **`service(streams: ParsedStream[], ...serviceNames: string[])`**
     *   **Purpose:** Filters streams by a specific Debrid service.
     *   **Parameters:**
