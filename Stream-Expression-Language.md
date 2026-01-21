@@ -58,12 +58,7 @@ The constants available to you depend on which AIOStreams feature you are using 
 
 ### Utility Functions
 
-*   **`count(streams: ParsedStream[])`**
-    *   **Purpose:** Returns the total number of stream objects in the provided `streams` array. Primarily used in Group Conditions.
-    *   **Parameters:**
-        *   `streams`: An array of stream objects (e.g., `previousStreams`, `totalStreams`, or the result of another filter function).
-    *   **Returns:** A number.
-    *   **Example (Group Condition):** `count(previousStreams) < 5`
+
 
 *   **`negate(streamsToExclude: ParsedStream[], originalStreamList: ParsedStream[])`**
     *   **Purpose:** Returns a new list of streams from `originalStreamList` that are NOT present in `streamsToExclude`.
@@ -87,6 +82,14 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `end`: The end index of the specified portion of the array. This is exclusive of the element at the index 'end'. If end is undefined/ommitted, then the slice extends to the end of the array.
     *   **Returns:** An array of stream objects
     *   **Example:** `slice(addon(streams, 'TorBox'), 0, 5)` returns the first 5 streams from the TorBox addon.
+*   **`values(streams: ParsedStream[], attribute: string)`**
+    *   **Purpose:** Extracts a specific numeric property from a list of streams and returns them as an array of numbers. This is designed to be passed into Math Functions like `avg`, `max`, or `stddev`.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `attribute`: The name of the property to extract.
+            *   **Accepted Values:** `'bitrate'`, `'size'`, `'folderSize'`, `'age'`, `'duration'`, `'seeders'`
+    *   **Returns:** An array of numbers.
+    *   **Example:** `avg(values(streams, 'bitrate'))`
 
 ### Filter Functions
 
@@ -268,6 +271,7 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
     *   **Example:** `library(streams)`
+
 *  **`seadex(streams: ParsedStream[], type?: 'best' | 'all')`**
    *   **Purpose:** Filters for streams marked as a SeaDex stream. **Only shows once the SeaDex integration in Filters > Miscellaneous is enabled)
    *   **Parameters:**
@@ -275,3 +279,109 @@ The constants available to you depend on which AIOStreams feature you are using 
        *   `type`: An optional type of SeaDex streams to filter by. `best` gives only SeaDex "Best" streams, and leaving it blank, or set to `all` gives all SeaDex matched streams, regardless of type.
    *   **Returns:** Am array of stream objects**
    *   **Example:** `seadex(streams, 'best')`
+
+*   **`passthrough(streams: ParsedStream[], ...stages: string[])`**
+    *   **Purpose:** Flags streams to bypass specific processing stages in the pipeline. Only takes effect when used within `Included Stream Expressions` (ISE). While any stream selected via an ISE is already selected to not be filtered out, by default it only bypasses normal filters and not stages like deduplication, result limiting etc. Wrapping your ISE with this function allows you to expand the stages that the streams selected by the ISE will bypass.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `stages` (optional strings): One or more stage names to skip. If no stages are provided, it passes through all stages.
+             * **Accepted Values**: `filter`,`dedup`, `limit`, `excluded`, `required`, `title`, `year`, `episode`, `digitalRelease`
+    *   **Returns:** An array of stream objects (the same list, but with passthrough flags applied).
+    *   **Example:** `passthrough(streams, 'filters')`
+
+### Math Functions
+
+These functions perform statistical calculations on lists of numbers. They are most commonly used in combination with the `values()` function to analyse properties of your stream list (e.g., finding the average bitrate or the median file size).
+
+**Note:** Most math functions accept input in two ways:
+1.  **As an array:** `avg(values(streams, 'bitrate'))`
+2.  **As individual arguments:** `avg(1, 2, 3, 4)`
+
+*   **`count(arr: any[])`**
+    *   **Purpose:** Returns the total number of items in the provided `arr` array. Primarily used in Group Conditions.
+    *   **Parameters:**
+        *   `arr`: An array of items (e.g., `previousStreams`, `totalStreams`, or the result of another filter function).
+    *   **Returns:** A number.
+    *   **Example (Group Condition):** `count(previousStreams) < 5`
+
+*   **`max(numbers: number[] | ...number)`**
+    *   **Purpose:** Returns the largest number in the list.
+    *   **Returns:** A number.
+    *   **Example:** `max(values(streams, 'bitrate'))`
+
+*   **`min(numbers: number[] | ...number)`**
+    *   **Purpose:** Returns the smallest number in the list.
+    *   **Returns:** A number.
+    *   **Example:** `min(values(streams, 'size'))`
+
+*   **`avg(numbers: number[] | ...number)`**
+    *   **Alias:** `mean`
+    *   **Purpose:** Calculates the arithmetic mean (average) of the numbers.
+    *   **Returns:** A number.
+    *   **Example:** `avg(values(streams, 'bitrate'))`
+
+*   **`sum(numbers: number[] | ...number)`**
+    *   **Purpose:** Adds all the numbers together.
+    *   **Returns:** A number.
+    *   **Example:** `sum(values(streams, 'size'))`
+
+*   **`median(numbers: number[] | ...number)`**
+    *   **Alias:** `q2`
+    *   **Purpose:** Finds the middle value separating the higher half from the lower half of the data.
+    *   **Returns:** A number.
+    *   **Example:** `median(values(streams, 'bitrate'))`
+
+*   **`mode(numbers: number[] | ...number)`**
+    *   **Purpose:** Finds the most frequently occurring value in the list.
+    *   **Returns:** A number.
+    *   **Example:** `mode(values(streams, 'resolution'))`
+
+*   **`range(numbers: number[] | ...number)`**
+    *   **Purpose:** Calculates the difference between the largest and smallest values (`max - min`).
+    *   **Returns:** A number.
+    *   **Example:** `range(values(streams, 'bitrate'))`
+
+*   **`variance(numbers: number[] | ...number)`**
+    *   **Purpose:** Measures how far a set of numbers is spread out from their average value.
+    *   **Returns:** A number.
+    *   **Example:** `variance(values(streams, 'bitrate'))`
+
+*   **`stddev(numbers: number[] | ...number)`**
+    *   **Purpose:** Calculates the standard deviation (the square root of the variance). Useful for identifying outliers.
+    *   **Returns:** A number.
+    *   **Example:** `stddev(values(streams, 'bitrate'))`
+
+*   **`percentile(numbers: number[], p: number)`**
+    *   **Purpose:** Calculates the value below which a given percentage of observations falls.
+    *   **Parameters:**
+        *   `numbers`: An array of numbers.
+        *   `p`: The percentile (0-100).
+    *   **Returns:** A number.
+    *   **Example:** `percentile(values(streams, 'size'), 95)` (The size that is larger than 95% of other streams).
+
+*   **`q1(numbers: number[] | ...number)`**
+    *   **Purpose:** Calculates the First Quartile (25th percentile).
+    *   **Returns:** A number.
+    *   **Example:** `q1(values(streams, 'bitrate'))`
+
+*   **`q3(numbers: number[] | ...number)`**
+    *   **Purpose:** Calculates the Third Quartile (75th percentile).
+    *   **Returns:** A number.
+    *   **Example:** `q3(values(streams, 'bitrate'))`
+
+*   **`iqr(numbers: number[] | ...number)`**
+    *   **Purpose:** Calculates the Interquartile Range (`q3 - q1`). Represents the middle 50% of the data.
+    *   **Returns:** A number.
+    *   **Example:** `iqr(values(streams, 'bitrate'))`
+
+*   **`skewness(numbers: number[] | ...number)`**
+    *   **Purpose:** Measures the asymmetry of the data distribution.
+        *   Positive value: Tail is on the right (mostly low values, few high outliers).
+        *   Negative value: Tail is on the left (mostly high values, few low outliers).
+    *   **Returns:** A number.
+    *   **Example:** `skewness(values(streams, 'bitrate'))`
+
+*   **`kurtosis(numbers: number[] | ...number)`**
+    *   **Purpose:** Measures the "tailedness" of the distribution (frequency of extreme outliers).
+    *   **Returns:** A number.
+    *   **Example:** `kurtosis(values(streams, 'bitrate'))`
