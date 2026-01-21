@@ -62,8 +62,12 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.seasonEpisode}`| [`string[]`](#array-modifiers)    | A list of pre-formatted season and episode strings, e.g. `['S01', 'E201']`, use the `join` modifier on this. |
 | `{stream.seasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected |
 | `{stream.formattedSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
+| `{stream.folderSeaasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected via folderName if different to `seasons` |
+| `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
 | `{stream.episodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected                      |
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
+| `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected via folderName if different to `episodes` |
+| `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
 | `{stream.seasonPack}` | | | 
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.private}`  | | |
@@ -108,6 +112,7 @@ You can apply as many modifiers as you want to the same variable.
 ### String Modifiers
 - `::upper` - Convert string to uppercase
 - `::lower` - Convert string to lowercase
+- `::smallcaps` - Convert string to ꜱᴍᴀʟʟ ᴄᴀᴘꜱ
 - `::title` - Title case the string (capitalise the first letters)
 - `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue`
 - `::truncate(N)` - Truncate the string to N characters and append `...`
