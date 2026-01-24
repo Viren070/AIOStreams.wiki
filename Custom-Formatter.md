@@ -62,7 +62,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.seasonEpisode}`| [`string[]`](#array-modifiers)    | A list of pre-formatted season and episode strings, e.g. `['S01', 'E201']`, use the `join` modifier on this. |
 | `{stream.seasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected |
 | `{stream.formattedSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
-| `{stream.folderSeaasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected via folderName if different to `seasons` |
+| `{stream.folderSeasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected via folderName if different to `seasons` |
 | `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
 | `{stream.episodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected                      |
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
