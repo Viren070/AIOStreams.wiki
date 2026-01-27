@@ -182,7 +182,7 @@ You can continue chaining together conditionals as many times as you want, they 
 For example:
 
 ```
-{serivce.cached::isfalse::or::stream.type::=p2p::and::stream.seeders::>0["Seeders: {stream.seeders}"||""]}
+{service.cached::isfalse::or::stream.type::=p2p::and::stream.seeders::>0["Seeders: {stream.seeders}"||""]}
 ```
 > Only show seeders when the stream is either uncached or P2P.
 
