@@ -79,11 +79,11 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.seadexBest`}   | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best releases on SeaDex for that anime. |
 | `{stream.rankedRegexMatched}` | [`string[]`](#array-modifiers)    | A sorted list of all Regex Filter names that were matched. |
 | `{stream.regexScore}` | [`number`](#number-modifiers)     | The score from the matched Regex Filter. |
-| `{stream.nRegexScore}` | [`number`](#number-modifiers)     | The regex score normalized to a 0-100 scale. |
+| `{stream.nRegexScore}` | [`number`](#number-modifiers)     | The regex score normalised to a 0-100 scale with 100 being relative to the highest Regex Score from all your results. |
 | `{stream.seScore}` | [`number`](#number-modifiers) | The score from the matched Stream Expression sort rule. |
-| `{stream.nSeScore}` | [`number`](#number-modifiers) | The Stream Expression score normalized to a 0-100 scale. |
-| `{stream.seMatched}` | [`string`](#string-modifiers) | The name of the highest-ranking Stream Expression sort rule that was matched. |
-| `{stream.rseMatched}` | [`string[]`](#array-modifiers) | A sorted list of all Stream Expression sort rule names that were matched. |
+| `{stream.nSeScore}` | [`number`](#number-modifiers) | The Stream Expression score normalised to a 0-100 scale with 100 being relative to the highest Stream Expression Score from all your results. |
+| `{stream.seMatched}` | [`string`](#string-modifiers) | The name of the Preferred Stream Expression that matched this stream. Name is extracted from the first comment that appears in the expression. |
+| `{stream.rseMatched}` | [`string[]`](#array-modifiers) | A list of all names of the Ranked Stream Expressions that this stream matched. The names for each RSE is taken from the comments that appear in the expression. |
 
 ### Service
 
@@ -153,7 +153,7 @@ You can apply as many modifiers as you want to the same variable. They will be a
 - `::rbitrate` - Same as `bitrate` but rounds to the nearest integer.
 - `::sbitrate` - Format as "smart" bitrate, providing a more concise output (e.g., 5.2 Mbps).
 - `::time` - Format number of seconds as human-readable time (e.g., `1h 30m`).
-- `::star` - Displays a star rating (out of 5) based on a 0-100 score (e.g., from `nSeScore` or `nRegexScore`).
+- `::star` - Displays a star rating (out of 5) based on an expected input of a number between 0-100 (e.g., from `nSeScore` or `nRegexScore`).
 - `::pstar` - Same as `star` but pads with empty stars to always show 5 total stars (e.g., ★★★☆☆).
 - `::hex` - Encode the number to hexadecimal.
 - `::octal` - Encode the number to octal.
