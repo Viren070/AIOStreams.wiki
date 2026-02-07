@@ -75,6 +75,22 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
 | `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
 | `{stream.message}`      | [`string`](#string-modifiers)     | Additional information or status message    |
+|   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the torrent, usually only available to specific addons.
+|   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder/torrent in bytes          |
+| `{stream.rankedRegexMatched}` | [`string[]`](#array-modifiers)    | A sorted list of all Regex Filter names that were matched. |
+| `{stream.regexScore}` | [`number`](#number-modifiers)     | The score from the matched Regex Filter. |
+| `{stream.nRegexScore}` | [`number`](#number-modifiers)     | The regex score normalized to a 0-100 scale. |
+| `{stream.folderSeasons}`      | [`number[]`](#array-modifiers)      | A list of seasons detected from the `folderName`, if available and different from `seasons`. |
+| `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string from the `folderName` e.g. `S01` or `S01-05`. |
+| `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected from the `folderName`, if available and different from `episodes`. |
+| `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string from the `folderName` e.g. `E01` or `E01-05`. |
+| `{stream.seasonPack}` | [`boolean`](#boolean-modifiers) | `true` if the stream is part of a season pack. |
+| `{stream.private}`  | [`boolean`](#boolean-modifiers) | `true` if the torrent is from a private tracker. |
+| `{stream.ageHours}` | [`number`](#number-modifiers) | The age of the stream in hours. |
+| `{stream.seScore}` | [`number`](#number-modifiers) | The score from the matched Stream Expression sort rule. |
+| `{stream.nSeScore}` | [`number`](#number-modifiers) | The Stream Expression score normalized to a 0-100 scale. |
+| `{stream.seMatched}` | [`string`](#string-modifiers) | The name of the highest-ranking Stream Expression sort rule that was matched. |
+| `{stream.rseMatched}` | [`string[]`](#array-modifiers) | A sorted list of all Stream Expression sort rule names that were matched. |
 
 ### Service
 
@@ -93,6 +109,21 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{addon.name}` | [`string`](#string-modifiers) | Display name of the addon          |
 | `{addon.manifestUrl}` |[`string`](#string-modifiers) | The manifest URL of the addon | 
 
+
+### Metadata
+
+|         Access         |               Type              |                Description               |
+|:----------------------:|:-------------------------------:|:----------------------------------------:|
+|   `{metadata.queryType}`      | [`string`](#string-modifiers)   | The type of media being queried for (e.g. `movie`, `series`).       |
+| `{metadata.title}` | [`string`](#string-modifiers)   | The title of the media being queried for.         |
+|   `{metadata.runtime}`    | [`number`](#number-modifiers)   | The runtime of the movie in minutes.             |
+|  `{metadata.episodeRuntime}`   | [`number`](#number-modifiers) | The runtime of the episode in minutes.            |
+|  `{metadata.genres}`   | [`string[]`](#array-modifiers) | A list of genres for the media.            |
+|  `{metadata.year}`   | [`number`](#number-modifiers) | The release year of the media.            |
+
+
+
+
 ### Debug
 
 |      Access     |             Type            |                   Description                  |
@@ -102,67 +133,76 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 ## Modifiers
 
-To apply a modifier, use it on a variable like so: 
-
+To apply a modifier, use it on a variable like so:
 
 `{variableName.propertyName::modifier}`
 
-You can apply as many modifiers as you want to the same variable.
+You can apply as many modifiers as you want to the same variable. They will be applied in order from left to right.
 
 ### String Modifiers
-- `::upper` - Convert string to uppercase
-- `::lower` - Convert string to lowercase
-- `::smallcaps` - Convert string to ꜱᴍᴀʟʟ ᴄᴀᴘꜱ
-- `::title` - Title case the string (capitalise the first letters)
-- `::replace('valueToReplace', 'newValue')` - Replace the first occurrence of `valueToReplace` with `newValue`
-- `::truncate(N)` - Truncate the string to N characters and append `...`
-- `::length` - Return the length of the string
-- `::reverse` - Reverses the string
+- `::upper` - Convert string to uppercase.
+- `::lower` - Convert string to lowercase.
+- `::smallcaps` - Convert string to ꜱᴍᴀʟʟ ᴄᴀᴘꜱ.
+- `::title` - Title case the string (capitalise the first letter of each word).
+- `::replace('find', 'replaceWith')` - Replaces all occurrences of `find` with `replaceWith`.
+- `::truncate(N)` - Truncate the string to `N` characters and append `…`.
+- `::length` - Return the length of the string.
+- `::reverse` - Reverses the string.
 
 ### Number Modifiers
-- `::bytes` - Format number as bytes with appropriate unit (KB, MB, GB) 
-- `::bytes2` - Format as number of bytes using base 2 (KiB, MiB, GiB)
-- `::rbytes` - Same as `bytes` but rounds to the nearest integer
-- `::rbytes2` - Same as `bytes2` but rounds to the nearest integer
-- `::bitrate` - Format as bitrate using appropriate unit (Kbps, Mbps)
-- `::rbitrate` - Same as `bitrate` but rounds to the nearest integer
-- `::time` - Format number of seconds as human-readable time
-- `::hex` - Encode the number to hex
-- `::octal` - Encode the number to octal
-- `::binary` - Encode the number to binary
+- `::bytes` / `::bytes10` - Format number as bytes using base 10 (e.g., KB, MB, GB).
+- `::sbytes` / `::sbytes10` - Format number as "smart" bytes using base 10 (e.g., KB, MB, GB), which is more concise.
+- `::bytes2` - Format as number of bytes using base 2 (e.g., KiB, MiB, GiB).
+- `::sbytes2` - Format number as "smart" bytes using base 2 (e.g., KiB, MiB, GiB).
+- `::rbytes` / `::rbytes10` - Same as `bytes` but rounds to the nearest integer.
+- `::rbytes2` - Same as `bytes2` but rounds to the nearest integer.
+- `::bitrate` - Format as bitrate using appropriate unit (e.g., Kbps, Mbps).
+- `::rbitrate` - Same as `bitrate` but rounds to the nearest integer.
+- `::sbitrate` - Format as "smart" bitrate, providing a more concise output (e.g., 5.2 Mbps).
+- `::time` - Format number of seconds as human-readable time (e.g., `1h 30m`).
+- `::star` - Displays a star rating (out of 5) based on a 0-100 score (e.g., from `nSeScore` or `nRegexScore`).
+- `::pstar` - Same as `star` but pads with empty stars to always show 5 total stars (e.g., ★★★☆☆).
+- `::hex` - Encode the number to hexadecimal.
+- `::octal` - Encode the number to octal.
+- `::binary` - Encode the number to binary.
 
 ### Array Modifiers
-- `::join('separator')` - Join array elements with specified separator
-- `::length` - Return the number of elements in the array
-- `::first` - Return the first element of the array
-- `::last` - Return the last element of the array
+- `::join('separator')` - Join array elements with the specified separator.
+- `::slice(start, end)` - Returns a section of the array. `end` is optional.
+- `::length` - Return the number of elements in the array.
+- `::first` - Return the first element of the array.
+- `::last` - Return the last element of the array.
+- `::random` - Returns a single random element from the array.
+- `::sort` - Sorts the array. For strings, it's alphabetical; for numbers, it's numerical.
+- `::rsort` - Sorts the array in reverse order.
+- `::lsort` - Sorts the array lexicographically (alphabetically, case-sensitive).
+- `::reverse` - Reverses the order of elements in the array.
 
 ### Conditional Modifiers
 
-To use conditional modifiers, you need to add them after the variable with a double colon ::, like normal modifiers but with a different format:
+Conditional modifiers evaluate to `true` or `false` and are used to create dynamic text. The format is:
 
-`{variableName.property::conditionalModifier["trueString"||"falseString"]}`
+`{variable::conditionalModifier["trueString"||"falseString"]}`
 
-For example, to show the seeders if greater than 1, you would do the following:
-- `{stream.seeders::>1["{stream.seeders}"||""]}`
+For example, to show the number of seeders only if it's greater than 1, you would do:
+- `{stream.seeders::>1["Seeders: {stream.seeders}"||""]}`
 
-| Modifier | Description | Types | Variables |
-|---------|-------------|-------|-----------|
-| istrue | If the boolean is true | boolean | None |
-| isfalse | If the boolean is false | boolean | None |
-| exists | Whether the element exists | string, array | None |
-| $X | If the string starts with X | string | X = string |
-| ^X | If the string ends with X | string | X = string |
-| ~X | If the string/array includes X | string, array | X = string |
-| =X | If the value equals to X | string, number | X = string or number |
-| >=X | If the number is greater or equal to X | number | X = number |
-| >X | If the number is greater than X | number | X = number |
-| <=X | If the number is lesser or equal to X | number | X = number |
-| <X | If the number is lesser than X | number | X = number |
+| Modifier | Description | Applicable Types | Example Usage |
+|:---:|:---|:---:|:---|
+| `istrue` | Checks if a boolean value is `true`. | `boolean` | `{service.cached::istrue["Cached"||""]}` |
+| `isfalse` | Checks if a boolean value is `false`. | `boolean` | `{service.cached::isfalse["Not Cached"||""]}` |
+| `exists` | Checks if a value is not null, undefined, an empty string, or an empty array. | `string`, `array`, `any` | `{stream.folderName::exists["Folder: {stream.folderName}"||""]}` |
+| `$X` | Checks if a string starts with `X` or if the first element of an array is `X`. | `string`, `string[]` | `{stream.filename::$ShowName[...]}` |
+| `^X` | Checks if a string ends with `X` or if the last element of an array is `X`. | `string`, `string[]` | `{stream.filename::^.mkv[...]}` |
+| `~X` | Checks if a string or an array of strings includes `X`. | `string`, `string[]` | `{stream.languages::~English[...]}` |
+| `=X` | Checks if a value is exactly equal to `X`. | `string`, `number` | `{stream.resolution::=1080p[...]}` |
+| `>=X` | Checks if a number is greater than or equal to `X`. | `number` | `{stream.seeders::>=100[...]}` |
+| `>X` | Checks if a number is greater than `X`. | `number` | `{stream.seeders::>50[...]}` |
+| `<=X` | Checks if a number is less than or equal to `X`. | `number` | `{stream.size::<=5GB[...]}` |
+| `<X` | Checks if a number is less than `X`. | `number` | `{stream.ageHours::<24[...]}` |
 
 >[!NOTE]
-> The istrue and isfalse modifiers returns false when the property is null. 
-> Therefore, you must use two conditional modifiers when wanting to show an output depending on whether a value is true or false but not null.
+> The `istrue` and `isfalse` modifiers both evaluate to `false` when the property is `null` or `undefined`. To handle this, you can chain an `exists` check. For example: `{service.cached::exists::and::service.cached::istrue["Cached"||"Not Cached"]}` will correctly show "Not Cached" only when the value is explicitly `false`.
 
 
 
