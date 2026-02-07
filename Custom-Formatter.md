@@ -158,6 +158,7 @@ You can apply as many modifiers as you want to the same variable. They will be a
 - `::hex` - Encode the number to hexadecimal.
 - `::octal` - Encode the number to octal.
 - `::binary` - Encode the number to binary.
+- `::string` - Convert the number to a string
 
 ### Array Modifiers
 - `::join('separator')` - Join array elements with the specified separator.
@@ -170,6 +171,7 @@ You can apply as many modifiers as you want to the same variable. They will be a
 - `::rsort` - Sorts the array in reverse order.
 - `::lsort` - Sorts the array lexicographically (alphabetically, case-sensitive).
 - `::reverse` - Reverses the order of elements in the array.
+- `::string` - Convers the array to a string.
 
 ### Conditional Modifiers
 
