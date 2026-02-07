@@ -30,7 +30,7 @@ A powerful advanced strategy is to use Ranked Regexes to "tag" streams with a sc
 
 1.  **Create Ranked Rules**:
     *   Navigate to `Filters` -> `Regex` or `Stream Expression`.
-    *   Select the `Ranked` tab.
+    *   Scroll down to the `Ranked` section.
     *   Add your rules. For each rule, provide:
         *   **Name**: (Optional) A name for the rule. This is highly recommended for use in the custom formatter. For SEL, names are extracted from comments (`/* My Rule Name */`) in the expression itself.
         *   **Expression/Regex**: The logic to evaluate.
@@ -39,7 +39,7 @@ A powerful advanced strategy is to use Ranked Regexes to "tag" streams with a sc
 2.  **Update Sort Configuration**:
     *   Go to `Sorting`.
     *   Add the `Stream Expression Score` and/or `Regex Score` criteria to your list where appropriate.
-    *   Set the sort order (usually `desc` to put higher-scored streams first).
+    *   Set the sort order (usually descending to put higher-scored streams first).
     *   Position the criteria in your list according to your desired priority.
 
 ## Displaying Scores in Your Formatter
