@@ -74,9 +74,9 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
 | `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected from the `folderName`, if available and different from `episodes`. |
 | `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string from the `folderName` e.g. `E01` or `E01-05`. |
-| `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
 | `{stream.seadex}`       | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best/alternative releases on SeaDex for that anime. |
 | `{stream.seadexBest`}   | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best releases on SeaDex for that anime. |
+| `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest preferred regex that was matched |
 | `{stream.rankedRegexMatched}` | [`string[]`](#array-modifiers)    | A sorted list of all Regex Filter names that were matched. |
 | `{stream.regexScore}` | [`number`](#number-modifiers)     | The score from the matched Regex Filter. |
 | `{stream.nRegexScore}` | [`number`](#number-modifiers)     | The regex score normalised to a 0-100 scale with 100 being relative to the highest Regex Score from all your results. |
