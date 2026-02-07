@@ -64,3 +64,8 @@ A popular use case is to display a star rating based on a stream's score. The `{
 If a stream has a normalized score of `75`, this will display: ★★★★☆
 
 This provides an intuitive, at-a-glance indicator of how well a stream matches your personal quality criteria.
+
+## Examples
+
+Here is an example of advanced usage of the scoring system. It uses regexes and recommendations from [TRaSH Guides](https://trash-guides.info/) for its scoring: 
+- [Vidhin05/Releases-Regex](https://github.com/Vidhin05/Releases-Regex/)
