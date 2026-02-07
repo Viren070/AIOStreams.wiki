@@ -1,4 +1,4 @@
-The Stream Expression Language (SEL) is a powerful feature in AIOStreams that allows you to write custom logic to filter, select, and evaluate lists of streams. It is used by features like **Groups** and **Stream Selectors**.
+The Stream Expression Language (SEL) is a powerful feature in AIOStreams that allows you to write custom logic to filter, select, and evaluate lists of streams. It is used by features like **Groups** and **Stream Expression Filters**.
 
 This page serves as the complete technical reference for SEL syntax, operators, and functions.
 
@@ -48,20 +48,27 @@ The constants available to you depend on which AIOStreams feature you are using 
 *   `queryType`: What you're searching for (e.g., `"movie"`, `"series"`, `"anime.series"`, `"anime.movie"`).
 *   `queriedAddons`: A list of addon names that have been queried so far. 
 
-**For Stream Selectors:**
+**For Stream Expression Filters & Precache Selector:**
 *   `streams`: A list of all available streams that can be filtered.
-*   `queryType`: The type of media being queried for each search. Can be `movie`, `series`, `anime.series`, `anime.movie` etc.
-*   `isAnime`
-*   `season`
-*   `episode`
-*   `absoluteEpisode`
-*   `genres`
-*   `title`
-*   `year`
-*   `yearEnd`
-*   `runtime`
-*   `hasSeaDex`
-
+*   `queryType`: The type of media being queried (e.g., `"movie"`, `"series"`). Defaults to `''`.
+*   `isAnime`: `true` if the media is anime, otherwise `false`. Defaults to `false`.
+*   `season`: The season number. Defaults to `-1`.
+*   `episode`: The episode number. Defaults to `-1`.
+*   `absoluteEpisode`: The absolute episode number. Defaults to `-1`.
+*   `genres`: A list of genres (e.g., `['Action', 'Adventure']`). Defaults to `[]`.
+*   `title`: The title of the media. Defaults to `''`.
+*   `year`: The release year of the media. Defaults to `0`.
+*   `yearEnd`: The end year for a series. Defaults to `0`.
+*   `daysSinceRelease`: Number of days since the media was released. Defaults to `-1`.
+*   `runtime`: The runtime in minutes. Defaults to `0`.
+*   `originalLanguage`: The original language of the media (e.g., `"en"`). Defaults to `''`.
+*   `hasSeaDex`: `true` if there are SeaDex results for this media, otherwise `false`. Defaults to `false`.
+*   `hasNextEpisode`: `true` if there is a next episode for a series, otherwise `false`. Defaults to `false`.
+*   `daysUntilNextEpisode`: Number of days until the next episode airs. Defaults to `-1`.
+*   `daysSinceFirstAired`: Number of days since the first episode of a series aired. Defaults to `-1`.
+*   `daysSinceLastAired`: Number of days since the last episode of a series aired. Defaults to `-1`.
+*   `latestSeason`: The latest season number for a series. Defaults to `-1`.
+*   `ongoingSeason`: `true` if you are viewing the latest season and there is a next episode, otherwise `false`. Defaults to `false`.
 ---
 
 ## Complete Function Reference
@@ -120,6 +127,24 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `max` (number): The maximum index (inclusive).
     *   **Returns:** An array of stream objects.
     *   **Example:** `regexMatchedInRange(streams, 0, 5)`
+
+*   **`streamExpressionScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
+    *   **Purpose:** Filters streams based on their score from Ranked Stream Expressions.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minScore` (optional number): The minimum score (inclusive).
+        *   `maxScore` (optional number): The maximum score (inclusive).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `streamExpressionScore(streams, 100, 200)`
+
+*   **`regexScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
+    *   **Purpose:** Filters streams based on their score from Ranked Regexes.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minScore` (optional number): The minimum score (inclusive).
+        *   `maxScore` (optional number): The maximum score (inclusive).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `regexScore(streams, 50)`
 
 *   **`indexer(streams: ParsedStream[], ...indexerNames: string[])`**
     *   **Purpose:** Filters streams by the name of the originating indexer.
@@ -267,6 +292,17 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Returns:** An array of stream objects.
     *   **Example:** `releaseGroup(streams, 'FLUX', 'RARBG')`
 
+*   **`seasonPack(streams: ParsedStream[], mode: 'seasonPack' | 'onlySeasons' = 'onlySeasons')`**
+    *   **Purpose:** Filters for streams that are identified as being part of a season pack. The behavior depends on the selected `mode`.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `mode` (string, optional): The filtering mode. Defaults to `'onlySeasons'`.
+            *   **`'seasonPack'`**: Checks if the stream originates from a season pack torrent. This is true even if a specific file/episode is selected from within that pack (e.g., folder is `Show.S02` and file is `Show.S02E01`). This mode looks at both the torrent's title (folder name) and the file name.
+            *   **`'onlySeasons'`**: Checks if the stream's title *only* contains season information and no episode information (e.g., a title like `Show.S02.1080p`). This is useful for identifying and potentially filtering out ambiguous season pack results where a specific file isn't referenced, as it's unclear which episode will play or if the pack is complete.
+    *   **Returns:** An array of stream objects.
+    *   **Example (find all streams from packs):** `seasonPack(streams, 'seasonPack')`
+    *   **Example (find ambiguous packs):** `seasonPack(streams, 'onlySeasons')`
+
 *   **`addon(streams: ParsedStream[], ...addonNames: string[])`**
     *   **Purpose:** Filters streams by the addon name that provided it.
     *   **Parameters:**
@@ -281,6 +317,16 @@ The constants available to you depend on which AIOStreams feature you are using 
         *   `streams`: An array of stream objects.
     *   **Returns:** An array of stream objects.
     *   **Example:** `library(streams)`
+
+*   **`message(streams: ParsedStream[], mode: 'exact' | 'includes', ...messages: string[])`**
+    *   **Purpose:** Filters streams by their `message` property.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `mode`: `'exact'` for a perfect match or `'includes'` to check if the message contains the string.
+        *   `messages` (strings): One or more message strings to check for.
+    *   **Returns:** An array of stream objects.
+    *   **Example (exact match):** `message(streams, 'exact', 'Test message')`
+    *   **Example (contains):** `message(streams, 'includes', 'Test')`
 
 *  **`seadex(streams: ParsedStream[], type?: 'best' | 'all')`**
    *   **Purpose:** Filters for streams marked as a SeaDex stream. **Only shows once the SeaDex integration in Filters > Miscellaneous is enabled)
