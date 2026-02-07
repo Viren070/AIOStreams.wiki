@@ -12,7 +12,7 @@ This allows you to create a sophisticated scoring model where different stream c
 
 There are two types of ranked filters you can use:
 
-1.  **Ranked Regex Filters**: Assign scores based on regex patterns matching stream attributes like the filename or release group.
+1.  **Ranked Regex Filters**: Assign scores based on regex patterns matching stream attributes like the filename.
 2.  **Ranked Stream Expressions**: Use the [Stream Expression Language (SEL)](./Stream-Expression-Language) to create complex conditional logic that assigns scores based on a stream's properties.
 
 ### Choosing Your Approach
