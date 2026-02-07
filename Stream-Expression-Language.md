@@ -370,7 +370,7 @@ If you want to add a comment for your own reference without it being used as a n
     *   **Parameters:**
         *   `streams`: An array of stream objects.
         *   `stages` (optional strings): One or more stage names to skip. If no stages are provided, it passes through all stages.
-             * **Accepted Values**: `filter`,`dedup`, `limit`, `excluded`, `required`, `title`, `year`, `episode`, `digitalRelease`
+             * **Accepted Values**: `filter`,`dedup`, `limit`, `excluded`, `required`, `title`, `year`, `episode`, `digitalRelease`, 'language'
     *   **Returns:** An array of stream objects (the same list, but with passthrough flags applied).
     *   **Example:** `passthrough(streams, 'filters')`
 
