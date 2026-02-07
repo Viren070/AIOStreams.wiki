@@ -19,6 +19,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 
 
 ### Stream
+
 |        Access           |                Type               |                  Description                 |
 |:-----------------------:|:---------------------------------:|:--------------------------------------------:|
 | `{stream.proxied}`      | [`boolean`](#boolean-modifiers) | Whether the stream is proxied using MediaFlow proxy  |
@@ -38,7 +39,6 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.ageHours}` | [`number`](#number-modifiers) | The age of the stream in hours. |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
 | `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
-
 | `{stream.message}`      | [`string`](#string-modifiers)     | Additional information or status message    |
 | `{stream.languageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in emoji form        |
 | `{stream.languageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in ISO 639        |
