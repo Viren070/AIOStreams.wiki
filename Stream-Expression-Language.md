@@ -110,41 +110,6 @@ The constants available to you depend on which AIOStreams feature you are using 
 
 ### Filter Functions
 
-*   **`regexMatched(streams: ParsedStream[], ...regexFilterNames: string[])`**
-    *   **Purpose:** Filters for streams that have matched one of your configured Regex Filters.
-    *   **Parameters:**
-        *   `streams`: An array of stream objects.
-        *   `regexFilterNames` (optional strings): If provided, returns streams that matched any of the *specific* Regex Filters by name. If omitted, returns streams that matched *any* Regex Filter.
-    *   **Returns:** An array of stream objects.
-    *   **Example (any match):** `regexMatched(streams)`
-    *   **Example (specific match):** `regexMatched(streams, 'MyHighQualityFilter', 'MyOtherFilter')`
-
-*   **`regexMatchedInRange(streams: ParsedStream[], min: number, max: number)`**
-    *   **Purpose:** Filters for streams where the matched Regex Filter's index is within a specified range.
-    *   **Parameters:**
-        *   `streams`: An array of stream objects.
-        *   `min` (number): The minimum index (inclusive).
-        *   `max` (number): The maximum index (inclusive).
-    *   **Returns:** An array of stream objects.
-    *   **Example:** `regexMatchedInRange(streams, 0, 5)`
-
-*   **`streamExpressionScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
-    *   **Purpose:** Filters streams based on their score from Ranked Stream Expressions.
-    *   **Parameters:**
-        *   `streams`: An array of stream objects.
-        *   `minScore` (optional number): The minimum score (inclusive).
-        *   `maxScore` (optional number): The maximum score (inclusive).
-    *   **Returns:** An array of stream objects.
-    *   **Example:** `streamExpressionScore(streams, 100, 200)`
-
-*   **`regexScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
-    *   **Purpose:** Filters streams based on their score from Ranked Regexes.
-    *   **Parameters:**
-        *   `streams`: An array of stream objects.
-        *   `minScore` (optional number): The minimum score (inclusive).
-        *   `maxScore` (optional number): The maximum score (inclusive).
-    *   **Returns:** An array of stream objects.
-    *   **Example:** `regexScore(streams, 50)`
 
 *   **`indexer(streams: ParsedStream[], ...indexerNames: string[])`**
     *   **Purpose:** Filters streams by the name of the originating indexer.
@@ -288,7 +253,7 @@ The constants available to you depend on which AIOStreams feature you are using 
     *   **Purpose:** Filters streams by the release group.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
-        *   `releaseGroupNames` (strings): One or more release group names (case-sensitive).
+        *   `releaseGroupNames` (strings, optional): Zero or more release group names (case-sensitive). Not providing this will select streams with **any** release group.
     *   **Returns:** An array of stream objects.
     *   **Example:** `releaseGroup(streams, 'FLUX', 'RARBG')`
 
@@ -335,6 +300,48 @@ The constants available to you depend on which AIOStreams feature you are using 
        *   `type`: An optional type of SeaDex streams to filter by. `best` gives only SeaDex "Best" streams, and leaving it blank, or set to `all` gives all SeaDex matched streams, regardless of type.
    *   **Returns:** Am array of stream objects**
    *   **Example:** `seadex(streams, 'best')`
+
+
+*   **`regexMatched(streams: ParsedStream[], ...regexFilterNames: string[])`**
+    *   **Purpose:** Filters for streams that have matched one of your configured preferred or ranked regex filters.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `regexFilterNames` (optional strings): If provided, returns streams that matched any of the *specific* Regex Filters by name. If omitted, returns streams that matched *any* Regex Filter.
+    *   **Returns:** An array of stream objects.
+    *   **Example (any match):** `regexMatched(streams)`
+    *   **Example (specific match):** `regexMatched(streams, 'MyHighQualityFilter', 'MyOtherFilter')`
+    *   **NOTE:** **This function will not work in `Included Stream Expressions` as Regex matches are computed after filtering has already occurred (otherwise regex would be computed on potentially thousands of streams unnecessarily) 
+
+
+*   **`regexMatchedInRange(streams: ParsedStream[], min: number, max: number)`**
+    *   **Purpose:** Filters for streams where the matched Regex Filter's index is within a specified range.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `min` (number): The minimum index (inclusive).
+        *   `max` (number): The maximum index (inclusive).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `regexMatchedInRange(streams, 0, 5)`
+    *   **NOTE:** **This function will not work in `Included Stream Expressions` as Regex matches are computed after filtering has already occurred (otherwise regex would be computed on potentially thousands of streams unnecessarily) 
+
+*   **`streamExpressionScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
+    *   **Purpose:** Filters streams based on their score from Ranked Stream Expressions.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minScore` (optional number): The minimum score (inclusive).
+        *   `maxScore` (optional number): The maximum score (inclusive).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `streamExpressionScore(streams, 100, 200)`
+    *   **NOTE:** **This function will not work in `Included Stream Expressions` as stream expression matches are computed after filtering has already occurred (otherwise your expression would be computed on potentially thousands of streams unnecessarily) 
+
+*   **`regexScore(streams: ParsedStream[], minScore?: number, maxScore?: number)`**
+    *   **Purpose:** Filters streams based on their score from Ranked Regexes.
+    *   **Parameters:**
+        *   `streams`: An array of stream objects.
+        *   `minScore` (optional number): The minimum score (inclusive).
+        *   `maxScore` (optional number): The maximum score (inclusive).
+    *   **Returns:** An array of stream objects.
+    *   **Example:** `regexScore(streams, 50)`
+    *   **NOTE:** **This function will not work in `Included Stream Expressions` as regex matches are computed after filtering has already occurred (otherwise your regex would be computed on potentially thousands of streams unnecessarily) 
 
 *   **`passthrough(streams: ParsedStream[], ...stages: string[])`**
     *   **Purpose:** Flags streams to bypass specific processing stages in the pipeline. Only takes effect when used within `Included Stream Expressions` (ISE). While any stream selected via an ISE is already selected to not be filtered out, by default it only bypasses normal filters and not stages like deduplication, result limiting etc. Wrapping your ISE with this function allows you to expand the stages that the streams selected by the ISE will bypass.
