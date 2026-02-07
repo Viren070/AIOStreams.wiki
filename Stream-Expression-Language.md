@@ -61,7 +61,7 @@ The constants available to you depend on which AIOStreams feature you are using 
 *   `yearEnd`: The end year for a series. Defaults to `0`.
 *   `daysSinceRelease`: Number of days since the media was released. Defaults to `-1`.
 *   `runtime`: The runtime in minutes. Defaults to `0`.
-*   `originalLanguage`: The original language of the media (e.g., `"en"`). Defaults to `''`.
+*   `originalLanguage`: The original language of the media (e.g., `"English"`). Defaults to `''`.
 *   `hasSeaDex`: `true` if there are SeaDex results for this media, otherwise `false`. Defaults to `false`.
 *   `hasNextEpisode`: `true` if there is a next episode for a series, otherwise `false`. Defaults to `false`.
 *   `daysUntilNextEpisode`: Number of days until the next episode airs. Defaults to `-1`.
