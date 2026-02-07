@@ -27,11 +27,19 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 |   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the stream, usually only available to specific addons.
 |   `{stream.size}`       | [`number`](#number-modifiers)     | Size of the stream/file in bytes            |
 |   `{stream.bitrate}`    | [`number`](#number-modifiers)     | Bitrate of the stream in bits per second           |
-|   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder that the file is in          |
+|   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder/torrent in bytes          |
 | `{stream.library}`      | [`boolean`](#conditional-modifiers)   | Whether the stream is considered to be a stream from a personal library (e.g. debrid account |
 | `{stream.quality}`      | [`string`](#string-modifiers)     | Quality indicator of the stream             |
 | `{stream.resolution}`   | [`string`](#string-modifiers)     | Video resolution (e.g., "1080p", "4K")      |
 | `{stream.languages}`    | [`string[]`](#conditional-modifiers)    | Available audio languages          |
+| `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
+| `{stream.private}`  | [`boolean`](#boolean-modifiers) | `true` if the torrent is from a private tracker. |
+| `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
+| `{stream.ageHours}` | [`number`](#number-modifiers) | The age of the stream in hours. |
+| `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
+| `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
+
+| `{stream.message}`      | [`string`](#string-modifiers)     | Additional information or status message    |
 | `{stream.languageEmojis}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in emoji form        |
 | `{stream.languageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in ISO 639        |
 | `{stream.smallLanguageCodes}`    | [`string[]`](#conditional-modifiers)    | Available audio languages in small caps        |
@@ -43,9 +51,6 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.audioTags}`    | [`string[]`](#conditional-modifiers)    | Tags related to audio characteristics       |
 | `{stream.audioChannels}`    | [`string[]`](#conditional-modifiers)    | List of detected audio channels |
 | `{stream.releaseGroup}` | [`string`](#string-modifiers)     | Name of the group that released the content |
-| `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
-| `{stream.seadex}`       | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best/alternative releases on SeaDex for that anime. |
-| `{stream.seadexBest`}   | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best releases on SeaDex for that anime. |
 | `{stream.encode}`       | [`string`](#string-modifiers)     | Encoding format (e.g., "x264", "HEVC")      |
 | `{stream.edition}`      | [`string`](#string-modifiers)     | Special edition information (e.g., "Director's Cut", "Extended Edition", "Anniversary Edition") |
 | `{stream.remastered}`   | [`boolean`](#boolean-modifiers)   | Whether the content is remastered           |
@@ -59,34 +64,22 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.indexer}`      | [`string`](#string-modifiers)     | Source indexer that provided the stream     |
 | `{stream.title}`        | [`string`](#string-modifers)      | The title of the movie or show, extracted from the filename |
 | `{stream.year}`         | [`string`](#string-modifiers)     | Any year contained in the filename         | 
+| `{stream.seasonPack}` | [`boolean`](#boolean-modifiers) | `true` if the stream is part of a season pack. |
 | `{stream.seasonEpisode}`| [`string[]`](#array-modifiers)    | A list of pre-formatted season and episode strings, e.g. `['S01', 'E201']`, use the `join` modifier on this. |
 | `{stream.seasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected |
 | `{stream.formattedSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
-| `{stream.folderSeasons}`      | [`number[]`](#array-modifier)      | A list of seasons detected via folderName if different to `seasons` |
-| `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string e.g. `S01` or `S01-05` |
+| `{stream.folderSeasons}`      | [`number[]`](#array-modifiers)      | A list of seasons detected from the `folderName`, if available and different from `seasons`. |
+| `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string from the `folderName` e.g. `S01` or `S01-05`. |
 | `{stream.episodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected                      |
 | `{stream.formattedEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
-| `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected via folderName if different to `episodes` |
-| `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string e.g. `E01` or `E01-05` |
-| `{stream.seasonPack}` | | | 
-| `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
-| `{stream.private}`  | | |
-| `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
-| `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
-| `{stream.infoHash}`     | [`string`](#string-modifiers)     | Info hash for torrent streams        |
-| `{stream.message}`      | [`string`](#string-modifiers)     | Additional information or status message    |
-|   `{stream.folderName}` | [`string`](#string-modifiers)     | The folder name of the torrent, usually only available to specific addons.
-|   `{stream.folderSize}`       | [`number`](#number-modifiers)     | Size of the folder/torrent in bytes          |
+| `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected from the `folderName`, if available and different from `episodes`. |
+| `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string from the `folderName` e.g. `E01` or `E01-05`. |
+| `{stream.regexMatched}` | [`string`](#string-modifiers)     | The name of the highest sort regex that was matched |
+| `{stream.seadex}`       | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best/alternative releases on SeaDex for that anime. |
+| `{stream.seadexBest`}   | [`boolean`](#boolean-modifiers)   | Whether the stream is one of the best releases on SeaDex for that anime. |
 | `{stream.rankedRegexMatched}` | [`string[]`](#array-modifiers)    | A sorted list of all Regex Filter names that were matched. |
 | `{stream.regexScore}` | [`number`](#number-modifiers)     | The score from the matched Regex Filter. |
 | `{stream.nRegexScore}` | [`number`](#number-modifiers)     | The regex score normalized to a 0-100 scale. |
-| `{stream.folderSeasons}`      | [`number[]`](#array-modifiers)      | A list of seasons detected from the `folderName`, if available and different from `seasons`. |
-| `{stream.formattedFolderSeasons}` | [`string`](#string-modifiers) | A formatted season string from the `folderName` e.g. `S01` or `S01-05`. |
-| `{stream.folderEpisodes}`      | [`number[]`](#array-modifiers)     | A list of episode numbers detected from the `folderName`, if available and different from `episodes`. |
-| `{stream.formattedFolderEpisodes}` | [`string`](#string-modifiers) | A formatted episode string from the `folderName` e.g. `E01` or `E01-05`. |
-| `{stream.seasonPack}` | [`boolean`](#boolean-modifiers) | `true` if the stream is part of a season pack. |
-| `{stream.private}`  | [`boolean`](#boolean-modifiers) | `true` if the torrent is from a private tracker. |
-| `{stream.ageHours}` | [`number`](#number-modifiers) | The age of the stream in hours. |
 | `{stream.seScore}` | [`number`](#number-modifiers) | The score from the matched Stream Expression sort rule. |
 | `{stream.nSeScore}` | [`number`](#number-modifiers) | The Stream Expression score normalized to a 0-100 scale. |
 | `{stream.seMatched}` | [`string`](#string-modifiers) | The name of the highest-ranking Stream Expression sort rule that was matched. |
