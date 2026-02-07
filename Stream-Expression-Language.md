@@ -69,7 +69,29 @@ The constants available to you depend on which AIOStreams feature you are using 
 *   `daysSinceLastAired`: Number of days since the last episode of a series aired. Defaults to `-1`.
 *   `latestSeason`: The latest season number for a series. Defaults to `-1`.
 *   `ongoingSeason`: `true` if you are viewing the latest season and there is a next episode, otherwise `false`. Defaults to `false`.
----
+
+### Naming Expressions for Sorting & Formatting
+
+In AIOStreams, you can use SEL not just for filtering but also for advanced sorting through **Preferred** and **Ranked** Stream Expressions. To make your results more informative, you can assign names to these expressions, which can then be displayed using the [Custom Formatter](../Custom-Formatter).
+
+#### How to Name an Expression
+
+You can name any Stream Expression by adding a standard C-style comment to it. The text inside the comment will be used as the name.
+
+-   **Syntax:** `/* Your Expression Name */ expression`
+-   **Example:** `/* 4K Dolby Vision */ merge(resolution(streams, '2160p'), visualTag(streams, 'DV'))`
+
+You can even add multiple names to a single Ranked Stream Expression:
+-   **Example:** `/* 4K */ resolution(streams, '2160p') /* High Quality */`
+
+If you want to add a comment for your own reference without it being used as a name in the formatter, simply start the comment text with a hash (`#`).
+-   **Example:** `/*# This is just a test */ quality(streams, 'Bluray')`
+
+#### Preferred vs. Ranked Expressions
+
+-   **Preferred Stream Expressions**: A stream will only match the *first* expression in your list that it satisfies. The name of this single matching expression is available in the formatter via `{stream.seMatched}`. This is useful for creating a strict priority order.
+
+-   **Ranked Stream Expressions (RSE)**: A stream can match *multiple* ranked expressions, and each match contributes to a total `Stream Expression Score`. All names from all matching expressions are collected in an array, available in the formatter via `{stream.rseMatched}`. This allows for more flexible and powerful scoring logic. See [Scored Sorting](../Scored-Sorting] for more details)
 
 ## Complete Function Reference
 
