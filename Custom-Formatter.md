@@ -202,7 +202,7 @@ For example, to show the number of seeders only if it's greater than 1, you woul
 | `<X` | Checks if a number is less than `X`. | `number` | `{stream.ageHours::<24[...]}` |
 
 >[!NOTE]
-> The `istrue` and `isfalse` modifiers both evaluate to `false` when the property is `null` or `undefined`. To handle this, you can chain an `exists` check. For example: `{service.cached::exists::and::service.cached::istrue["Cached"||"Not Cached"]}` will correctly show "Not Cached" only when the value is explicitly `false`.
+> The `istrue` and `isfalse` modifiers both evaluate to `false` when the property is `null` or `undefined`. To handle this, you must use two conditional modifiers when wanting to show an output depending on whether a value is true or false but not null e.g. `{service.cached::istrue["Cached"||""]}{service.cached::isfalse["Uncached"||""]}`
 
 
 
