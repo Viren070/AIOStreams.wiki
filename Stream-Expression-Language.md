@@ -91,7 +91,7 @@ If you want to add a comment for your own reference without it being used as a n
 
 -   **Preferred Stream Expressions**: A stream will only match the *first* expression in your list that it satisfies. The name of this single matching expression is available in the formatter via `{stream.seMatched}`. This is useful for creating a strict priority order.
 
--   **Ranked Stream Expressions (RSE)**: A stream can match *multiple* ranked expressions, and each match contributes to a total `Stream Expression Score`. All names from all matching expressions are collected in an array, available in the formatter via `{stream.rseMatched}`. This allows for more flexible and powerful scoring logic. See [Scored Sorting](./Scored-Sorting] for more details)
+-   **Ranked Stream Expressions (RSE)**: A stream can match *multiple* ranked expressions, and each match contributes to a total `Stream Expression Score`. All names from all matching expressions are collected in an array, available in the formatter via `{stream.rseMatched}`. This allows for more flexible and powerful scoring logic. See [Scored Sorting](./Scored-Sorting) for more details.
 
 ## Complete Function Reference
 
