@@ -121,12 +121,13 @@ If you want to add a comment for your own reference without it being used as a n
         *   `end`: The end index of the specified portion of the array. This is exclusive of the element at the index 'end'. If end is undefined/ommitted, then the slice extends to the end of the array.
     *   **Returns:** An array of stream objects
     *   **Example:** `slice(addon(streams, 'TorBox'), 0, 5)` returns the first 5 streams from the TorBox addon.
+
 *   **`values(streams: ParsedStream[], attribute: string)`**
     *   **Purpose:** Extracts a specific numeric property from a list of streams and returns them as an array of numbers. This is designed to be passed into Math Functions like `avg`, `max`, or `stddev`.
     *   **Parameters:**
         *   `streams`: An array of stream objects.
         *   `attribute`: The name of the property to extract.
-            *   **Accepted Values:** `'bitrate'`, `'size'`, `'folderSize'`, `'age'`, `'duration'`, `'seeders'`
+            *   **Accepted Values:** `'bitrate'`, `'size'`, `'folderSize'`, `'age'`, `'duration'`, `'seeders'`, `'seScore'`, `'regexScore'`.
     *   **Returns:** An array of numbers.
     *   **Example:** `avg(values(streams, 'bitrate'))`
 
