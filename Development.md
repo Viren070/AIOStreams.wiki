@@ -40,16 +40,13 @@ pnpm -F frontend run build
 
 It is also possible to develop the frontend package with hot reload, but it requires a bit of extra work. 
 
-The frontend requires itself to be connected to the server in order to function correctly, therefore for development purposes, set the `NEXT_PUBLIC_BACKEND_BASE_URL` environment variable to the currently running backend before running the dev command for the frontend. 
-
-**Bash**:
+The frontend requires itself to be connected to the server in order to function correctly, therefore for development purposes, set the `NEXT_PUBLIC_BACKEND_BASE_URL` environment variable to the currently running backend before running the dev command for the frontend. You can do this by adding a `.env.development` file in the `frontend` package:
 ```
-NEXT_PUBLIC_BACKEND_BASE_URL=http://localhost:3000/api/v1 pnpm run start:frontend:dev -p 3001
+NEXT_PUBLIC_BACKEND_BASE_URL=http://localhost:3001
 ```
 
-**PowerShell** (Windows):
-```
-$Env:NEXT_PUBLIC_BACKEND_BASE_URL="http://localhost:3000/api/v1";pnpm run start:frontend:dev -p 3001
-```
+You should change the PORT environment variable in the root `.env` to something other than 3000, this is the port the server listens on. 
+
+Then, simply run `pnpm dev` and both the frontend, server, and core packages will have hot reload. The Next.js dev server is set up to automatically proxy API requests to the backend server at the URL we provided above. So the frontend with hot load will be available at `http://localhost:3000` and the server is also accessible at `http://localhost:3001` but it is not necessary to use this backend URL. If you are only testing backend changes, I'd recommend using `pnpm run start:dev` instead to avoid starting the Next.js dev server unnecessarily. 
 
 
