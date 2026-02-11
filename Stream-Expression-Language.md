@@ -14,6 +14,7 @@ These are used to compare values and combine logic.
 *   **Comparison:** `==` (equals), `!=` (not equals), `>` (greater than), `<` (less than), `>=` (greater than or equal), `<=` (less than or equal)
 *   **Membership:**  `in` (checks if a value is present in a sequence e.g. `'Addon' in queriedAddons`)
 *   **Addition/Subtraction:** `+` (add), `-` (subtract)
+*   **Multiplication/Division:** `*` (multiply), `/` (divide)
 *   **Logical:** `and`, `or`, `not`
 *   **Conditional:** `x ? y : z` (Ternary conditional - if x is true, then y else z)
 *   **Grouping:** `()` (used to control the order of operations, just like in math).
