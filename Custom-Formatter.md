@@ -238,6 +238,9 @@ You also have a few formatting tools available through the following syntax:
 >[!NOTE]
 > While {tools.newLine} is provided to you here and it will correctly display in the formatter preview, how it displays in Stremio is not controlled by AIOStreams. It is known that new lines are not respected in the `name` field on many platforms and as such it is recommended that you do not build your name template relying on {tools.newLine} 
 
+## Chillio
+
+For Chillio, it won't display your name / description fields exactly like Stremio. The ChillLink protocol supports a `title` field, this corresponds to the `name` template. The other means of displaying information is via the `metadata` field. Here, AIOStreams can offer a list of attributes. To form this list, AIOStreams splits the output produced by the `description` template by line; each line in the `description` template gets its own metadata string. 
 
 ## Examples
 If you would like to see some examples of formatters, join the [Discord Server](https://discord.viren070.me) to see all the formats that have been created by the community. 
