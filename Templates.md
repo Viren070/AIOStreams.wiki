@@ -1,7 +1,6 @@
 > [!WARNING]
 > This page currently contains details on features not in the stable release yet. 
 
-
 A practical reference for writing AIOStreams configuration templates — covering all supported input types, dynamic expression syntax, and validation rules.
 
 ---
@@ -16,8 +15,11 @@ A practical reference for writing AIOStreams configuration templates — coverin
    - [Input Types](#input-types)
 5. [Dynamic Expressions](#dynamic-expressions)
    - [`__if` — Conditional Items](#__if--conditional-items)
+     - [Compound Conditions](#compound-conditions)
+     - [Numeric Comparisons](#numeric-comparisons)
    - [`__switch` — Object Replacement](#__switch--object-replacement)
    - [`{{}}` — String Interpolation](#--string-interpolation)
+   - [`__value` — Conditional Array Values](#__value--conditional-array-values)
 6. [Template Placeholders](#template-placeholders)
 7. [Sharing Templates via Deep Link](#sharing-templates-via-deep-link)
 8. [Validation Rules](#validation-rules)
@@ -177,28 +179,37 @@ Add `"__if": "<condition>"` to any **object inside an array**. If the condition 
 }
 ```
 
-> [!NOTE]
-> `__if` only works on objects **inside arrays** — it has no effect at the top level of an object.
+> [!INFO]
+> `__if` only works on objects **inside arrays**; it has no effect at the top level of an object.
 
 #### Condition Syntax
 
-| Form              | Example                                         | Meaning                                                 |
-| ----------------- | ----------------------------------------------- | ------------------------------------------------------- |
-| Bare reference    | `inputs.enableFeature`                          | Truthy if value is not `false`, `null`, `""`, or `[]`   |
-| Negation          | `!inputs.enableFeature`                         | Logical NOT of the bare reference                       |
-| Equality          | `inputs.tier == premium`                        | String value equals `"premium"`                         |
-| Inequality        | `inputs.tier != none`                           | String value does not equal `"none"`                    |
-| Array includes    | `inputs.optionalFilters includes dvPassthrough` | Array contains the string `"dvPassthrough"`             |
-| Service check     | `services.realdebrid`                           | User has `realdebrid` enabled                           |
-| Negated service   | `!services.realdebrid`                          | User does NOT have `realdebrid` enabled                 |
-| Nested subsection | `inputs.proxy.url`                              | Truthy if the `url` sub-option inside `proxy` is filled |
+| Form              | Example                                         | Meaning                                                                   |
+| ----------------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
+| Bare reference    | `inputs.enableFeature`                          | Truthy if value is not `false`, `null`, `""`, or `[]` — `0` **is truthy** |
+| Negation          | `!inputs.enableFeature`                         | Logical NOT of the bare reference                                         |
+| Equality          | `inputs.tier == premium`                        | String value equals `"premium"`                                           |
+| Inequality        | `inputs.tier != none`                           | String value does not equal `"none"`                                      |
+| Array includes    | `inputs.optionalFilters includes dvPassthrough` | Array contains the string `"dvPassthrough"`                               |
+| Numeric `>`       | `inputs.count > 5`                              | Numeric value is strictly greater than 5                                  |
+| Numeric `>=`      | `inputs.count >= 5`                             | Numeric value is greater than or equal to 5                               |
+| Numeric `<`       | `inputs.count < 10`                             | Numeric value is strictly less than 10                                    |
+| Numeric `<=`      | `inputs.count <= 10`                            | Numeric value is less than or equal to 10                                 |
+| Service check     | `services.realdebrid`                           | User has `realdebrid` enabled                                             |
+| Negated service   | `!services.realdebrid`                          | User does NOT have `realdebrid` enabled                                   |
+| Nested subsection | `inputs.proxy.url`                              | Truthy if the `url` sub-option inside `proxy` is filled                   |
+| Compound `and`    | `inputs.flag and inputs.tier == pro`            | Both sub-conditions must be true (highest precedence)                     |
+| Compound `xor`    | `inputs.a xor inputs.b`                         | Exactly an odd number of sub-conditions must be true                      |
+| Compound `or`     | `services.torbox or services.realdebrid`        | At least one sub-condition must be true (lowest precedence)               |
 
 **Notes:**
 
 - The left-hand side must start with `inputs.` or `services.`.
 - The right-hand side of an operator expression is always treated as a plain string.
-- `services.*` does not support operator forms (`==`, `!=`, `includes`) — only bare truthiness.
-- Negation (`!`) applies to the entire condition, including operator results.
+- `services.*` does not support operator forms (`==`, `!=`, `includes`, numeric) — only bare truthiness and compound operators.
+- Negation (`!`) applies to the entire single condition, including operator results.
+- In compound forms, each sub-expression carries its own `!` prefix; the compound itself cannot be negated.
+- Compound operator splitting is boundary-aware: words like `"and"`, `"or"`, `"xor"` that appear inside a value (e.g. `inputs.genre == action and adventure`) are not treated as compound separators.
 
 **Practical examples:**
 
@@ -206,7 +217,7 @@ Add `"__if": "<condition>"` to any **object inside an array**. If the condition 
 { "__if": "inputs.resultLimit" }
 ```
 
-→ Included only if the user entered a result limit (non-empty, non-zero).
+→ Included only if the user entered a result limit (non-empty, non-false). Note: a value of `0` **is** truthy.
 
 ```json
 { "__if": "inputs.optionalFilters includes sdrPassthrough" }
@@ -225,6 +236,66 @@ Add `"__if": "<condition>"` to any **object inside an array**. If the condition 
 ```
 
 → Included only when the user picks the `"pro"` tier option.
+
+---
+
+#### Compound Conditions
+
+Join multiple sub-conditions with `and`, `or`, or `xor`. Each sub-expression is a full single condition (including its own optional `!`).
+
+**Precedence (high → low): `and` > `xor` > `or`**
+
+This follows standard logic conventions, so `a or b and c` means `a or (b and c)`.
+
+```json
+{ "__if": "inputs.flag and inputs.tier == pro" }
+```
+
+→ Only when the flag is enabled **and** tier is `"pro"`.
+
+```json
+{ "__if": "services.torbox or services.realdebrid" }
+```
+
+→ When the user has either TorBox or Real-Debrid enabled.
+
+```json
+{ "__if": "inputs.flag and !services.torbox" }
+```
+
+→ When flag is set but TorBox is not selected.
+
+```json
+{ "__if": "inputs.tier == pro or inputs.tier == premium" }
+```
+
+→ When tier is either `"pro"` or `"premium"` (useful when `!=` would be overly permissive).
+
+---
+
+#### Numeric Comparisons
+
+Use `>`, `>=`, `<`, `<=` to compare a number input against a fixed threshold. The left-hand side must be `inputs.<key>`. String values are coerced to a number; non-numeric values (including `undefined`) evaluate to `false`.
+
+```json
+{ "__if": "inputs.resultLimit > 0" }
+```
+
+→ Only when the user has entered a positive limit.
+
+```json
+{ "__if": "inputs.resultLimit >= 1 and inputs.resultLimit <= 10" }
+```
+
+→ Range check — value must be between 1 and 10 inclusive.
+
+```json
+{ "__if": "!inputs.quality < 4" }
+```
+
+→ Negated numeric: true when quality is **not** less than 4 (i.e. ≥ 4).
+
+> For simple "was this filled in" checks on number inputs, the bare form `inputs.resultLimit` already handles `undefined` and empty string. Use numeric comparisons when the specific magnitude matters.
 
 ---
 
@@ -325,6 +396,44 @@ If `inputs.languages` is `["French", "German"]`, this resolves to:
 
 ---
 
+### `__value` — Conditional Array Values
+
+Add `"__value": <string | string[]>` to an object **inside an array** to inject values directly into the parent array rather than inserting the object itself. Combine with `"__if"` for conditional injection.
+
+- **String value** → inserts one item
+- **Array value** → spreads all items into the parent array
+- `{{inputs.<id>}}` interpolation works in both forms
+
+```json
+{
+  "excludedVisualTags": [
+    "3D",
+    { "__if": "inputs.excludeDV", "__value": "DV" },
+    { "__if": "inputs.excludeHdr", "__value": ["HDR", "HDR10", "HDR10+"] }
+  ]
+}
+```
+
+If `excludeDV` is true and `excludeHdr` is false, this resolves to `["3D", "DV"]`.
+If both are true, it resolves to `["3D", "DV", "HDR", "HDR10", "HDR10+"]`.
+
+`__value` without `__if` is always injected:
+
+```json
+{
+  "excludedVisualTags": [
+    { "__value": ["H-OU", "H-SBS"] },
+    { "__if": "inputs.excludeAi", "__value": "AI" }
+  ]
+}
+```
+
+This is the recommended pattern for user-controlled membership in flat `string[]` fields (e.g. `excludedVisualTags`, `preferredResolutions`). It scales to any number of independent boolean inputs without the combinatorial explosion of `__switch`.
+
+> `__value` is only meaningful inside arrays. Using it outside an array context has no defined behaviour.
+
+---
+
 ## Template Placeholders
 
 For fields the user should fill in themselves after loading (without an inputs dialog), use these sentinel strings:
@@ -352,10 +461,10 @@ You can send a user directly to the template import flow by appending query para
 
 ### Parameters
 
-| Parameter    | Required | Description                                                                                   |
-| ------------ | -------- | --------------------------------------------------------------------------------------------- |
-| `template`   | **Yes**  | URL pointing to a template JSON file (single object or array of objects).                     |
-| `templateId` | No       | The `metadata.id` of a specific template to auto-select from the fetched file.                |
+| Parameter    | Required | Description                                                                    |
+| ------------ | -------- | ------------------------------------------------------------------------------ |
+| `template`   | **Yes**  | URL pointing to a template JSON file (single object or array of objects).      |
+| `templateId` | No       | The `metadata.id` of a specific template to auto-select from the fetched file. |
 
 Both parameters are removed from the browser URL after being read, so they do not persist on back/forward navigation.
 
@@ -380,7 +489,6 @@ https://your-aiostreams-instance.com/?template=https://example.com/templates.jso
 ```
 
 > **Security note:** Users are shown a warning when a template is imported via deep link. Remind users in your documentation to only import templates from sources they trust — deep links can come from anywhere.
-
 
 ---
 
@@ -410,17 +518,33 @@ When a template is imported or viewed, validation runs automatically and flags i
 
 ```
 Condition (in __if):
-  inputs.<id>                     → truthy check
+  inputs.<id>                     → truthy check (0 is truthy; undefined/null/''/false/[] are falsy)
   !inputs.<id>                    → falsy check
   inputs.<id> == value            → equality
   inputs.<id> != value            → inequality
   inputs.<id> includes value      → array contains
+  inputs.<id> > n                 → numeric greater-than
+  inputs.<id> >= n                → numeric greater-than-or-equal
+  inputs.<id> < n                 → numeric less-than
+  inputs.<id> <= n                → numeric less-than-or-equal
   services.<serviceId>            → service enabled
   !services.<serviceId>           → service not enabled
   inputs.<sub>.<subOpt>           → nested subsection value
 
+Compound conditions (precedence: and > xor > or):
+  <expr> and <expr>               → both must be true
+  <expr> or  <expr>               → at least one must be true
+  <expr> xor <expr>               → odd number must be true
+  !inputs.a and inputs.b          → each sub-expression carries its own !
+
 Object replacement (in any object position):
   { "__switch": "inputs.<id>", "cases": { ... }, "default": { ... } }
+
+Conditional array value injection (inside arrays only):
+  { "__value": "string" }                   → always inject one item
+  { "__value": ["a", "b"] }                 → always spread items
+  { "__if": "...", "__value": "string" }    → inject one item if condition passes
+  { "__if": "...", "__value": ["a", "b"] }  → spread items if condition passes
 
 String interpolation (in any string value):
   "{{inputs.<id>}}"               → raw value (type-preserving if sole token)
