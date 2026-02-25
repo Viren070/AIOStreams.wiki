@@ -35,6 +35,7 @@ You may also apply specific "modifiers". The available modifiers depend on the t
 | `{stream.languages}`    | [`string[]`](#conditional-modifiers)    | Available audio languages          |
 | `{stream.seeders}`      | [`number`](#number-modifiers)     | Number of seeders (for torrents)            |
 | `{stream.private}`  | [`boolean`](#boolean-modifiers) | `true` if the torrent is from a private tracker. |
+| `{stream.freelech}`  | [`boolean`](#boolean-modifiers) | `true` if the torrent is freeleech. |
 | `{stream.age}`          | [`string`](#string-modifiers)     | Age of the stream since release             |
 | `{stream.ageHours}` | [`number`](#number-modifiers) | The age of the stream in hours. |
 | `{stream.duration}`     | [`number`](#number-modifiers)     | Duration of the media in seconds            |
