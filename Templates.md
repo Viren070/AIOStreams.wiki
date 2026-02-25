@@ -19,7 +19,8 @@ A practical reference for writing AIOStreams configuration templates — coverin
    - [`__switch` — Object Replacement](#__switch--object-replacement)
    - [`{{}}` — String Interpolation](#--string-interpolation)
 6. [Template Placeholders](#template-placeholders)
-7. [Validation Rules](#validation-rules)
+7. [Sharing Templates via Deep Link](#sharing-templates-via-deep-link)
+8. [Validation Rules](#validation-rules)
 
 ---
 
@@ -342,6 +343,43 @@ For fields the user should fill in themselves after loading (without an inputs d
 ```
 
 The frontend highlights these values as unfilled after the template is applied.
+
+---
+
+## Sharing Templates via Deep Link
+
+You can send a user directly to the template import flow by appending query parameters to any AIOStreams frontend URL. When the page loads, the template modal opens automatically and begins importing from the provided URL.
+
+### Parameters
+
+| Parameter    | Required | Description                                                                                   |
+| ------------ | -------- | --------------------------------------------------------------------------------------------- |
+| `template`   | **Yes**  | URL pointing to a template JSON file (single object or array of objects).                     |
+| `templateId` | No       | The `metadata.id` of a specific template to auto-select from the fetched file.                |
+
+Both parameters are removed from the browser URL after being read, so they do not persist on back/forward navigation.
+
+### How it works
+
+1. The page reads `?template=<url>` on load.
+2. The template browser modal opens and automatically fetches the URL.
+3. The import confirm dialog is shown with a **security warning**, since the source is external.
+4. If `templateId` is also provided, the matching template in the list is pre-selected.
+5. The user confirms (or cancels). The params are gone from the URL either way.
+
+### Example
+
+```
+https://your-aiostreams-instance.com/?template=https://example.com/my-template.json
+```
+
+With a specific template pre-selected from a multi-template file:
+
+```
+https://your-aiostreams-instance.com/?template=https://example.com/templates.json&templateId=author.my-template
+```
+
+> **Security note:** Users are shown a warning when a template is imported via deep link. Remind users in your documentation to only import templates from sources they trust — deep links can come from anywhere.
 
 
 ---
