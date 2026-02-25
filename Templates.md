@@ -14,12 +14,15 @@ A practical reference for writing AIOStreams configuration templates — coverin
    - [Input Fields](#input-fields)
    - [Input Types](#input-types)
 5. [Dynamic Expressions](#dynamic-expressions)
+   - [`{{}}` — String Interpolation](#--string-interpolation)
    - [`__if` — Conditional Items](#__if--conditional-items)
      - [Compound Conditions](#compound-conditions)
      - [Numeric Comparisons](#numeric-comparisons)
+     - [At the Object-Key Level](#at-the-object-key-level)
    - [`__switch` — Object Replacement](#__switch--object-replacement)
-   - [`{{}}` — String Interpolation](#--string-interpolation)
    - [`__value` — Conditional Array Values](#__value--conditional-array-values)
+   - [`__remove` — Drop a Config Key](#__remove--drop-a-config-key)
+
 6. [Template Placeholders](#template-placeholders)
 7. [Sharing Templates via Deep Link](#sharing-templates-via-deep-link)
 8. [Validation Rules](#validation-rules)
@@ -155,6 +158,48 @@ Used in config as `{{inputs.proxy.url}}` or `"__if": "inputs.proxy.url"`.
 All expressions are evaluated at load time, after the user fills in inputs and selects services. The resolved config is then merged into the user's data.
 
 Three mechanisms are available:
+
+---
+
+---
+
+### `{{}}` — String Interpolation
+
+Use `{{inputs.<id>}}` or `{{services.<id>}}` inside any string value to substitute the user's input at load time.
+
+```json
+{
+  "addonLogo": "{{inputs.logoUrl}}",
+  "preferredLanguages": ["{{inputs.languages}}", "Original", "Unknown"]
+}
+```
+
+**Type preservation:** When the entire string is a single `{{...}}` token, the raw value is returned — not stringified. This means an array input used as `"{{inputs.languages}}"` inside a `preferredLanguages` array will be **spread out** into the parent array, not inserted as a nested array. A boolean stays a boolean. A number stays a number.
+
+```json
+"preferredLanguages": [
+  "{{inputs.languages}}",
+  "Original",
+  "Dual Audio",
+  "Multi",
+  "Dubbed",
+  "Unknown"
+]
+```
+
+If `inputs.languages` is `["French", "German"]`, this resolves to:
+
+```json
+["French", "German", "Original", "Dual Audio", "Multi", "Dubbed", "Unknown"]
+```
+
+**Multiple tokens in one string:** Concatenation mode — values are stringified. Useful for building dynamic expressions or comments:
+
+```json
+"expression": "/*{{inputs.languagePassthrough}} Passthrough*/ passthrough(slice(language(..., '{{inputs.languagePassthrough}}'), 0, 5), 'title', 'excluded')"
+```
+
+**Undefined references** resolve to an empty string `""`.
 
 ---
 
@@ -296,6 +341,37 @@ Use `>`, `>=`, `<`, `<=` to compare a number input against a fixed threshold. Th
 → Negated numeric: true when quality is **not** less than 4 (i.e. ≥ 4).
 
 > For simple "was this filled in" checks on number inputs, the bare form `inputs.resultLimit` already handles `undefined` and empty string. Use numeric comparisons when the specific magnitude matters.
+---
+
+#### At the Object-Key Level
+
+The same `__if` + `__value` syntax that filters array items also works at the **object-property level**. When `{ "__if": "cond", "__value": X }` is the *value* of a config key, the key is conditionally included or removed:
+
+- **Condition true** → the key is set to `X` (recursed as normal — `{{}}`, nested `__if`, etc. all apply)
+- **Condition false** → the key is **absent from the applied config**, leaving the user's existing value untouched
+
+```json
+{
+  "formatter": {
+    "__if": "!inputs.retainFormatter",
+    "__value": { "id": "tamtaro" }
+  },
+  "presets": {
+    "__if": "inputs.includeAddons",
+    "__value": [
+      { "type": "torrentio", "enabled": true },
+      { "__if": "services.torbox", "type": "torbox-search", "enabled": true }
+    ]
+  }
+}
+```
+
+- When `retainFormatter` is `false` → `formatter` is set to `{ "id": "tamtaro" }`
+- When `retainFormatter` is `true` → `formatter` is absent from the applied config (user's formatter is kept)
+- When `includeAddons` is `true` → `presets` is set to the addon list (with service-conditional items evaluated inside)
+- When `includeAddons` is `false` → `presets` is absent (user's addon list is kept)
+
+> This is the recommended pattern for "opt-in" config sections — fields the template provides only when the user explicitly asks for them.
 
 ---
 
@@ -354,48 +430,6 @@ When the user picks `"torrentio"`, the formatter becomes `{ "id": "torrentio" }`
 }
 ```
 
----
-
-### `{{}}` — String Interpolation
-
-Use `{{inputs.<id>}}` or `{{services.<id>}}` inside any string value to substitute the user's input at load time.
-
-```json
-{
-  "addonLogo": "{{inputs.logoUrl}}",
-  "preferredLanguages": ["{{inputs.languages}}", "Original", "Unknown"]
-}
-```
-
-**Type preservation:** When the entire string is a single `{{...}}` token, the raw value is returned — not stringified. This means an array input used as `"{{inputs.languages}}"` inside a `preferredLanguages` array will be **spread out** into the parent array, not inserted as a nested array. A boolean stays a boolean. A number stays a number.
-
-```json
-"preferredLanguages": [
-  "{{inputs.languages}}",
-  "Original",
-  "Dual Audio",
-  "Multi",
-  "Dubbed",
-  "Unknown"
-]
-```
-
-If `inputs.languages` is `["French", "German"]`, this resolves to:
-
-```json
-["French", "German", "Original", "Dual Audio", "Multi", "Dubbed", "Unknown"]
-```
-
-**Multiple tokens in one string:** Concatenation mode — values are stringified. Useful for building dynamic expressions or comments:
-
-```json
-"expression": "/*{{inputs.languagePassthrough}} Passthrough*/ passthrough(slice(language(..., '{{inputs.languagePassthrough}}'), 0, 5), 'title', 'excluded')"
-```
-
-**Undefined references** resolve to an empty string `""`.
-
----
-
 ### `__value` — Conditional Array Values
 
 Add `"__value": <string | string[]>` to an object **inside an array** to inject values directly into the parent array rather than inserting the object itself. Combine with `"__if"` for conditional injection.
@@ -431,6 +465,40 @@ If both are true, it resolves to `["3D", "DV", "HDR", "HDR10", "HDR10+"]`.
 This is the recommended pattern for user-controlled membership in flat `string[]` fields (e.g. `excludedVisualTags`, `preferredResolutions`). It scales to any number of independent boolean inputs without the combinatorial explosion of `__switch`.
 
 > `__value` is only meaningful inside arrays. Using it outside an array context has no defined behaviour.
+
+---
+
+### `__remove` — Drop a Config Key
+
+Place `{ "__remove": true }` as the value of any config key to unconditionally remove that key from the applied config. The key will not be present in the merged result, leaving the user's existing value untouched.
+
+```json
+{
+  "formatter": { "__remove": true }
+}
+```
+
+This is most useful as a **`__switch` case value** to make "don't touch this field" a selectable outcome:
+
+```json
+"formatter": {
+  "__switch": "inputs.formatterChoice",
+  "cases": {
+    "retain": { "__remove": true },
+    "tamtaro": { "id": "tamtaro" },
+    "prism":   { "id": "prism" }
+  },
+  "default": { "id": "tamtaro" }
+}
+```
+
+When the user picks `"retain"`, the `formatter` key is absent from the applied config — their current formatter is left unchanged. Any other choice sets the formatter to the specified value.
+
+> For the common two-option case ("use template's value" vs. "keep mine"), `__if` + `__value` is simpler:
+> ```json
+> { "__if": "!inputs.retainFormatter", "__value": { "id": "tamtaro" } }
+> ```
+> Use `__remove` inside `__switch` when you need three or more selectable outcomes, one of which is "leave unchanged".
 
 ---
 
