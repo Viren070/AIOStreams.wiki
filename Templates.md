@@ -1,3 +1,6 @@
+> [!WARNING]
+> This page currently contains details on features not in the stable release yet. 
+
 # AIOStreams Template Guide
 
 This guide covers everything needed to create, understand and share AIOStreams configuration templates.
