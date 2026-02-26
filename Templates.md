@@ -1,6 +1,3 @@
-> [!WARNING]
-> This page currently contains details on features not in the stable release yet. 
-
 A practical reference for writing AIOStreams configuration templates — covering all supported input types, dynamic expression syntax, and validation rules.
 
 ---
@@ -13,6 +10,9 @@ A practical reference for writing AIOStreams configuration templates — coverin
 4. [Template Inputs](#template-inputs)
    - [Input Fields](#input-fields)
    - [Input Types](#input-types)
+     - [Subsections](#subsections)
+     - [Alert](#alert)
+     - [Socials](#socials)
 5. [Dynamic Expressions](#dynamic-expressions)
    - [`{{}}` — String Interpolation](#--string-interpolation)
    - [`__if` — Conditional Items](#__if--conditional-items)
@@ -97,6 +97,9 @@ Inputs are defined in `metadata.inputs` as an array of objects. They are shown t
 | `showInSimpleMode` | `boolean`                       | No                            | Set to `false` to hide in Simple (Noob) mode. Defaults to `true`.                        |
 | `advanced`         | `boolean`                       | No                            | Shorthand for `showInSimpleMode: false` — hidden in Simple mode.                         |
 | `constraints`      | `{ min?, max?, forceInUi? }`    | No                            | Min/max length (strings) or min/max value (numbers). `forceInUi` enforces in the widget. |
+| `intent`           | see [Alert](#alert)             | For `alert`                   | Controls the colour and icon of an alert banner. Defaults to `info`.                      |
+| `socials`          | `{ id, url }[]`                 | For `socials`                 | List of social links to render. See [Socials](#socials) for valid `id` values.            |
+
 
 ### Input Types
 
@@ -110,6 +113,8 @@ Inputs are defined in `metadata.inputs` as an array of objects. They are shown t
 | `select-with-custom` | Dropdown + text | Same as `select` but adds a "Custom" option revealing a free-text input.                  |
 | `multi-select`       | Multi-select    | Requires `options`. Returns an array of selected `value` strings.                         |
 | `url`                | URL text input  | Client-side format validation.                                                            |
+| `alert`              | Styled banner   | Displays a coloured info/warning/error banner. Uses `name` as title, `description` as body (Markdown). Captures no value. Requires `intent`. See [Alert](#alert). |
+| `socials`            | Icon row        | Renders a horizontal row of social media icon links. Uses `socials` field. Captures no value. See [Socials](#socials). |
 | `subsection`         | Button → modal  | Groups related sub-inputs behind a button. See [Subsections](#subsections) below.         |
 
 #### Subsections
@@ -153,13 +158,70 @@ Used in config as `{{inputs.proxy.url}}` or `"__if": "inputs.proxy.url"`.
 
 ---
 
+#### Alert
+
+An `alert` input renders a styled banner — useful for displaying important notes, warnings, or requirements to the user before they configure options. It captures no value.
+
+```json
+{
+  "id": "notice",
+  "name": "Important",
+  "description": "This template requires an active RealDebrid subscription.",
+  "type": "alert",
+  "intent": "warning"
+}
+```
+
+The `intent` field controls the colour and icon:
+
+| Intent | Appearance |
+| --- | --- |
+| `info` | Blue, filled background |
+| `success` | Green, filled background |
+| `warning` | Orange, filled background |
+| `alert` | Red, filled background |
+| `info-basic` | Neutral card with blue icon |
+| `success-basic` | Neutral card with green icon |
+| `warning-basic` | Neutral card with orange icon |
+| `alert-basic` | Neutral card with red icon |
+
+Defaults to `info` when `intent` is omitted. The filled variants (`info`, `warning`, etc.) use a tinted background; the `-basic` variants use a neutral card with a coloured icon only — less visually intrusive.
+
+>[!NOTE]
+> `id` is still required by the schema but is not displayed and has no effect on the rendered banner. `required`, `default`, and `options` are ignored for this type.
+
+---
+
+#### Socials
+
+A `socials` input renders a horizontal row of social icon links. Use it to credit yourself or link to support pages at the end of the inputs dialog. It captures no value.
+
+The `socials` field is an array of `{ id, url }` objects. Supported `id` values:
+
+`website` · `github` · `discord` · `ko-fi` · `patreon` · `buymeacoffee` · `github-sponsors` · `donate`
+
+```json
+{
+  "id": "credits",
+  "name": "Credits",
+  "description": "Support the author",
+  "type": "socials",
+  "socials": [
+    { "id": "github",  "url": "https://github.com/yourname" },
+    { "id": "ko-fi",   "url": "https://ko-fi.com/yourname" },
+    { "id": "discord", "url": "https://discord.gg/invite" }
+  ]
+}
+```
+
+> [!NOTE]
+> `name` and `description` are required by the schema but are not rendered. `required`, `default`, `options`, and `constraints` are ignored for this type.
+
 ## Dynamic Expressions
 
 All expressions are evaluated at load time, after the user fills in inputs and selects services. The resolved config is then merged into the user's data.
 
 Three mechanisms are available:
-
----
 
 ---
 
