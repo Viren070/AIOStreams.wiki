@@ -165,7 +165,7 @@ Three mechanisms are available:
 
 ### `{{}}` — String Interpolation
 
-Use `{{inputs.<id>}}` or `{{services.<id>}}` inside any string value to substitute the user's input at load time.
+Use `{{inputs.<id>}}`, `{{services.<id>}}`, or `{{services.<id>.<key>}}` inside any string value to substitute values at load time.
 
 ```json
 {
@@ -198,6 +198,26 @@ If `inputs.languages` is `["French", "German"]`, this resolves to:
 ```json
 "expression": "/*{{inputs.languagePassthrough}} Passthrough*/ passthrough(slice(language(..., '{{inputs.languagePassthrough}}'), 0, 5), 'title', 'excluded')"
 ```
+
+
+**`{{services.<id>}}`** resolves to the string `"true"` or `"false"` depending on whether the service is selected. As a sole token it returns the boolean directly.
+
+**`{{services.<id>.<key>}}` — Credential refs:** Use a two-segment service ref to inject a credential the user entered during service setup into a config field. The placeholder is preserved through template processing and resolved at the final save step, after all inputs are collected.
+
+```json
+{
+  "type": "newznab",
+  "options": {
+    "url": "https://search.torbox.app/prowlarr",
+    "apiKey": "{{services.torbox.apiKey}}"
+  }
+}
+```
+
+The `<key>` must match the credential field name as stored in the service config (e.g. `apiKey`, `token`). If the credential has not been entered, the field resolves to an empty string `""`.
+
+> Credential refs are intentionally **not** evaluated by `__if` / `__switch` conditions — they are always preserved as literal strings until the final resolution step. Use `services.<id>` (without a key) in conditions to check whether a service is selected.
+
 
 **Undefined references** resolve to an empty string `""`.
 
@@ -615,7 +635,9 @@ Conditional array value injection (inside arrays only):
   { "__if": "...", "__value": ["a", "b"] }  → spread items if condition passes
 
 String interpolation (in any string value):
-  "{{inputs.<id>}}"               → raw value (type-preserving if sole token)
-  "{{services.<id>}}"             → true/false string
-  "prefix_{{inputs.<id>}}_suffix" → concatenated string
+  "{{inputs.<id>}}"                   → raw value (type-preserving if sole token)
+  "{{services.<id>}}"                 → true/false (boolean if sole token, string otherwise)
+  "{{services.<id>.<key>}}"           → credential ref: resolved to the user's entered
+                                        credential value at final save; empty string if missing
+  "prefix_{{inputs.<id>}}_suffix"     → concatenated string
 ```
