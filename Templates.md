@@ -24,7 +24,7 @@ A practical reference for writing AIOStreams configuration templates — coverin
    - [`__remove` — Drop a Config Key](#__remove--drop-a-config-key)
 6. [Template Placeholders](#template-placeholders)
 7. [Validation Rules](#validation-rules)
-8. [Sharing Templates](#sharing-templates-via-deep-link)
+8. [Sharing Templates](#sharing-templates)
 
 
 ---
