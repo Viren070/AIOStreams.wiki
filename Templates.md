@@ -699,13 +699,13 @@ You can send a user directly to the template import flow by appending query para
 #### Example
 
 ```
-https://your-aiostreams-instance.com/?template=https://example.com/my-template.json
+https://your-aiostreams-instance.com/stremio/configure?template=https://example.com/my-template.json
 ```
 
 With a specific template pre-selected from a multi-template file:
 
 ```
-https://your-aiostreams-instance.com/?template=https://example.com/templates.json&templateId=author.my-template
+https://your-aiostreams-instance.com/stremio/configure?template=https://example.com/templates.json&templateId=author.my-template
 ```
 
 > **Security note:** Users are shown a warning when a template is imported via deep link. Remind users in your documentation to only import templates from sources they trust — deep links can come from anywhere.
