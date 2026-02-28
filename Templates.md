@@ -13,6 +13,7 @@ A practical reference for writing AIOStreams configuration templates — coverin
      - [Subsections](#subsections)
      - [Alert](#alert)
      - [Socials](#socials)
+   - [Conditional Inputs](#conditional-inputs)
 5. [Dynamic Expressions](#dynamic-expressions)
    - [`{{}}` — String Interpolation](#--string-interpolation)
    - [`__if` — Conditional Items](#__if--conditional-items)
@@ -97,6 +98,7 @@ Inputs are defined in `metadata.inputs` as an array of objects. They are shown t
 | `showInSimpleMode` | `boolean`                       | No                            | Set to `false` to hide in Simple (Noob) mode. Defaults to `true`.                        |
 | `advanced`         | `boolean`                       | No                            | Shorthand for `showInSimpleMode: false` — hidden in Simple mode.                         |
 | `constraints`      | `{ min?, max?, forceInUi? }`    | No                            | Min/max length (strings) or min/max value (numbers). `forceInUi` enforces in the widget. |
+| `__if`             | `string`                        | No                            | Hides the input when the condition is false. Only `services.<id>` is supported. See [Conditional Inputs](#conditional-inputs). |
 | `intent`           | see [Alert](#alert)             | For `alert`                   | Controls the colour and icon of an alert banner. Defaults to `info`.                      |
 | `socials`          | `{ id, url }[]`                 | For `socials`                 | List of social links to render. See [Socials](#socials) for valid `id` values.            |
 
@@ -116,6 +118,9 @@ Inputs are defined in `metadata.inputs` as an array of objects. They are shown t
 | `alert`              | Styled banner   | Displays a coloured info/warning/error banner. Uses `name` as title, `description` as body (Markdown). Captures no value. Requires `intent`. See [Alert](#alert). |
 | `socials`            | Icon row        | Renders a horizontal row of social media icon links. Uses `socials` field. Captures no value. See [Socials](#socials). |
 | `subsection`         | Button → modal  | Groups related sub-inputs behind a button. See [Subsections](#subsections) below.         |
+
+
+---
 
 #### Subsections
 
@@ -222,6 +227,33 @@ The `socials` field is an array of `{ id, url }` objects. Supported `id` values:
 All expressions are evaluated at load time, after the user fills in inputs and selects services. The resolved config is then merged into the user's data.
 
 Three mechanisms are available:
+
+### Conditional Inputs
+
+Any input can include a `"__if"` field. If the condition evaluates to false, the input is hidden entirely from the inputs dialog — the user never sees it and its value is treated as unset.
+
+Only `services.<id>` conditions are supported here. This is intentional: services are selected in the step *before* template inputs are shown, so the service state is fully known by the time the inputs dialog renders. Cross-input conditions (`inputs.*`) are not supported.
+
+```json
+{
+  "id": "rdApiKey",
+  "name": "Real-Debrid API Key",
+  "description": "Your RealDebrid API key.",
+  "type": "password",
+  "required": true,
+  "__if": "services.realdebrid"
+}
+```
+
+Compound `and` / `or` / `xor` conditions and negation (`!`) all work, as long as every operand is a `services.<id>` reference:
+
+```json
+{ "__if": "services.realdebrid or services.alldebrid" }
+{ "__if": "!services.torbox" }
+```
+
+>[!NOTE]
+> Inputs hidden by `__if` are excluded from required-field validation - a hidden required input will not block the user from proceeding.
 
 ---
 
