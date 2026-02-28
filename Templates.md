@@ -78,6 +78,9 @@ The `services` field in metadata controls whether (and how) the user is asked to
 
 At load time, the selected services are available in conditions and interpolation via `services.<serviceId>`.
 
+The **bare `services` reference** (no service ID) is also supported in all expression contexts. It resolves to **truthy** when at least one service has been selected and **falsy** when none have — making it the canonical way to distinguish between **debrid mode** (a service is active) and **P2P / no-service mode** (the user skipped service selection). See [`__if`](#__if--conditional-items) and [`__switch`](#__switch--object-replacement) for usage.
+
+
 ---
 
 ## Template Inputs
@@ -232,7 +235,7 @@ Three mechanisms are available:
 
 Any input can include a `"__if"` field. If the condition evaluates to false, the input is hidden entirely from the inputs dialog — the user never sees it and its value is treated as unset.
 
-Only `services.<id>` conditions are supported here. This is intentional: services are selected in the step *before* template inputs are shown, so the service state is fully known by the time the inputs dialog renders. Cross-input conditions (`inputs.*`) are not supported.
+Only `services` conditions are supported here — the bare `services` (any service selected) or `services.<id>` (specific service selected). This is intentional: services are selected in the step _before_ template inputs are shown, so the service state is fully known by the time the inputs dialog renders. Cross-input conditions (`inputs.*`) are not supported.
 
 ```json
 {
@@ -292,6 +295,16 @@ If `inputs.languages` is `["French", "German"]`, this resolves to:
 ```json
 "expression": "/*{{inputs.languagePassthrough}} Passthrough*/ passthrough(slice(language(..., '{{inputs.languagePassthrough}}'), 0, 5), 'title', 'excluded')"
 ```
+
+
+**`{{services}}`** — the bare token (no service ID) resolves to the array of all currently selected service IDs. As a sole `{{...}}` token it returns the array directly (e.g. `["torbox", "realdebrid"]`); embedded in a larger string it joins the IDs with commas (e.g. `"torbox,realdebrid"`). When no services are selected it returns an empty array / empty string.
+
+```json
+"enabledServices": "{{services}}"
+```
+
+→ `["torbox"]` when TorBox is the only selected service; `[]` when no services are selected.
+
 
 
 **`{{services.<id>}}`** resolves to the string `"true"` or `"false"` depending on whether the service is selected. As a sole token it returns the boolean directly.
@@ -354,6 +367,8 @@ Add `"__if": "<condition>"` to any **object inside an array**. If the condition 
 | Numeric `>=`      | `inputs.count >= 5`                             | Numeric value is greater than or equal to 5                               |
 | Numeric `<`       | `inputs.count < 10`                             | Numeric value is strictly less than 10                                    |
 | Numeric `<=`      | `inputs.count <= 10`                            | Numeric value is less than or equal to 10                                 |
+| Any service (debrid) | `services`                                   | True when **any** service is selected (debrid mode)                       |
+| No service (P2P)  | `!services`                                     | True when **no** service is selected (P2P / no-debrid mode)               |
 | Service check     | `services.realdebrid`                           | User has `realdebrid` enabled                                             |
 | Negated service   | `!services.realdebrid`                          | User does NOT have `realdebrid` enabled                                   |
 | Nested subsection | `inputs.proxy.url`                              | Truthy if the `url` sub-option inside `proxy` is filled                   |
@@ -363,9 +378,10 @@ Add `"__if": "<condition>"` to any **object inside an array**. If the condition 
 
 **Notes:**
 
-- The left-hand side must start with `inputs.` or `services.`.
+- The left-hand side must start with `inputs.` or `services.`, or be the bare `services` token.
+- The bare `services` token (no dot, no ID) is truthy when **any** service is selected and falsy when none are. Use `services` for debrid mode and `!services` for P2P mode.
 - The right-hand side of an operator expression is always treated as a plain string.
-- `services.*` does not support operator forms (`==`, `!=`, `includes`, numeric) — only bare truthiness and compound operators.
+- `services` and `services.*` do not support operator forms (`==`, `!=`, `includes`, numeric) — only bare truthiness and compound operators.
 - Negation (`!`) applies to the entire single condition, including operator results.
 - In compound forms, each sub-expression carries its own `!` prefix; the compound itself cannot be negated.
 - Compound operator splitting is boundary-aware: words like `"and"`, `"or"`, `"xor"` that appear inside a value (e.g. `inputs.genre == action and adventure`) are not treated as compound separators.
@@ -504,7 +520,7 @@ Replaces an **entire object** with a different object depending on the value of 
 }
 ```
 
-- `__switch` must reference `inputs.<id>` (nested via `inputs.<subsectionId>.<subOptionId>` also works).
+- `__switch` can reference `inputs.<id>` (nested via `inputs.<subsectionId>.<subOptionId>` also works), `services.<id>` (boolean: whether a specific service is selected), or the bare `"services"` (resolves to the comma-joined string of all selected service IDs — empty string `""` when no services are selected).
 - `cases` keys are matched as strings against the stringified input value.
 - `default` is used when no case matches. Strongly recommended — omitting it results in `null`.
 - Replacement objects are recursed into — `__if`, `__switch`, and `{{}}` inside `cases` all work.
@@ -543,6 +559,51 @@ When the user picks `"torrentio"`, the formatter becomes `{ "id": "torrentio" }`
   ]
 }
 ```
+
+
+**Example — debrid vs P2P branching with bare `services`:**
+
+Use `__switch: "services"` with `""` as the P2P case key. The resolved value is the comma-joined service ID string, so `""` reliably matches the no-service (P2P) state:
+
+```json
+"preferredStreamTypes": {
+  "__switch": "services",
+  "cases": {
+    "": ["p2p"]
+  },
+  "default": ["cached", "usenet"]
+}
+```
+
+When no service is selected, the user is in P2P mode and only `p2p` stream types are preferred. When any service is selected (debrid mode), `cached` and `usenet` are preferred.
+
+This pattern extends naturally to **nested switches** — the outer `__switch: "services"` splits debrid vs P2P, and each branch can then independently `__switch` on a user input:
+
+```json
+"sortCriteria": {
+  "__switch": "services",
+  "cases": {
+    "": {
+      "__switch": "inputs.sortPref",
+      "cases": {
+        "speed": { "global": [{ "by": "seeders", "direction": "asc" }] }
+      },
+      "default": { "global": [{ "by": "seeders", "direction": "desc" }] }
+    }
+  },
+  "default": {
+    "__switch": "inputs.sortPref",
+    "cases": {
+      "quality": { "global": [{ "by": "resolution", "direction": "desc" }] },
+      "speed":   { "global": [{ "by": "size",       "direction": "asc"  }] }
+    },
+    "default": { "global": [{ "by": "size", "direction": "desc" }] }
+  }
+}
+```
+
+> **Note on `cases` keys:** In `__switch: "services"`, the resolved value is the comma-joined service ID string (e.g. `"torbox"`, `"torbox,realdebrid"`). The only reliably matchable key is `""` for the no-service (P2P) case. Use `__if: "services"` or `__if: "!services"` on individual array items if you need per-item debrid/P2P gating instead.
+
 
 ### `__value` — Conditional Array Values
 
@@ -672,8 +733,10 @@ Condition (in __if):
   inputs.<id> >= n                → numeric greater-than-or-equal
   inputs.<id> < n                 → numeric less-than
   inputs.<id> <= n                → numeric less-than-or-equal
-  services.<serviceId>            → service enabled
-  !services.<serviceId>           → service not enabled
+  services                        → any service selected (debrid mode)
+  !services                       → no service selected (P2P / no-debrid mode)
+  services.<serviceId>            → specific service enabled
+  !services.<serviceId>           → specific service not enabled
   inputs.<sub>.<subOpt>           → nested subsection value
 
 Compound conditions (precedence: and > xor > or):
@@ -684,6 +747,8 @@ Compound conditions (precedence: and > xor > or):
 
 Object replacement (in any object position):
   { "__switch": "inputs.<id>", "cases": { ... }, "default": { ... } }
+  { "__switch": "services", "cases": { "": <p2p value> }, "default": <debrid value> }
+                                  → "" case matches when no services are selected (P2P mode)
 
 Conditional array value injection (inside arrays only):
   { "__value": "string" }                   → always inject one item
@@ -691,7 +756,18 @@ Conditional array value injection (inside arrays only):
   { "__if": "...", "__value": "string" }    → inject one item if condition passes
   { "__if": "...", "__value": ["a", "b"] }  → spread items if condition passes
 
+Conditional object key (object property level):
+  { "key": { "__if": "cond", "__value": X } }
+    → condition true:  key is set to X (recursed)
+    → condition false: key is absent from applied config
+
+Unconditional key removal:
+  { "key": { "__remove": true } }           → key always absent from applied config
+  (also valid as a __switch case value)
+
 String interpolation (in any string value):
+  "{{services}}"                      → array of selected service IDs (sole token)
+                                        or comma-joined string (multi-token)
   "{{inputs.<id>}}"                   → raw value (type-preserving if sole token)
   "{{services.<id>}}"                 → true/false (boolean if sole token, string otherwise)
   "{{services.<id>.<key>}}"           → credential ref: resolved to the user's entered
