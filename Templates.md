@@ -25,7 +25,11 @@ A practical reference for writing AIOStreams configuration templates — coverin
    - [`__remove` — Drop a Config Key](#__remove--drop-a-config-key)
 6. [Template Placeholders](#template-placeholders)
 7. [Validation Rules](#validation-rules)
-8. [Sharing Templates](#sharing-templates)
+8. [Changelog](#changelog)
+   - [Inline Changelog (`changelog`)](#inline-changelog-changelog)
+   - [Remote Changelog (`changelogUrl`)](#remote-changelog-changelogurl)
+   - [CHANGELOG.md Format](#changelogmd-format)
+9. [Sharing Templates](#sharing-templates)
 
 
 ---
@@ -60,6 +64,8 @@ A template is a JSON object with two top-level keys:
 | `serviceRequired`      | `boolean`                                 | No       | Whether a service must be selected before applying.                                           |
 | `setToSaveInstallMenu` | `boolean`                                 | No       | Redirects the UI to the Save & Install menu after loading. Defaults to `true`.                |
 | `sourceUrl`            | URL string                                | No       | Remote URL the template was fetched from — enables auto-update checks.                        |
+| `changelog`            | `ChangelogEntry[]`                        | No       | Inline version history. See [Changelog](#changelog).                                          |
+| `changelogUrl`         | URL string                                | No       | URL to a remote `CHANGELOG.md`. See [Changelog](#changelog).                                  |
 | `inputs`               | `InputDefinition[]`                       | No       | User-fillable options shown before loading. See [Template Inputs](#template-inputs).          |
 
 ---
@@ -774,6 +780,160 @@ String interpolation (in any string value):
                                         credential value at final save; empty string if missing
   "prefix_{{inputs.<id>}}_suffix"     → concatenated string
 ```
+
+---
+
+## Changelog
+
+Templates can expose a version history that is shown to users in the template browser and — for templates they have previously applied — surfaced as an update notification. There are two mutually-exclusive approaches: **inline** (`changelog`) and **remote** (`changelogUrl`). Use one or the other, not both.
+
+> **Why this matters:** When a user applies a template, the version they applied is recorded. If you later publish a new version of the template, AIOStreams compares the recorded version against `metadata.version` and, when it finds a newer version, shows the user what changed using the changelog you provide. Without a changelog the update notification contains no detail about what changed.
+
+---
+
+### Inline Changelog (`changelog`)
+
+Embed the version history directly inside the template JSON as an array of entry objects under `metadata.changelog`. This is the simplest approach and works well for templates that are distributed as a single JSON file.
+
+**Schema:**
+
+```json
+"changelog": [
+  {
+    "version": "1.2.0",
+    "date": "2026-03-01",
+    "content": "- Added support for multi-audio streams\n- Fixed sort order bug"
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-01-15",
+    "content": "- Initial public release"
+  }
+]
+```
+
+Each entry object has three required fields:
+
+| Field     | Type     | Description                                                                                 |
+| --------- | -------- | ------------------------------------------------------------------------------------------- |
+| `version` | `string` | The semver version this entry describes. **Must exactly match a value of `metadata.version` across releases.** |
+| `date`    | `string` | Release date in `YYYY-MM-DD` format (e.g. `"2026-03-01"`).                                  |
+| `content` | `string` | Markdown-formatted description of changes. Supports headings, lists, bold, code, and links. |
+
+**Ordering:** List entries in **reverse-chronological order** (newest first). This is the order they are displayed in the UI.
+
+**Keeping it in sync:** Every time you bump `metadata.version`, add a corresponding entry to the top of `changelog`. The version field of the newest entry should always match `metadata.version`.
+
+```json
+{
+  "metadata": {
+    "id": "author.my-template",
+    "name": "My Template",
+    "version": "1.3.0",
+    "changelog": [
+      {
+        "version": "1.3.0",
+        "date": "2026-03-04",
+        "content": "### What's new\n- Rewrote sort logic for better performance\n- Added optional 4K filter input"
+      },
+      {
+        "version": "1.2.0",
+        "date": "2026-01-20",
+        "content": "- Added language passthrough option"
+      },
+      {
+        "version": "1.1.0",
+        "date": "2025-12-01",
+        "content": "- Initial release"
+      }
+    ]
+  }
+}
+```
+
+---
+
+### Remote Changelog (`changelogUrl`)
+
+For templates hosted at a stable URL (via `sourceUrl`), you can maintain the changelog as a separate `CHANGELOG.md` file and point to it with `metadata.changelogUrl`. AIOStreams fetches and parses it on demand, caching the result for the session.
+
+```json
+"metadata": {
+  "sourceUrl": "https://raw.githubusercontent.com/you/repo/main/template.json",
+  "changelogUrl": "https://raw.githubusercontent.com/you/repo/main/CHANGELOG.md"
+}
+```
+
+This approach is preferred when:
+- Your template JSON is already large and you don't want to embed the full history inline.
+- You maintain a monorepo of templates with one shared changelog file.
+- You want the changelog to be readable as plain Markdown outside of AIOStreams.
+
+> Do **not** set both `changelog` and `changelogUrl` in the same template. When `changelogUrl` is present it takes full precedence — the inline `changelog` array is ignored entirely.
+
+---
+
+### CHANGELOG.md Format
+
+> ⚠️ **The format described here is a strict requirement.** AIOStreams parses the file using a fixed pattern. Deviations — including extra nesting levels, missing parentheses around the date, or a differently formatted version heading — will cause entries to be silently skipped.
+
+**Top-level heading** — the file must begin with a `# Changelog` heading (any capitalisation of "Changelog" is accepted, but the `#` level must be `h1`):
+
+```markdown
+# Changelog
+```
+
+**Version headings** — each release must use an `h2` heading (`##`) with the version number followed by the date in parentheses:
+
+```
+## <version> (<date>)
+```
+
+- `<version>` must be a semver string matching the corresponding `metadata.version` value (e.g. `1.3.0`).
+- `<date>` must be in `YYYY-MM-DD` format and wrapped in parentheses (e.g. `(2026-03-04)`).
+- Nothing else may appear on the heading line after the closing parenthesis.
+
+**Entry content** — everything between one `## version (date)` heading and the next (or the end of file) is treated as the entry's content. Content is rendered as Markdown, so standard formatting — bullet lists, bold, inline code, fenced code blocks, sub-headings — all work.
+
+**Complete example:**
+
+```markdown
+# Changelog
+
+## 1.3.0 (2026-03-04)
+
+### What's new
+
+- Rewrote sort logic for better performance
+- Added optional 4K filter input
+
+### Bug fixes
+
+- Fixed crash when no services are selected
+
+## 1.2.0 (2026-01-20)
+
+- Added language passthrough option
+- Improved documentation
+
+## 1.1.0 (2025-12-01)
+
+- Initial release
+```
+
+**Format rules summary:**
+
+| Rule | Requirement |
+| ---- | ----------- |
+| File heading | Must be `# Changelog` (h1) |
+| Version heading level | Must be `##` (h2) — not `#`, `###`, or deeper |
+| Version heading format | `## <semver> (<YYYY-MM-DD>)` — no extra text after `)` |
+| Version string | Must match the corresponding `metadata.version` value exactly |
+| Date format | `YYYY-MM-DD` inside parentheses — no other date formats |
+| Entry order | Reverse-chronological (newest entry first) |
+| Content | Any valid Markdown; avoid `##` headings inside entry content as they will be misread as new version entries |
+
+> Use `###` or deeper for sub-headings inside entry content (e.g. `### Bug fixes`, `### New features`) — never `##`, which is reserved for version headings.
 
 
 ## Sharing Templates
