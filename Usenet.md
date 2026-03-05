@@ -143,7 +143,7 @@ After setting up nzbDAV, AltMount, or StremThru, you can add it as a service in 
 3.  Configure the **URL** and **Public URL** fields based on your setup.
 
 > [!NOTE]
-> The `Public URL` field is not applicable for StremThru as StremThru will use the [`STREMTHRU_BASE_URL`](https://docs.stremthru.13377001.xyz/configuration/#stremthru-base-url) environment variable which should be preferred instead. 
+> The `Public URL` field is not applicable for StremThru as StremThru will use the [`STREMTHRU_BASE_URL`](https://docs.stremthru.13377001.xyz/configuration/#stremthru-base-url) environment variable which should be preferred instead. Therefore, you should prefer using a local URL (e.g. `http://stremthru:8080` here instead, and then use the environment variable to get publicly accessibly playback links.
 
 #### Understanding URL vs. Public URL
 
