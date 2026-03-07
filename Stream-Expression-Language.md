@@ -1,5 +1,5 @@
 >[!IMPORTANT]
-> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/reference/stream-expression-language/)
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/reference/stream-expressions/)
 
 The Stream Expression Language (SEL) is a powerful feature in AIOStreams that allows you to write custom logic to filter, select, and evaluate lists of streams. It is used by features like **Groups** and **Stream Expression Filters**.
 
