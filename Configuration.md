@@ -1,3 +1,7 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/)
+
+
 ## Configuring
 
 If you would like an explanation on the configuration options at the /configure page, have a look at this [guide for aiostreams](https://guides.viren070.me/stremio/addons/aiostreams) that I made.
