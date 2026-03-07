@@ -1,3 +1,6 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/guides/scored-sorting/)
+
 # Guide: Scored Sorting in AIOStreams
 
 Scored Sorting is an advanced feature in AIOStreams that provides a powerful alternative to the traditional index-based "Preferred" sorting. Instead of relying on the order of your filter rules, Scored Sorting allows you to assign a quantitative score to streams, giving you precise, granular control over your results.
