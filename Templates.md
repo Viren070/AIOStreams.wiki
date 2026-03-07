@@ -1,3 +1,6 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/reference/templates/)
+
 A practical reference for writing AIOStreams configuration templates — covering all supported input types, dynamic expression syntax, and validation rules.
 
 ---
