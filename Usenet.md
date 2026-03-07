@@ -1,3 +1,6 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/guides/usenet/)
+
 This guide serves as a reference for using Usenet with AIOStreams. It assumes you have a basic understanding of both AIOStreams and Usenet concepts.
 
 AIOStreams integrates with Usenet by first using addons to source content from your indexers, and then using a configured "service" to handle playback. This guide will walk you through the various methods to set up playback.
