@@ -1,3 +1,6 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/getting-started/deployment)
+
 This page covers the ways that this addon can be deployed. 
 
 ## Docker
