@@ -1,3 +1,6 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/reference/custom-formatter)
+
 Here is a complete reference to the custom formatter system
 
 A custom format allows you to fully control the output of the streams. You can test your formats live at the configuration page using the `Preview`.
