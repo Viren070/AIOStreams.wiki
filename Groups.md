@@ -1,3 +1,7 @@
+>[!IMPORTANT]
+> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/guides/groups/)
+
+
 # Using Groups to Control Stream Fetching
 
 The Grouping feature in AIOStreams lets you control *when* different sets of your addons are asked for streams. This is great for making AIOStreams faster and smarter about finding what you want.
