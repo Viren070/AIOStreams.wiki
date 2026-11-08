@@ -1,2 +1,1 @@
->[!IMPORTANT]
-> The Wiki has moved to [docs.aiostreams.viren070.me](https://docs.aiostreams.viren070.me/guides/usenet/)
+This page has moved to [Usenet](https://docs.aiostreams.viren070.me/guides/usenet/) on the AIOStreams docs.
